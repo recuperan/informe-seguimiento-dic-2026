@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
 <link rel="icon" href="data:,">
 <title>Informe Gerencial — Seguimiento Tres Segmentos · Corte 11 Diciembre 2026</title>
 <script>
@@ -162,6 +163,35 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
   .kpi-section{position:sticky;top:var(--stk,0);z-index:40;background:var(--bg);padding-top:12px;}
   @media(max-width:900px),(max-height:799px){#top-sticky{display:contents;}.filters-bar{position:sticky;top:0;z-index:50;}.kpi-section{position:static;}}
   .grid-2>*{min-width:0;}
+  /* ===== Móvil ===== */
+  @media(max-width:700px){
+    .header{flex-wrap:wrap;gap:8px 10px;padding:12px 14px;}
+    .header>a{order:1;}
+    .header>div:nth-child(3){order:2;margin-left:auto;gap:8px!important;}
+    .header>div:nth-child(2){order:3;flex:1 1 100%!important;}
+    .header>div:nth-child(2)>div:first-child{font-size:16px!important;line-height:1.25;}
+    .header .subtitle{font-size:11px;line-height:1.35;}
+    .header .badge{font-size:10px;padding:3px 8px;white-space:nowrap;}
+    .filters-bar{padding:10px 14px;gap:8px;position:static!important;}
+    .filter-label{flex:1 1 100%;margin:4px 0 0;}
+    .filter-divider{display:none;}
+    .filter-btn{padding:6px 11px;}
+    .active-filters{padding:6px 14px;}
+    .main{padding:14px;}
+    .kpi-section{padding-top:0;}
+    .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .kpi-grid .kpi-card:last-child{grid-column:1/-1;}
+    .kpi-card{padding:12px 12px;}
+    .kpi-value{font-size:20px;}
+    .card{padding:14px 12px;}
+    .card-title{flex-wrap:wrap;}
+    .cump-box{padding:12px 14px!important;gap:10px!important;}
+    .cump-box>div{min-width:0!important;flex:1 1 100%!important;}
+    #cump-total-pct{font-size:38px!important;}
+    .chart-lg{height:300px;}
+    .sem-row{gap:8px!important;}
+    .detail-toggle{padding:10px 22px;}
+  }
 </style>
 </head>
 <body class="compact">
@@ -254,7 +284,7 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
       <div class="chart-container" id="chart-cumplimiento" style="height:200px;"></div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
         <div style="font-size:11px;font-weight:800;color:#3B6FD4;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;" data-i18n="semTitle">Semáforo % cumplimiento pronóstico</div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="sem-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span style="width:14px;height:14px;border-radius:50%;background:#F22331;display:inline-block;"></span>
           <span style="font-size:15px;color:var(--muted);">≤</span>
           <input type="number" id="sem-red" value="60" min="0" step="1" oninput="onSemChange('red')" style="width:76px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);">
@@ -602,7 +632,7 @@ function renderCumplimiento(data){
   const tip=s=>`<b>${s.name}</b><br>${t('tipForecast')}: <b>${fmtC(s.pron)}</b><br>${t('tipPortfolio')}: <b>${fmtC(s.cart)}</b><br>${t('tipCompliance')}: <b>${s.pct.toFixed(1)}%</b>`;
   charts['kt'].setOption({
     animationDuration:1400,animationEasing:'cubicOut',
-    tooltip:{trigger:'item',formatter:()=>tip(total)},
+    tooltip:{trigger:'item',confine:true,formatter:()=>tip(total)},
     grid:{left:'2%',right:'8%',bottom:'14%',top:'6%',containLabel:true},
     xAxis:{type:'value',min:0,max:xMax,axisLabel:{fontSize:11,formatter:'{value}%'},splitLine:{lineStyle:{color:'#eef0f3'}}},
     yAxis:{type:'category',data:[total.name],axisTick:{show:false},axisLine:{show:false},axisLabel:{show:false}},
@@ -614,7 +644,7 @@ function renderCumplimiento(data){
   const names=rev.map(s=>s.name);
   charts['k'].setOption({
     tooltip:{
-      trigger:'axis',axisPointer:{type:'shadow'},
+      trigger:'axis',confine:true,axisPointer:{type:'shadow'},
       formatter:params=>tip(rev[params[0].dataIndex])
     },
     grid:{left:'3%',right:'8%',bottom:'4%',top:'4%',containLabel:true},
@@ -645,7 +675,7 @@ function renderTendencia(data){
 
   charts['t'].setOption({
     tooltip:{
-      trigger:'axis',
+      trigger:'axis',confine:true,
       axisPointer:{type:'shadow'},
       formatter:params=>{
         let txt=`<b>${params[0].axisValue.replace('\n',' ')}</b><br>`;
@@ -682,7 +712,7 @@ function renderContactoTipo(data){
   const ll=data.reduce((s,r)=>s+r.llamada,0);
   const te=data.reduce((s,r)=>s+r.teams,0);
   charts['c'].setOption({
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    tooltip:{trigger:'axis',confine:true,axisPointer:{type:'shadow'}},
     grid:{left:'10%',right:'6%',top:'8%',bottom:'12%',containLabel:false},
     xAxis:{type:'category',data:['WhatsApp',t('mail'),t('call'),'Teams'],axisLabel:{fontSize:11},axisTick:{show:false},axisLine:{lineStyle:{color:'#d0d7de'}}},
     yAxis:{type:'value',axisLabel:{fontSize:10},splitLine:{lineStyle:{color:'#eef0f3'}}},
