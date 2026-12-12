@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -154,10 +154,19 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
   .lang-switch{display:inline-flex;border:1px solid rgba(255,255,255,.7);border-radius:12px;overflow:hidden;}
   .lang-switch button{background:transparent;color:#fff;border:none;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.4px;}
   .lang-switch button.active{background:#fff;color:#3B6FD4;}
+  .detail-toggle{display:inline-flex;align-items:center;gap:8px;padding:10px 28px;border-radius:22px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;}
+  .detail-toggle:hover{filter:brightness(1.08);}
+  .detail-toggle.open{background:#fff;color:var(--accent);}
+  body.compact .detail-extra{height:0!important;min-height:0!important;overflow:hidden!important;visibility:hidden!important;margin:0!important;padding:0!important;border:0!important;}
+  #top-sticky{position:sticky;top:0;z-index:50;}
+  .kpi-section{position:sticky;top:var(--stk,0);z-index:40;background:var(--bg);padding-top:12px;}
+  @media(max-width:900px),(max-height:799px){#top-sticky{display:contents;}.filters-bar{position:sticky;top:0;z-index:50;}.kpi-section{position:static;}}
+  .grid-2>*{min-width:0;}
 </style>
 </head>
-<body>
+<body class="compact">
 
+<div id="top-sticky">
 <div class="header">
   <div>
     <div style="font-size:18px;font-weight:800;color:#fff;" data-i18n="hdrTitle">📊 Informe Gerencial de Seguimiento</div>
@@ -166,8 +175,8 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
   <div style="display:flex;align-items:center;gap:12px;">
     <div class="badge" data-i18n="badge">Corte 11 Diciembre 2026</div>
     <div class="lang-switch" role="group" aria-label="Language / Idioma">
-      <button type="button" id="lang-es" class="active" onclick="setLang('es')" title="Español">ES</button>
-      <button type="button" id="lang-en" onclick="setLang('en')" title="English">EN</button>
+      <button type="button" id="lang-es" onclick="setLang('es')" title="Español">ES</button>
+      <button type="button" id="lang-en" class="active" onclick="setLang('en')" title="English">EN</button>
     </div>
   </div>
 </div>
@@ -190,6 +199,7 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
   <button class="filter-btn clear-btn" onclick="clearFilters()" data-i18n="clearF">✕ Borrar filtros</button>
 </div>
 <div class="active-filters" id="active-filters-bar"></div>
+</div>
 
 <div class="main">
 
@@ -264,7 +274,11 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
     </div>
   </div>
 
-  <div class="section">
+  <div id="detail-toggle-wrap" style="display:flex;justify-content:center;margin:4px 0 28px;">
+    <button type="button" id="detail-toggle" class="detail-toggle" aria-expanded="false" onclick="toggleDetails()"><span id="detail-toggle-ico" aria-hidden="true">▼</span> <span id="detail-toggle-txt" data-i18n="detShow">Show details</span></button>
+  </div>
+
+  <div class="section detail-extra">
     <div class="section-header">
       <div class="section-title" data-i18n="secTrend">📈 Evolución Semanal de Actividades</div>
     </div>
@@ -296,7 +310,7 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
     </div>
   </div>
 
-  <div class="section">
+  <div class="section detail-extra">
     <div class="section-header"><div class="section-title" data-i18n="secDetail">📋 Detalle por ADCAR</div></div>
     <div class="card" style="padding:0;overflow:hidden;">
       <div style="overflow-x:auto;width:100%;">
@@ -341,7 +355,7 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
     </div>
   </div>
 
-  <div class="section">
+  <div class="section detail-extra">
     <div class="section-header"><div class="section-title" data-i18n="secTop">📊 Top 5 Gestión — Total Actividades Registradas</div></div>
     <div class="grid-2">
       <div class="card">
@@ -355,7 +369,7 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
     </div>
   </div>
 
-  <div class="card" style="font-size:12px;color:var(--muted);line-height:1.6;">
+  <div class="card detail-extra" id="detail-extra-note" style="font-size:12px;color:var(--muted);line-height:1.6;">
     <div class="card-title" data-i18n="notesTitle">ℹ️ Notas de datos · Corte al 11 de Diciembre 2026</div>
     <ul style="padding-left:18px;">
       <li data-i18n="note1">Seguimiento correspondiente al mes de diciembre de 2026 con corte al 11 de diciembre (01–11 Dic); las semanas 1 y 2 corresponden a la gestión transcurrida en el período.</li>
@@ -462,7 +476,8 @@ const I18N={
     notesTitle:'ℹ️ Notas de datos · Corte al 11 de Diciembre 2026',
     note1:'Seguimiento correspondiente al mes de diciembre de 2026 con corte al 11 de diciembre (01–11 Dic); las semanas 1 y 2 corresponden a la gestión transcurrida en el período.',
     note3:'Ranking de ADCAR = ponderado: 20% Est.Cta/Sem + 20% Prom.Pago + 20% Ct.Comercial + 20% Contacto Cliente (cada uno en relación con la cantidad de clientes, con tope de 100%) + 20% %Av.Pron (Pronóstico).',
-    note2:'Cumplimiento = Pronóstico ÷ CVP al 11 Dic.'
+    note2:'Cumplimiento = Pronóstico ÷ CVP al 11 Dic.',
+    detShow:'Ver detalles',detHide:'Ocultar detalles'
   },
   en:{
     title:'Management Report — Three-Segment Follow-up · December 11, 2026 Cut-off',
@@ -500,10 +515,11 @@ const I18N={
     notesTitle:'ℹ️ Data notes · December 11, 2026 Cut-off',
     note1:'Follow-up covering December 2026 with cut-off as of December 11 (Dec 1–11); weeks 1 and 2 reflect elapsed activity.',
     note3:'ADCAR ranking = weighted score: 20% Acct.Stmt/Wk + 20% Pay.Promise + 20% Comm.Contact + 20% Customer Contact (each relative to number of customers, capped at 100%) + 20% %Fcst.Prog. (Forecast).',
-    note2:'Compliance = Forecast ÷ CVP as of Dec 11.'
+    note2:'Compliance = Forecast ÷ CVP as of Dec 11.',
+    detShow:'Show details',detHide:'Hide details'
   }
 };
-let LANG='es';
+let LANG='en';
 function t(k){return (I18N[LANG]&&I18N[LANG][k])??I18N.es[k]??k;}
 function loc(){return LANG==='en'?'en-US':'es-CO';}
 function segName(s){return t(s==='Construccion'?'segCons':s==='Distribucion'?'segDist':'segInd');}
@@ -828,11 +844,28 @@ function applyFilters(){
   renderTable(data);
 }
 
+// ===================== COMPACT / DETAIL TOGGLE =====================
+function toggleDetails(){
+  const open=document.body.classList.toggle('compact')===false;
+  const b=document.getElementById('detail-toggle');
+  const k=open?'detHide':'detShow';
+  const tx=document.getElementById('detail-toggle-txt');
+  tx.dataset.i18n=k; tx.textContent=t(k);
+  b.classList.toggle('open',open);
+  b.setAttribute('aria-expanded',open);
+  document.getElementById('detail-toggle-ico').textContent=open?'\u25B2':'\u25BC';
+  Object.values(charts).forEach(c=>c.resize());
+}
+
 // ===================== INIT =====================
 window.addEventListener('load',()=>{
   initCharts();
   applyLang();
-  window.addEventListener('resize',()=>{Object.values(charts).forEach(c=>c.resize());});
+  const ts=document.getElementById('top-sticky');
+  const setStk=()=>document.documentElement.style.setProperty('--stk',ts.offsetHeight+'px');
+  if(ts&&window.ResizeObserver){new ResizeObserver(setStk).observe(ts);}
+  setStk();
+  window.addEventListener('resize',()=>{Object.values(charts).forEach(c=>c.resize());setStk();});
 });
 </script>
 </body>
