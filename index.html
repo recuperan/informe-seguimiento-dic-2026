@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -189,7 +189,10 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
     .cump-box>div{min-width:0!important;flex:1 1 100%!important;}
     #cump-total-pct{font-size:38px!important;}
     .chart-lg{height:300px;}
-    .sem-row{gap:8px!important;}
+    .sem-row{gap:6px!important;}
+    .sem-row input{width:62px!important;padding:6px 8px!important;}
+    .sem-row [style*="margin-left:10px"]{margin-left:2px!important;}
+    #sem-yellow-range{min-width:0!important;font-size:13px!important;}
     .detail-toggle{padding:10px 22px;}
   }
 </style>
@@ -612,7 +615,7 @@ function renderCumplimiento(data){
   const groups=[
     {name:t('segCons'),rows:data.filter(r=>r.seg==='Construccion')},
     {name:t('segDist'),rows:data.filter(r=>r.seg==='Distribucion')},
-    {name:t('segInd'),rows:data.filter(r=>r.seg==='IndustrialTransformacion')}
+    {name:window.innerWidth<700?t('segIndShort'):t('segInd'),rows:data.filter(r=>r.seg==='IndustrialTransformacion')}
   ].filter(g=>g.rows.length>0);
   const sum=(rows,k)=>rows.reduce((s,r)=>s+r[k],0);
   const stats=groups.map(g=>{
@@ -622,6 +625,7 @@ function renderCumplimiento(data){
   const tPron=sum(data,'pron'),tCart=sum(data,'cvp');
   const total={name:t('grandTotal'),pron:tPron,cart:tCart,pct:tCart>0?(tPron/tCart)*100:0};
   const xMax=Math.max(100,Math.ceil(Math.max(total.pct,...stats.map(s=>s.pct))/10)*10);
+  const MOB=window.innerWidth<700;
   const tColor=semCump(total.pct);
   const pctEl=document.getElementById('cump-total-pct');
   pctEl.textContent=total.pct.toFixed(1)+'%';
@@ -633,8 +637,8 @@ function renderCumplimiento(data){
   charts['kt'].setOption({
     animationDuration:1400,animationEasing:'cubicOut',
     tooltip:{trigger:'item',confine:true,formatter:()=>tip(total)},
-    grid:{left:'2%',right:'8%',bottom:'14%',top:'6%',containLabel:true},
-    xAxis:{type:'value',min:0,max:xMax,axisLabel:{fontSize:11,formatter:'{value}%'},splitLine:{lineStyle:{color:'#eef0f3'}}},
+    grid:{left:MOB?'5%':'2%',right:MOB?'20%':'8%',bottom:'14%',top:'6%',containLabel:true},
+    xAxis:{type:'value',min:0,max:xMax,splitNumber:MOB?2:5,axisLabel:{fontSize:11,formatter:'{value}%'},splitLine:{lineStyle:{color:'#eef0f3'}}},
     yAxis:{type:'category',data:[total.name],axisTick:{show:false},axisLine:{show:false},axisLabel:{show:false}},
     series:[{type:'bar',barWidth:40,showBackground:true,backgroundStyle:{color:'#e3ebfa',borderRadius:6},
       data:[{value:+total.pct.toFixed(1),itemStyle:{color:semCumpSoft(total.pct),borderRadius:6}}],
@@ -647,8 +651,8 @@ function renderCumplimiento(data){
       trigger:'axis',confine:true,axisPointer:{type:'shadow'},
       formatter:params=>tip(rev[params[0].dataIndex])
     },
-    grid:{left:'3%',right:'8%',bottom:'4%',top:'4%',containLabel:true},
-    xAxis:{type:'value',min:0,max:xMax,axisLabel:{fontSize:11,formatter:'{value}%'},splitLine:{lineStyle:{color:'#eef0f3'}}},
+    grid:{left:'3%',right:MOB?'16%':'8%',bottom:'4%',top:'4%',containLabel:true},
+    xAxis:{type:'value',min:0,max:xMax,splitNumber:MOB?2:5,axisLabel:{fontSize:11,formatter:'{value}%'},splitLine:{lineStyle:{color:'#eef0f3'}}},
     yAxis:{type:'category',data:names,axisTick:{show:false},axisLabel:{fontSize:12,fontWeight:'bold'}},
     series:[
       {name:t('tipCompliance'),type:'bar',barMaxWidth:40,
