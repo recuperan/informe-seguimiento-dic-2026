@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -229,7 +229,7 @@ html[data-theme-eff="dark"] #theme-switch,html[data-theme-eff="dark"] .fab-home{
   <div class="hright">
     <span class="badge" id="t-upd"></span>
     <button id="btn-annex" class="annexbtn"></button>
-    <span class="lang"><button id="l-es" class="on">ES</button><button id="l-en">EN</button></span>
+    <span class="lang"><button id="l-es">ES</button><button id="l-en" class="on">EN</button></span>
   </div>
 </header>
 
@@ -300,7 +300,7 @@ const I18N = {
   cSlot:"Slot",cMan:"Manual",cBot:"Bot",cTot:"Total",cPct:"Bot %",cMin:"Avg. manual min.",total:"TOTAL",
   ttMan:"Manual (Payments)",ttBot:"Bot",ttMin:"Avg. min",nodata:"no data"}
 };
-let lang="es", day="all";
+let lang="en", day="all";
 const $=id=>document.getElementById(id);
 const T=k=>I18N[lang][k];
 const fmt=(n,d=0)=>Number(n).toLocaleString(T("loc"),{minimumFractionDigits:d,maximumFractionDigits:d});

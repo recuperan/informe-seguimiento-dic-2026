@@ -301,6 +301,7 @@ document.getElementById('bars').innerHTML=data.map(function(d){
     +'<div class="bval'+(d[1]===0?' zero':'')+'">'+d[1]+'</div></div>';
 }).join('');
 document.getElementById('axis').innerHTML=Array.from({length:10},function(_,i){return '<span>'+(i*10)+'</span>';}).join('');
+setLang('en');
 /* Franja superior compacta al desplazar (con histéresis) */
 (function(){var h=document.getElementById('hdr'),c=false;
   window.addEventListener('scroll',function(){var y=window.pageYOffset||0;if(!c&&y>140){c=true;h.classList.add('compact');}else if(c&&y<30){c=false;h.classList.remove('compact');}},{passive:true});})();
