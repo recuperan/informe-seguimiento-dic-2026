@@ -565,7 +565,7 @@ const I18N={
     title:'Informe Gerencial — Seguimiento Tres Segmentos · Corte 11 Diciembre 2026',
     hdrTitle:'📊 Informe Gerencial de Seguimiento',
     hdrSub:'Tres Segmentos · Cartera Vencida & Actividades · Seguimiento con Corte al 11 de Diciembre 2026 (01–11 Dic)',
-    badge:'Corte 11 Diciembre 2026',navCut21:'21 Dic ▶',
+    badge:'Corte 11 Diciembre 2026',navCut21:'21 Dic ▶',navHome:'Portada',
     fSeg:'Segmento',fDir:'Dirección',clearF:'✕ Borrar filtros',
     segDist:'Distribución',segCons:'Construcción',segInd:'Ind. y Transformación',segIndShort:'Ind.Transf.',
     dirNB:'Norte-Bajío',dirCS:'Centro-Sur',dirPac:'Pacífico',
@@ -604,7 +604,7 @@ const I18N={
     title:'Management Report — Three-Segment Follow-up · December 11, 2026 Cut-off',
     hdrTitle:'📊 Management Follow-up Report',
     hdrSub:'Three Segments · Overdue Portfolio & Activities · Follow-up as of December 11, 2026 (Dec 1–11)',
-    badge:'December 11 Cut-off',navCut21:'Dec 21 ▶',
+    badge:'December 11 Cut-off',navCut21:'Dec 21 ▶',navHome:'Home',
     fSeg:'Segment',fDir:'Region',clearF:'✕ Clear filters',
     segDist:'Distribution',segCons:'Construction',segInd:'Industrial & Transformation',segIndShort:'Ind. & Transf.',
     dirNB:'North-Bajío',dirCS:'Center-South',dirPac:'Pacific',
@@ -1047,5 +1047,17 @@ window.addEventListener('load',()=>{
   if(window.ResizeObserver){const ro=new ResizeObserver(layout);[ts,hdr,fb,kp].forEach(e=>e&&ro.observe(e));}
   window.addEventListener('load',layout);
 })();</script>
+<!-- Botón flotante: volver a la portada -->
+<a class="fab-home" id="fab-home" href="./" title="Volver a la portada" aria-label="Volver a la portada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="navHome">Portada</span></a>
+<style>
+.fab-home{position:fixed;left:12px;bottom:16px;z-index:90;display:inline-flex;align-items:center;height:40px;min-width:40px;padding:0 10px;border-radius:20px;background:#1a1aa6;color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:0 3px 10px rgba(0,0,0,.35);text-decoration:none;font:700 12px/1 "Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.92;transition:opacity .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;}
+.fab-home svg{width:18px;height:18px;flex:none;}
+.fab-home span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .2s ease,margin .2s ease;}
+.fab-home:hover,.fab-home:focus-visible{opacity:1;box-shadow:0 5px 14px rgba(0,0,0,.45);outline:none;}
+.fab-home:hover span,.fab-home:focus-visible span{max-width:90px;margin-left:8px;}
+@media (prefers-color-scheme: dark){.fab-home{background:#5b6cf0;border-color:rgba(255,255,255,.7);}}
+@media print{.fab-home{display:none;}}
+</style>
+<script>if(location.protocol==='file:'){var _h=document.getElementById('fab-home');if(_h)_h.href='Consolidado.html';}</script>
 </body>
 </html>
