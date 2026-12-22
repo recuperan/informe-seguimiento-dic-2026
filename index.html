@@ -30,85 +30,16 @@
   }
 
   /* Portada */
-  .hero {
-    background: var(--ink);
-    color: #fff;
-    border-bottom: 4px solid var(--red);
-  }
-  .hero-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 12px 48px 14px;
-  }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255,255,255,.16);
-    font-size: 12px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-  }
-  .brand { font-weight: 800; letter-spacing: .18em; }
-  .brand span { display: inline-block; margin: 0 10px; opacity: .4; font-weight: 400; }
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .doc-type { opacity: .75; font-size: 11.5px; }
-  .lang-switch {
-    display: inline-flex;
-    border: 1px solid rgba(255,255,255,.6);
-    border-radius: 999px;
-    overflow: hidden;
-    background: rgba(255,255,255,.1);
-  }
-  .lang-switch button {
-    background: transparent;
-    color: #fff;
-    border: none;
-    padding: 3px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    letter-spacing: .05em;
-    transition: all .15s ease;
-  }
-  .lang-switch button.active {
-    background: #fff;
-    color: var(--ink);
-  }
-  .hero h1 {
-    margin-top: 10px;
-    font-size: 24px;
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -.01em;
-  }
-  .hero .subtitle {
-    margin-top: 2px;
-    font-size: 13.5px;
-    font-weight: 300;
-    opacity: .85;
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px;
-    margin-top: 10px;
-  }
-  .meta div { min-width: 100px; }
-  .meta .k {
-    font-size: 10px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    opacity: .6;
-  }
-  .meta .v { margin-top: 2px; font-size: 14px; font-weight: 700; }
+  .hero { background: #3B6FD4; color: #fff; }
+  .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 28px; }
+  .hero-title { flex: 1; min-width: 0; }
+  .hero h1 { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 800; }
+  .hero .subtitle { margin: 2px 0 0; font-size: 12px; font-weight: 400; color: #e6eeff; opacity: 1; }
+  .hero-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .hero .badge { background: #F22331; color: #fff; font-size: 11px; padding: 3px 10px; border-radius: 12px; font-weight: 600; white-space: nowrap; }
+  .lang-switch { display: inline-flex; border: 1px solid rgba(255,255,255,.7); border-radius: 12px; overflow: hidden; }
+  .lang-switch button { background: transparent; color: #fff; border: none; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer; letter-spacing: .4px; }
+  .lang-switch button.active { background: #fff; color: #3B6FD4; }
 
   /* Módulos */
   main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 48px 18px; }
@@ -363,10 +294,9 @@
   }
 
   @media (max-width: 768px) {
-    .hero-inner { padding: 22px 24px 36px; }
-    .hero h1 { font-size: 30px; margin-top: 24px; }
-    .topbar { gap: 8px; }
-    .meta { gap: 20px; }
+    .hero-inner { flex-wrap: wrap; padding: 14px 16px; gap: 8px; }
+    .hero-right { order: -1; width: 100%; justify-content: space-between; }
+    .hero-title { flex: 1 1 100%; }
     main { padding: 24px 18px 36px; }
     .exec-grid-3 { grid-template-columns: 1fr; }
   }
@@ -381,8 +311,7 @@
   :root { color-scheme: light dark; }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#0f1218; --text:#e7eaf1; --muted:#9ba5b8; --border:#2c3342; --ink:#e7eaf1; }
-    .hero, footer { background: #0b1b3f; }
-    .hero { color: #fff; }
+    footer { background: #0b1b3f; }
     .card { background: #171b24; box-shadow: none; }
     .card:hover, .card:focus-visible { border-color: #3a4560; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
     .c1 { --accent: #8b9cff; }
@@ -548,26 +477,19 @@
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="topbar">
-        <div class="brand">CEMEX<span>|</span>IBM</div>
-        <div class="topbar-right">
-          <div class="doc-type" data-i18n="docType">Informe Gerencial de Seguimiento</div>
-          <div class="lang-switch" role="group" aria-label="Language / Idioma">
-            <button type="button" id="lang-es" class="active" onclick="setLang('es')" title="Español">ES</button>
-            <button type="button" id="lang-en" onclick="setLang('en')" title="English">EN</button>
-          </div>
-        </div>
+      <div class="hero-title">
+        <h1 data-i18n="hdrTitle">📊 Informe Gerencial de Seguimiento</h1>
+        <p class="subtitle" data-i18n="hdrSub">Tres Segmentos · Cartera Vencida &amp; Actividades · Seguimiento con Corte al 21 de Diciembre 2026 (01–21 Dic)</p>
       </div>
-      <h1 data-i18n="heroTitle">Resultados Diciembre Cemex</h1>
-      <p class="subtitle" data-i18n="heroSub">Seleccione un módulo para ver el detalle</p>
-      <div class="meta">
-        <div><div class="k" data-i18n="metaPeriodK">Período</div><div class="v" data-i18n="metaPeriodV">Diciembre 2026</div></div>
-        <div><div class="k" data-i18n="metaCutK">Corte</div><div class="v" data-i18n="metaCutV">21 Diciembre 2026</div></div>
-        <div><div class="k" data-i18n="metaModK">Módulos</div><div class="v">3</div></div>
+      <div class="hero-right">
+        <div class="badge" data-i18n="badge">Corte 21 Diciembre 2026</div>
+        <div class="lang-switch" role="group" aria-label="Language / Idioma">
+          <button type="button" id="lang-es" class="active" onclick="setLang('es')" title="Espa&ntilde;ol">ES</button>
+          <button type="button" id="lang-en" onclick="setLang('en')" title="English">EN</button>
+        </div>
       </div>
     </div>
   </header>
-
   <main>
     <h2 data-i18n="secTitle">Módulos del informe</h2>
     <div class="grid">
@@ -728,6 +650,9 @@
       es: {
         docTitle: "Resultados Diciembre Cemex",
         docType: "Informe Gerencial de Seguimiento",
+        hdrTitle: "📊 Informe Gerencial de Seguimiento",
+        hdrSub: "Tres Segmentos · Cartera Vencida & Actividades · Seguimiento con Corte al 21 de Diciembre 2026 (01–21 Dic)",
+        badge: "Corte 21 Diciembre 2026",
         heroTitle: "Resultados Diciembre Cemex",
         heroSub: "Seleccione un módulo para ver el detalle",
         metaPeriodK: "Período",
@@ -765,6 +690,9 @@
       en: {
         docTitle: "Cemex December Results",
         docType: "Management Follow-up Report",
+        hdrTitle: "📊 Management Follow-up Report",
+        hdrSub: "Three Segments · Overdue Portfolio & Activities · Follow-up as of December 21, 2026 (Dec 1–21)",
+        badge: "December 21 Cut-off",
         heroTitle: "Cemex December Results",
         heroSub: "Select a module to view details",
         metaPeriodK: "Period",
