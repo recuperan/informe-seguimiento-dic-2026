@@ -1,427 +1,86 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>Cash-Apps · Resultados Diciembre Cemex</title>
+<title>Reporte de Métricas de Fin de Mes · v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #0b1b3f;
-    --navy: #1a1aa6;
-    --blue: #3b6fd4;
-    --green: #16a34a;
-    --purple: #7c3aed;
-    --red: #ef1c2f;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e3e8f0;
-    --bg: #f4f6fa;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+:root{
+  --blue:#0f62fe; --blue-dark:#0043ce; --amber:#f1c21b; --amber-text:#8e6a00;
+  --green:#198038; --purple:#8a3ffc; --teal:#009d9a;
+  --bg:#f4f4f4; --card:#fff; --line:#e0e0e0; --text:#161616; --muted:#525252;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+header{background:var(--blue);color:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;font-weight:600}
+header p{margin:4px 0 0;font-size:12.5px;opacity:.92}
+.hright{display:flex;align-items:center;gap:12px}
+.badge{background:#da1e28;color:#fff;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.lang{display:inline-flex;border:1px solid #fff;border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:4px 12px;font:600 11px "IBM Plex Sans",sans-serif;cursor:pointer}
+.lang button.on{background:#fff;color:var(--blue)}
+.filters{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filters .lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.pill{border:1px solid #c6c6c6;background:#fff;color:var(--text);border-radius:999px;padding:6px 14px;font:400 12.5px "IBM Plex Sans",sans-serif;cursor:pointer}
+.pill:hover{border-color:var(--blue)}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.pill.clear{border-color:#da1e28;color:#da1e28;display:none}
+.pill.clear.show{display:inline-block}
+main{max-width:1280px;margin:0 auto;padding:24px 28px 40px}
+h2.sec{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:6px 0 12px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);padding:14px 16px;min-height:112px}
+.kpi .k{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--c);text-transform:uppercase}
+.kpi .v{font-size:30px;font-weight:700;color:var(--c);margin:6px 0 4px;line-height:1.1}
+.kpi .v small{font-size:14px;font-weight:500;margin-left:4px}
+.kpi .d{font-size:11.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(300px,1fr) 2fr;gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.card h3{margin:0 0 2px;font-size:15px;font-weight:600}
+.card .sub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.donutwrap{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0}
+.legend div{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:6px 0}
+.legend i{width:12px;height:12px;display:inline-block}
+svg text{font-family:"IBM Plex Sans",sans-serif}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.tip{position:absolute;pointer-events:none;background:#161616;color:#fff;font-size:12px;padding:8px 10px;opacity:0;transition:opacity .08s;white-space:nowrap;z-index:4;line-height:1.5}
+.tip b{font-weight:600}
+.lg{display:flex;gap:18px;justify-content:center;font-size:12px;margin-top:6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#f4f4f4;text-align:right;font-weight:600;padding:9px 10px;border-bottom:2px solid #c6c6c6;font-size:11.5px;letter-spacing:.03em}
+td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#edf5ff}
+tfoot td{font-weight:700;background:#f4f4f4;border-top:2px solid #c6c6c6}
+.mini{display:inline-block;height:8px;background:var(--amber);vertical-align:middle;margin-left:8px}
+.tblwrap{max-height:460px;overflow:auto}
+footer{text-align:center;color:var(--muted);font-size:11.5px;padding:0 0 28px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media print{.filters,.lang{display:none}.tblwrap{max-height:none}body{background:#fff}}
 
-  /* Portada */
-  .hero {
-    background: var(--ink);
-    color: #fff;
-    border-bottom: 4px solid var(--red);
-  }
-  .hero-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 12px 48px 14px;
-  }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255,255,255,.16);
-    font-size: 12px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-  }
-  .brand { font-weight: 800; letter-spacing: .18em; }
-  .brand span { display: inline-block; margin: 0 10px; opacity: .4; font-weight: 400; }
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .doc-type { opacity: .75; font-size: 11.5px; }
-  .lang-switch {
-    display: inline-flex;
-    border: 1px solid rgba(255,255,255,.6);
-    border-radius: 999px;
-    overflow: hidden;
-    background: rgba(255,255,255,.1);
-  }
-  .lang-switch button {
-    background: transparent;
-    color: #fff;
-    border: none;
-    padding: 3px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    letter-spacing: .05em;
-    transition: all .15s ease;
-  }
-  .lang-switch button.active {
-    background: #fff;
-    color: var(--ink);
-  }
-  .hero h1 {
-    margin-top: 10px;
-    font-size: 24px;
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -.01em;
-  }
-  .hero .subtitle {
-    margin-top: 2px;
-    font-size: 13.5px;
-    font-weight: 300;
-    opacity: .85;
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px;
-    margin-top: 10px;
-  }
-  .meta div { min-width: 100px; }
-  .meta .k {
-    font-size: 10px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    opacity: .6;
-  }
-  .meta .v { margin-top: 2px; font-size: 14px; font-weight: 700; }
-
-  /* Módulos */
-  main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 48px 18px; }
-  h2 {
-    font-size: 12px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 700;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 18px;
-  }
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 18px 20px 16px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 2px 8px rgba(11, 27, 63, .04);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  }
-  .card:hover, .card:focus-visible {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(11, 27, 63, .10);
-    border-color: #cbd5e1;
-    outline: none;
-  }
-  .card .num {
-    position: absolute;
-    top: 16px;
-    right: 18px;
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--accent);
-    opacity: .2;
-  }
-  .card .label {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .card .title {
-    font-size: 21px;
-    font-weight: 800;
-    margin: 2px 0 4px;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .card .desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-bottom: 12px; }
-
-  /* Dashboard Ejecutivo de Métricas */
-  .exec-dashboard {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  
-  .exec-hero-row {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .exec-hero-main .k {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .exec-hero-main .v {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.1;
-    margin-top: 2px;
-    font-variant-numeric: tabular-nums;
-  }
-  .exec-hero-badge {
-    text-align: right;
-  }
-  .pill-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: .02em;
-  }
-  .pill-badge.red {
-    background: #fee2e2;
-    color: #dc2626;
-    border: 1px solid #fca5a5;
-  }
-  .pill-badge.green {
-    background: #dcfce7;
-    color: #15803d;
-    border: 1px solid #86efac;
-  }
-  .pill-badge.blue {
-    background: #e0e7ff;
-    color: #3730a3;
-    border: 1px solid #a5b4fc;
-  }
-  .pill-badge.purple {
-    background: #f3e8ff;
-    color: #6b21a8;
-    border: 1px solid #d8b4fe;
-  }
-
-  .exec-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-  .exec-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .exec-grid-4 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  .exec-stat-card {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 58px;
-    transition: background-color .12s ease;
-  }
-  .card:hover .exec-stat-card {
-    background: #fbfcfe;
-  }
-  .exec-stat-card .sk {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #64748b;
-    margin-bottom: 2px;
-  }
-  .exec-stat-card .sv {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.2;
-  }
-  .exec-stat-card .sv.accent-val {
-    color: var(--navy);
-  }
-  .exec-stat-card .sv.highlight-val {
-    color: #1a1aa6;
-  }
-  .exec-stat-card .sv.green-val {
-    color: #16a34a;
-  }
-  .exec-stat-card .sv.purple-val {
-    color: #7c3aed;
-  }
-  .exec-stat-card.featured {
-    background: #faf5ff;
-    border-color: #e9d5ff;
-  }
-  .exec-stat-card.featured .sk {
-    color: #7e22ce;
-  }
-
-  /* Barra de progreso de cumplimiento */
-  .progress-wrap {
-    margin-top: 2px;
-  }
-  .progress-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .progress-bar-track {
-    width: 100%;
-    height: 6px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 100%);
-  }
-
-  .card .cta {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .card .cta span.arrow {
-    font-size: 15px;
-    transition: transform .15s ease;
-  }
-  .card:hover .cta span.arrow {
-    transform: translateX(4px);
-  }
-
-  .c1 { --accent: var(--navy); }
-  .c2 { --accent: var(--green); }
-  .c3 { --accent: var(--purple); }
-
-  footer {
-    background: var(--ink);
-    color: rgba(255,255,255,.65);
-    text-align: center;
-    font-size: 12px;
-    letter-spacing: .08em;
-    padding: 16px 24px;
-  }
-
-  @media (max-width: 768px) {
-    .hero-inner { padding: 22px 24px 36px; }
-    .hero h1 { font-size: 30px; margin-top: 24px; }
-    .topbar { gap: 8px; }
-    .meta { gap: 20px; }
-    main { padding: 24px 18px 36px; }
-    .exec-grid-3 { grid-template-columns: 1fr; }
-  }
-
-  /* Módulos aún sin página publicada (Cash-Apps, Billing): sin enlace, sin efecto hover */
-  .card.soon { cursor: default; }
-  .card.soon:hover { transform: none; box-shadow: 0 2px 8px rgba(11, 27, 63, .04); border-color: var(--border); }
-  .card.soon .cta { color: var(--muted); }
-  .card.soon:hover .cta span.arrow { transform: none; }
-
-  /* Modo oscuro automático según el dispositivo */
-  :root { color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f1218; --text:#e7eaf1; --muted:#9ba5b8; --border:#2c3342; --ink:#e7eaf1; }
-    .hero, footer { background: #0b1b3f; }
-    .hero { color: #fff; }
-    .card { background: #171b24; box-shadow: none; }
-    .card:hover, .card:focus-visible { border-color: #3a4560; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
-    .c1 { --accent: #8b9cff; }
-    .c3 { --accent: #a78bfa; }
-    .card .title { color: #e7eaf1; }
-    .exec-hero-row { background: linear-gradient(135deg, #1b2030 0%, #171b24 100%); }
-    .exec-stat-card { background: #1b2030; }
-    .card:hover .exec-stat-card { background: #202638; }
-    .exec-stat-card .sk { color: #9ba5b8; }
-    .exec-stat-card .sv, .exec-hero-main .v { color: #e7eaf1; }
-    .exec-stat-card .sv.accent-val, .exec-stat-card .sv.highlight-val { color: #9fb0ff; }
-    .exec-stat-card .sv.green-val { color: #4fd68b; }
-    .exec-stat-card .sv.purple-val { color: #b79bff; }
-    .exec-stat-card.featured { background: #231c38; border-color: #3d2f66; }
-    .progress-bar-track { background: #2a3040; }
-    .pill-badge.green { background: #12281c; color: #6fe0a0; border-color: #2f8f5b; }
-    .pill-badge.purple { background: #231c38; color: #c3adff; border-color: #5b44a0; }
-    .pill-badge.red { background: #321a1d; color: #ff8a94; border-color: #7a2a33; }
-    .pill-badge.blue { background: #1f2647; color: #9fb0ff; border-color: #3a4590; }
-    /* colores claros definidos en línea */
-    [style*="background:#fef2f2"] { background: #2b1618 !important; border-color: #6e2a31 !important; }
-    [style*="color:#991b1b"] { color: #ff9aa3 !important; }
-    [style*="color:#dc2626"] { color: #ff6b78 !important; }
-    [style*="color:#b91c1c"] { color: #ff6b78 !important; }
-    [style*="color:#16a34a"] { color: #4fd68b !important; }
-    [style*="color:#0284c7"] { color: #5cc4ff !important; }
-  }
-
-  /* Página Collections (corte 21 Dic) */
-  .wrap { max-width: 680px; }
-  .card.static:hover { transform: none; box-shadow: 0 2px 8px rgba(11, 27, 63, .04); border-color: var(--border); }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 22px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: background .15s ease, color .15s ease; }
-  .btn:hover, .btn:focus-visible { background: var(--accent); color: #fff; outline: none; }
-  .btn.primary { background: var(--accent); color: #fff; }
-  .btn.primary:hover, .btn.primary:focus-visible { filter: brightness(1.12); }
-  .note { margin-top: 14px; font-size: 12px; line-height: 1.5; color: var(--muted); }
-  @media (max-width: 768px) { .btn { width: 100%; justify-content: center; } }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #0f1218; } .btn:hover, .btn:focus-visible { color: #0f1218; } }</style>
+.annexbtn{background:#fff;color:var(--blue);border:2px solid #fff;border-radius:999px;padding:6px 16px;font:700 13px "IBM Plex Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.annexbtn:hover{background:#edf5ff}
+.annexbtn.back{background:transparent;color:#fff}
+.annexbtn.back:hover{background:rgba(255,255,255,.15)}
+.hbar{display:grid;grid-template-columns:minmax(200px,34%) 1fr 54px;align-items:center;gap:10px;min-height:38px;position:relative}
+.hbar .n{font-size:13px;font-weight:500}
+.hbar .t{height:22px;background:#f4f4f4;position:relative}
+.hbar .f{height:100%;transition:filter .15s}
+.hbar:hover .f{filter:brightness(.85)}
+.hbar .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.hbar .p{font-size:11px;color:var(--muted);font-weight:400;display:block}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.acallout{background:#161616;color:#fff;padding:16px 20px;margin-bottom:14px;font-size:14px;border-left:4px solid var(--blue)}
+.acallout b{color:#78a9ff}
+@media(max-width:1000px){.agrid{grid-template-columns:1fr}.hbar{grid-template-columns:40% 1fr 48px}}
+@media print{.annexbtn{display:none}}
+</style>
 <!-- Selector de tema (Claro / Oscuro / Sistema) - autocontenido; ver notas en informes-gerenciales.md -->
 <script id="theme-switch">
 (function(){
@@ -504,7 +163,7 @@
    +'@media print{#theme-switch{display:none;}}';
 
   var btn=null,menu=null;
-  function lang(){var b=doc.getElementById('lang-en');return(b&&b.classList.contains('active'))?'en':'es';}
+  function lang(){var b=doc.getElementById('lang-en')||doc.getElementById('l-en');return(b&&(b.classList.contains('active')||b.classList.contains('on')))?'en':'es';}
   function refreshUI(){
     if(!btn){return;}
     var p=pref(),t=T[lang()];
@@ -543,7 +202,7 @@
         i=(e.key==='ArrowDown')?(i+1)%it.length:(i-1+it.length)%it.length;it[i].focus();
       }
     });
-    var ls=doc.querySelector('.lang-switch');
+    var ls=doc.querySelector('.lang-switch')||doc.querySelector('.lang');
     if(ls&&W.MutationObserver){new MutationObserver(refreshUI).observe(ls,{attributes:true,subtree:true,attributeFilter:['class']});}
     refreshUI();
   }
@@ -555,173 +214,257 @@
   if(doc.readyState==='loading'){doc.addEventListener('DOMContentLoaded',ready);}else{ready();}
 })();
 </script>
+<style id="dm-invert">
+/* Modo oscuro de los modulos con diseño propio (sin variables de tema): inversion de luminosidad conservando el tono */
+html[data-theme-eff="dark"]{filter:invert(1) hue-rotate(180deg);background:#fff;}
+html[data-theme-eff="dark"] #theme-switch,html[data-theme-eff="dark"] .fab-home{filter:invert(1) hue-rotate(180deg);}
+</style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="topbar">
-        <div class="brand">CEMEX<span>|</span>IBM</div>
-        <div class="topbar-right">
-          <div class="doc-type" data-i18n="docType">Informe Gerencial de Seguimiento</div>
-          <div class="lang-switch" role="group" aria-label="Language / Idioma">
-            <button type="button" id="lang-es" class="active" onclick="setLang('es')" title="Español">ES</button>
-            <button type="button" id="lang-en" onclick="setLang('en')" title="English">EN</button>
-          </div>
-        </div>
-      </div>
-      <h1 data-i18n="heroTitle">Módulo Cash-Apps</h1>
-      <p class="subtitle" data-i18n="c2Desc"></p>
+<header>
+  <div>
+    <h1 id="t-title"></h1>
+    <p id="t-sub"></p>
+  </div>
+  <div class="hright">
+    <span class="badge" id="t-upd"></span>
+    <button id="btn-annex" class="annexbtn"></button>
+    <span class="lang"><button id="l-es" class="on">ES</button><button id="l-en">EN</button></span>
+  </div>
+</header>
+
+<div id="view-main">
+<div class="filters" id="filters"></div>
+
+<main>
+  <h2 class="sec" id="t-sum"></h2>
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="card">
+      <h3 id="t-dn"></h3><div class="sub" id="t-dn-s"></div>
+      <div class="donutwrap" id="donut"></div>
     </div>
-  </header>
-
-  <main>
-    <h2 data-i18n="secTitle">Módulos del informe</h2>
-    <div class="wrap">
-      <div class="card c2 static">
-
-        <span class="num">02</span>
-        <div>
-          <div class="label" data-i18n="c2Label">Módulo</div>
-          <div class="title">Cash-Apps</div>
-          <div class="desc" data-i18n="c2Desc">Resultados de aplicación de pagos y métricas de cierre.</div>
-
-          <div class="exec-dashboard">
-            <!-- Hero Row: Total Procesados + % Automatización -->
-            <div class="exec-hero-row">
-              <div class="exec-hero-main">
-                <div class="k" data-i18n="c2Total">Total Procesados</div>
-                <div class="v">2,914 <span style="font-size:13px;font-weight:600;color:var(--muted);" data-i18n="c2Unit">correos</span></div>
-              </div>
-              <div class="exec-hero-badge">
-                <span class="pill-badge green">
-                  <span style="font-size:9px;">●</span> <span data-i18n="c2Auto">Auto:</span> 25.9%
-                </span>
-              </div>
-            </div>
-
-            <!-- Breakdown Grid -->
-            <div class="exec-grid-3">
-              <div class="exec-stat-card">
-                <span class="sk" data-i18n="c2Man">Manual</span>
-                <span class="sv">2,158</span>
-                <span style="font-size:11px;color:var(--muted);font-weight:600;">74.1%</span>
-              </div>
-              <div class="exec-stat-card">
-                <span class="sk" data-i18n="c2Bot">Bot</span>
-                <span class="sv green-val">756</span>
-                <span style="font-size:11px;color:#16a34a;font-weight:600;">25.9%</span>
-              </div>
-              <div class="exec-stat-card">
-                <span class="sk" data-i18n="c2Avg">T. Promedio</span>
-                <span class="sv" style="color:#0284c7;">13.16</span>
-                <span style="font-size:11px;color:var(--muted);font-weight:600;" data-i18n="c2Min">minutos</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="./"><span aria-hidden="true">←</span><span data-i18n="btnHome">Portada</span></a>
-        </div>
-        <p class="note" data-i18n="note">Resumen de indicadores del módulo según el consolidado de diciembre.</p>
-      </div>
+    <div class="card">
+      <h3 id="t-tl"></h3><div class="sub" id="t-tl-s"></div>
+      <div class="chart" id="line"></div>
+      <div class="lg"><span><i style="background:var(--blue)"></i><span id="lg-m"></span></span><span><i style="background:var(--amber)"></i><span id="lg-b"></span></span></div>
     </div>
-  </main>
+  </div>
 
-  <footer data-i18n="footerText">Resultados Diciembre Cemex</footer>
+  <div class="card" style="margin-bottom:14px">
+    <h3 id="t-av"></h3><div class="sub" id="t-av-s"></div>
+    <div class="chart" id="bars"></div>
+  </div>
 
-  <script>
-    const I18N = {
-      es: {
-        docTitle: "Resultados Diciembre Cemex",
-        docType: "Informe Gerencial de Seguimiento",
-        heroTitle: "Resultados Diciembre Cemex",
-        heroSub: "Seleccione un módulo para ver el detalle",
-        metaPeriodK: "Período",
-        metaPeriodV: "Diciembre 2026",
-        metaCutK: "Corte",
-        metaCutV: "21 Diciembre 2026",
-        metaModK: "Módulos",
-        secTitle: "Módulos del informe",
-        c1Label: "Torres",
-        c1Desc: "Presentación con corte al 21 de diciembre.",
-        c1Cvp: "CVP al 21 Dic",
-        c1Pron: "Pronóstico",
-        c1Pend: "Pendiente Recaudar",
-        c1Cump: "% Cumplimiento",
-        c1ProgLabel: "Avance global pronóstico",
-        c2Label: "Módulo",
-        c2Desc: "Resultados de aplicación de pagos y métricas de cierre.",
-        c2Total: "Total Procesados",
-        c2Unit: "correos",
-        c2Auto: "Auto:",
-        c2Man: "Manual",
-        c2Bot: "Bot",
-        c2Avg: "T. Promedio",
-        c2Min: "minutos",
-        c3Label: "Módulo",
-        c3Desc: "Solicitudes de Noviembre 2026.",
-        c3SolUnit: "solicitudes",
-        c3Total: "Total:",
-        c3RefasCem: "Refas Cemento",
-        c3ConcBonus: "Concretos Bonuses",
-        cta: "Abrir Módulo",
-        ctaSoon: "Próximamente",
-        footerText: "Resultados Diciembre Cemex · Corte 21 Diciembre 2026"
-      },
-      en: {
-        docTitle: "Cemex December Results",
-        docType: "Management Follow-up Report",
-        heroTitle: "Cemex December Results",
-        heroSub: "Select a module to view details",
-        metaPeriodK: "Period",
-        metaPeriodV: "December 2026",
-        metaCutK: "Cut-off",
-        metaCutV: "December 21, 2026",
-        metaModK: "Modules",
-        secTitle: "Report Modules",
-        c1Label: "Towers",
-        c1Desc: "Follow-up presentation as of December 21.",
-        c1Cvp: "CVP as of Dec 21",
-        c1Pron: "Forecast/Target",
-        c1Pend: "Pending to Collect",
-        c1Cump: "% Compliance",
-        c1ProgLabel: "Overall Target Progress",
-        c2Label: "Module",
-        c2Desc: "Payment application results and closing metrics.",
-        c2Total: "Total Processed",
-        c2Unit: "emails",
-        c2Auto: "Auto:",
-        c2Man: "Manual",
-        c2Bot: "Bot",
-        c2Avg: "Avg. Time",
-        c2Min: "minutes",
-        c3Label: "Module",
-        c3Desc: "November 2026 Requests.",
-        c3SolUnit: "requests",
-        c3Total: "Total:",
-        c3RefasCem: "Refas Cement",
-        c3ConcBonus: "Concrete Bonuses",
-        cta: "Open Module",
-        ctaSoon: "Coming soon",
-        footerText: "Cemex December Results · Cut-off December 21, 2026"
-      }
-    };
+  <div class="card">
+    <h3 id="t-tb"></h3><div class="sub" id="t-tb-s"></div>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </div>
+</main>
+</div>
 
-    Object.assign(I18N.es, { docTitle: "Cash-Apps · Resultados Diciembre Cemex", heroTitle: "Módulo Cash-Apps", btnHome: "Portada", note: "Resumen de indicadores del módulo según el consolidado de diciembre.", footerText: "Resultados Diciembre Cemex" });
-    Object.assign(I18N.en, { docTitle: "Cash-Apps · Cemex December Results", heroTitle: "Cash-Apps Module", btnHome: "Home", note: "Module indicators summary from the December consolidated report.", footerText: "Cemex December Results" });
+<div id="view-annex" hidden>
+<main>
+  <h2 class="sec" id="a-title"></h2>
+  <section class="kpis" id="a-kpis" style="grid-template-columns:repeat(4,1fr)"></section>
+  <div class="acallout" id="a-call"></div>
+  <div class="agrid">
+    <div class="card"><h3 id="a-h1"></h3><div class="sub" id="a-s1"></div><div id="a-c1"></div></div>
+    <div class="card"><h3 id="a-h3"></h3><div class="sub" id="a-s3"></div><table id="a-tbl"></table></div>
+  </div>
+</main>
+</div>
 
-    function setLang(lang) {
-      document.documentElement.lang = lang;
-      document.title = I18N[lang].docTitle;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-      document.getElementById('lang-es').classList.toggle('active', lang === 'es');
-      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
-    }
-    setLang('es');
-  </script>
+<script>
+const DATA = {"generated": "2026-12-15 15:55", "start": "2026-11-27", "end": "2026-11-30", "slots": [{"label": "11/27 08 - 10", "date": "2026-11-27", "manual": 10, "bot": 8, "min": 22.7}, {"label": "11/27 10 - 12", "date": "2026-11-27", "manual": 65, "bot": 10, "min": 16.08}, {"label": "11/27 12 - 14", "date": "2026-11-27", "manual": 96, "bot": 25, "min": 17.72}, {"label": "11/27 14 - 16", "date": "2026-11-27", "manual": 96, "bot": 29, "min": 15.92}, {"label": "11/27 16 - 18", "date": "2026-11-27", "manual": 94, "bot": 66, "min": 13.14}, {"label": "11/27 18 - 20", "date": "2026-11-27", "manual": 115, "bot": 41, "min": 14.02}, {"label": "11/27 20 - 22", "date": "2026-11-27", "manual": 79, "bot": 37, "min": 14.65}, {"label": "11/27 22 - 24", "date": "2026-11-27", "manual": 0, "bot": 2, "min": null}, {"label": "11/28 08 - 10", "date": "2026-11-28", "manual": 35, "bot": 6, "min": 43.51}, {"label": "11/28 10 - 12", "date": "2026-11-28", "manual": 68, "bot": 13, "min": 9.04}, {"label": "11/28 12 - 14", "date": "2026-11-28", "manual": 100, "bot": 15, "min": 11.1}, {"label": "11/28 14 - 16", "date": "2026-11-28", "manual": 57, "bot": 7, "min": 9.21}, {"label": "11/29 06 - 08", "date": "2026-11-29", "manual": 0, "bot": 1, "min": null}, {"label": "11/30 08 - 10", "date": "2026-11-30", "manual": 51, "bot": 1, "min": 37.61}, {"label": "11/30 10 - 12", "date": "2026-11-30", "manual": 116, "bot": 34, "min": 8.13}, {"label": "11/30 12 - 14", "date": "2026-11-30", "manual": 160, "bot": 50, "min": 6.54}, {"label": "11/30 14 - 16", "date": "2026-11-30", "manual": 157, "bot": 44, "min": 7.5}, {"label": "11/30 16 - 18", "date": "2026-11-30", "manual": 164, "bot": 87, "min": 9.06}, {"label": "11/30 18 - 20", "date": "2026-11-30", "manual": 298, "bot": 101, "min": 9.4}, {"label": "11/30 20 - 22", "date": "2026-11-30", "manual": 263, "bot": 106, "min": 15.7}, {"label": "11/30 22 - 24", "date": "2026-11-30", "manual": 134, "bot": 73, "min": 19.58}], "totals": {"manual": 2158, "bot": 756, "avgMin": 13.16}};
+const I18N = {
+ es:{loc:"es-CO",title:"📊 Reporte de Métricas de Fin de Mes",sub:"Correos procesados Manual (Pagos) vs Bot · Cierre {p}",upd:"Actualizado: {d}",
+  day:"DÍA",all:"Todos",clear:"✕ Quitar filtro",sum:"Resumen consolidado — {p}",
+  kTotal:"Total procesados",kTotalD:"{n} franjas horarias",kMan:"Manual (Pagos)",kManD:"Correos gestionados manualmente",kBot:"Bot",kBotD:"Correos procesados por el bot",
+  kPct:"% Automatización",kPctD:"Bot ÷ Total procesados",kAvg:"Tiempo promedio manual",kAvgD:"Minutos promedio de gestión manual",unitC:"correos",unitM:"min",
+  dn:"Porcentajes Bot y Manual",dnS:"Participación sobre el total de correos",man:"Manual",bot:"Bot",
+  tl:"Timeline de cierre",tlS:"Correos por franja de 2 horas (hora Colombia)",
+  av:"Tiempo promedio manual por franja",avS:"Minutos promedio · línea punteada = promedio total",
+  tb:"Detalle por franja",tbS:"Datos de los 4 Excel consolidados",
+  cSlot:"Franja",cMan:"Manual",cBot:"Bot",cTot:"Total",cPct:"% Bot",cMin:"Min. prom. manual",total:"TOTAL",
+  ttMan:"Manual (Pagos)",ttBot:"Bot",ttMin:"Min. prom.",nodata:"sin datos"},
+ en:{loc:"en-US",title:"📊 End-of-Month Metrics Report",sub:"Processed emails Manual (Payments) vs Bot · Closing {p}",upd:"Updated: {d}",
+  day:"DAY",all:"All",clear:"✕ Clear filter",sum:"Consolidated summary — {p}",
+  kTotal:"Total processed",kTotalD:"{n} time slots",kMan:"Manual (Payments)",kManD:"Emails handled manually",kBot:"Bot",kBotD:"Emails processed by the bot",
+  kPct:"Automation %",kPctD:"Bot ÷ Total processed",kAvg:"Avg. manual time",kAvgD:"Average minutes of manual handling",unitC:"emails",unitM:"min",
+  dn:"Bot vs Manual share",dnS:"Share of total emails",man:"Manual",bot:"Bot",
+  tl:"Closing timeline",tlS:"Emails per 2-hour slot (Colombia time)",
+  av:"Average manual time per slot",avS:"Average minutes · dashed line = overall average",
+  tb:"Detail by slot",tbS:"Data from the 4 Excel files consolidated",
+  cSlot:"Slot",cMan:"Manual",cBot:"Bot",cTot:"Total",cPct:"Bot %",cMin:"Avg. manual min.",total:"TOTAL",
+  ttMan:"Manual (Payments)",ttBot:"Bot",ttMin:"Avg. min",nodata:"no data"}
+};
+let lang="es", day="all";
+const $=id=>document.getElementById(id);
+const T=k=>I18N[lang][k];
+const fmt=(n,d=0)=>Number(n).toLocaleString(T("loc"),{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtDay=iso=>new Date(iso+"T12:00:00").toLocaleDateString(T("loc"),{day:"numeric",month:"short"}).replace(".","");
+const fmtPeriod=()=>fmtDay(DATA.start)+" – "+fmtDay(DATA.end)+" "+DATA.end.slice(0,4);
+const days=[...new Set(DATA.slots.map(s=>s.date))];
+const view=()=>day==="all"?DATA.slots:DATA.slots.filter(s=>s.date===day);
+
+function stats(sl){
+  const m=sl.reduce((a,s)=>a+s.manual,0), b=sl.reduce((a,s)=>a+s.bot,0);
+  let avg;
+  if(day==="all"&&DATA.totals.avgMin!=null) avg=DATA.totals.avgMin;
+  else{const w=sl.filter(s=>s.min!=null&&s.manual>0);const den=w.reduce((a,s)=>a+s.manual,0);
+       avg=den?w.reduce((a,s)=>a+s.min*s.manual,0)/den:null;}
+  return {m,b,t:m+b,pct:(m+b)?b/(m+b)*100:0,avg};
+}
+
+function renderFilters(){
+  let h=`<span class="lbl">${T("day")}</span><button class="pill ${day==="all"?"on":""}" data-d="all">${T("all")}</button>`;
+  days.forEach(d=>h+=`<button class="pill ${day===d?"on":""}" data-d="${d}">${fmtDay(d)}</button>`);
+  h+=`<button class="pill clear ${day!=="all"?"show":""}" data-d="all">${T("clear")}</button>`;
+  $("filters").innerHTML=h;
+  $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{day=b.dataset.d;render();});
+}
+
+function renderKpis(s,n){
+  const k=[
+   ["--blue",T("kTotal"),fmt(s.t),T("unitC"),T("kTotalD").replace("{n}",n)],
+   ["--purple",T("kMan"),fmt(s.m),T("unitC"),T("kManD")],
+   ["--amber-text",T("kBot"),fmt(s.b),T("unitC"),T("kBotD")],
+   ["--green",T("kPct"),fmt(s.pct,1)+"%","",T("kPctD")],
+   ["--teal",T("kAvg"),s.avg==null?"–":fmt(s.avg,2),s.avg==null?"":T("unitM"),T("kAvgD")]];
+  $("kpis").innerHTML=k.map(x=>`<div class="kpi" style="--c:var(${x[0]})"><div class="k">${x[1]}</div><div class="v">${x[2]}<small>${x[3]}</small></div><div class="d">${x[4]}</div></div>`).join("");
+}
+
+function renderDonut(s){
+  const R=70,C=2*Math.PI*R,pm=s.t?s.m/s.t:0,pb=1-pm;
+  $("donut").innerHTML=`<svg width="190" height="190" viewBox="0 0 190 190">
+   <circle cx="95" cy="95" r="${R}" fill="none" stroke="#e0e0e0" stroke-width="28"/>
+   <circle cx="95" cy="95" r="${R}" fill="none" stroke="#0f62fe" stroke-width="28" stroke-dasharray="${pm*C} ${C}" transform="rotate(-90 95 95)"/>
+   <circle cx="95" cy="95" r="${R}" fill="none" stroke="#f1c21b" stroke-width="28" stroke-dasharray="${pb*C} ${C}" stroke-dashoffset="${-pm*C}" transform="rotate(-90 95 95)"/>
+   <text x="95" y="93" text-anchor="middle" font-size="24" font-weight="700">${fmt(s.t)}</text>
+   <text x="95" y="112" text-anchor="middle" font-size="11" fill="#525252">${T("unitC")}</text></svg>
+   <div class="legend"><div><i style="background:#0f62fe"></i>${T("man")}: <b>${fmt(pm*100,1)}%</b> (${fmt(s.m)})</div>
+   <div><i style="background:#f1c21b"></i>${T("bot")}: <b>${fmt(pb*100,1)}%</b> (${fmt(s.b)})</div></div>`;
+}
+
+function niceMax(v){if(v<=0)return 10;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
+function smooth(pts){ if(pts.length<2)return"";let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],mx=(x0+x1)/2;d+=` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;}return d;}
+
+function hover(el,sl,xs,W,build){
+  const svg=el.querySelector("svg"),tip=el.querySelector(".tip");
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
+    let i=0,best=1e9;xs.forEach((v,j)=>{const dd=Math.abs(v-x);if(dd<best){best=dd;i=j;}});
+    tip.innerHTML=build(sl[i]);tip.style.opacity=1;
+    let left=xs[i]/W*r.width+12;if(left>r.width-170)left-=190;tip.style.left=left+"px";tip.style.top="10px";
+    svg.querySelectorAll(".hl").forEach(n=>n.setAttribute("opacity",n.dataset.i==i?1:0));};
+  svg.onmouseleave=()=>{tip.style.opacity=0;svg.querySelectorAll(".hl").forEach(n=>n.setAttribute("opacity",0));};
+}
+
+function renderLine(sl){
+  const W=1000,H=340,m={l:46,r:18,t:14,b:78},iw=W-m.l-m.r,ih=H-m.t-m.b,n=sl.length;
+  const ymax=niceMax(Math.max(1,...sl.map(s=>Math.max(s.manual,s.bot))));
+  const X=i=>m.l+(n>1?i*iw/(n-1):iw/2), Y=v=>m.t+ih-v/ymax*ih;
+  let g="";for(let i=0;i<=4;i++){const v=ymax/4*i,y=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#e0e0e0"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#525252">${fmt(v)}</text>`;}
+  const xs=sl.map((_,i)=>X(i));
+  const pm=sl.map((s,i)=>[X(i),Y(s.manual)]),pb=sl.map((s,i)=>[X(i),Y(s.bot)]);
+  let lab=sl.map((s,i)=>`<text transform="translate(${X(i)},${m.t+ih+14}) rotate(-45)" text-anchor="end" font-size="10.5" fill="#525252">${s.label}</text>`).join("");
+  const dots=(p,c)=>p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="${c}"/>`).join("");
+  const hl=sl.map((s,i)=>`<g class="hl" data-i="${i}" opacity="0"><line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${m.t+ih}" stroke="#8d8d8d" stroke-dasharray="3 3"/><circle cx="${X(i)}" cy="${Y(s.manual)}" r="6" fill="none" stroke="#0f62fe" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(s.bot)}" r="6" fill="none" stroke="#b28600" stroke-width="2"/></g>`).join("");
+  $("line").innerHTML=`<div class="tip"></div><svg viewBox="0 0 ${W} ${H}">${g}
+    <path d="${smooth(pb)}" fill="none" stroke="#f1c21b" stroke-width="2.5"/><path d="${smooth(pm)}" fill="none" stroke="#0f62fe" stroke-width="2.5"/>
+    ${dots(pb,"#f1c21b")}${dots(pm,"#0f62fe")}${lab}${hl}</svg>`;
+  hover($("line"),sl,xs,W,s=>`<b>${s.label}</b><br>${T("ttMan")}: ${fmt(s.manual)}<br>${T("ttBot")}: ${fmt(s.bot)}`);
+}
+
+function renderBars(sl,avg){
+  const W=1000,H=300,m={l:46,r:74,t:14,b:78},iw=W-m.l-m.r,ih=H-m.t-m.b,n=sl.length;
+  const vals=sl.map(s=>s.min||0),ymax=niceMax(Math.max(1,...vals,avg||0));
+  const slotW=iw/Math.max(n,1),bw=Math.min(34,slotW*.62),X=i=>m.l+slotW*(i+.5),Y=v=>m.t+ih-v/ymax*ih;
+  let g="";for(let i=0;i<=4;i++){const v=ymax/4*i,y=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#e0e0e0"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#525252">${fmt(v)}</text>`;}
+  const bars=sl.map((s,i)=>s.min==null?"":`<rect x="${X(i)-bw/2}" y="${Y(s.min)}" width="${bw}" height="${m.t+ih-Y(s.min)}" fill="${avg!=null&&s.min>avg*1.5?"#da1e28":"#009d9a"}" opacity=".85"/>`).join("");
+  const lab=sl.map((s,i)=>`<text transform="translate(${X(i)},${m.t+ih+14}) rotate(-45)" text-anchor="end" font-size="10.5" fill="#525252">${s.label}</text>`).join("");
+  const al=avg==null?"":`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#161616" stroke-dasharray="5 4"/><text x="${W-m.r+6}" y="${Y(avg)+4}" text-anchor="start" font-size="11" font-weight="600">${fmt(avg,2)} ${T("unitM")}</text>`;
+  const hl=sl.map((s,i)=>`<rect class="hl" data-i="${i}" opacity="0" x="${X(i)-slotW/2}" y="${m.t}" width="${slotW}" height="${ih}" fill="#0f62fe" fill-opacity=".08"/>`).join("");
+  $("bars").innerHTML=`<div class="tip"></div><svg viewBox="0 0 ${W} ${H}">${g}${hl}${bars}${al}${lab}</svg>`;
+  hover($("bars"),sl,sl.map((_,i)=>X(i)),W,s=>`<b>${s.label}</b><br>${T("ttMin")}: ${s.min==null?T("nodata"):fmt(s.min,2)}<br>${T("ttMan")}: ${fmt(s.manual)}`);
+}
+
+function renderTable(sl,s){
+  const mx=Math.max(1,...sl.map(x=>x.min||0));
+  const rows=sl.map(x=>{const t=x.manual+x.bot;return `<tr><td>${x.label}</td><td>${fmt(x.manual)}</td><td>${fmt(x.bot)}</td><td>${fmt(t)}</td><td>${t?fmt(x.bot/t*100,1)+"%":"–"}</td><td>${x.min==null?"–":fmt(x.min,2)+`<span class="mini" style="width:${x.min/mx*60}px"></span>`}</td></tr>`}).join("");
+  $("tbl").innerHTML=`<thead><tr><th>${T("cSlot")}</th><th>${T("cMan")}</th><th>${T("cBot")}</th><th>${T("cTot")}</th><th>${T("cPct")}</th><th>${T("cMin")}</th></tr></thead><tbody>${rows}</tbody>
+   <tfoot><tr><td>${T("total")}</td><td>${fmt(s.m)}</td><td>${fmt(s.b)}</td><td>${fmt(s.t)}</td><td>${fmt(s.pct,1)}%</td><td>${s.avg==null?"–":fmt(s.avg,2)}</td></tr></tfoot>`;
+}
+
+function render(){
+  document.documentElement.lang=lang;
+  const sl=view(),s=stats(sl),p=day==="all"?fmtPeriod():fmtDay(day)+" "+day.slice(0,4);
+  $("t-title").textContent=T("title");
+  $("t-sub").textContent=T("sub").replace("{p}",fmtPeriod());
+  const [d,t]=DATA.generated.split(" ");const dd=d.split("-").reverse().join("/");
+  $("t-upd").textContent=T("upd").replace("{d}",dd+" · "+t);
+  $("t-sum").textContent=T("sum").replace("{p}",p);
+  ["dn","dn-s","tl","tl-s","av","av-s","tb","tb-s"].forEach(k=>$("t-"+k).textContent=T(k.replace("-s","S")));
+  $("lg-m").textContent=T("ttMan");$("lg-b").textContent=T("ttBot");
+  $("l-es").classList.toggle("on",lang==="es");$("l-en").classList.toggle("on",lang==="en");
+  renderFilters();renderKpis(s,sl.length);renderDonut(s);renderLine(sl);renderBars(sl,s.avg);renderTable(sl,s);renderAnnex();
+}
+
+const ANNEX = {"mailbox": [["Bandeja de entrada", 63], ["Cash", 72], ["Pagos Tarjeta", 12], ["Liga Mail Order Ingresos", 3], ["Liga Mail Order Creacion", 9], ["Rastreos", 24], ["Facturacion Especial", 12], ["Desaplicaciones", 5]]};
+const A18 = {
+ es:{btn:"Anexos",back:"← Volver al reporte",title:"Anexos — Volumen de correos del cierre (Cash Apps)",
+  kTot:"Total correos",kTotD:"Suma de todos los buzones",kBox:"Buzones con correos",kBoxD:"de {n} buzones listados",
+  kTop:"Buzón con más volumen",kTopD:"{v} correos · {p}% del total",kConc:"Top 2 buzones",kConcD:"{v} de {t} correos",
+  call:"<b>{a}</b> y <b>{b}</b> concentran el <b>{p}%</b> del total de correos gestionados ({v} de {t}).",
+  h1:"Cantidad de correos por buzón",s1:"Volumen de cierre",
+  h3:"Detalle",s3:"Datos de «volumen cierre cash apps.xlsx»",
+  cName:"Buzón",cQty:"Cantidad",cPct:"% del total",tot:"TOTAL",tipQ:"Correos",tipP:"% del total"},
+ en:{btn:"Appendix",back:"← Back to report",title:"Appendix — Closing email volume (Cash Apps)",
+  kTot:"Total emails",kTotD:"Sum of all mailboxes",kBox:"Mailboxes with emails",kBoxD:"of {n} mailboxes listed",
+  kTop:"Highest-volume mailbox",kTopD:"{v} emails · {p}% of total",kConc:"Top 2 mailboxes",kConcD:"{v} of {t} emails",
+  call:"<b>{a}</b> and <b>{b}</b> account for <b>{p}%</b> of all emails handled ({v} of {t}).",
+  h1:"Emails per mailbox",s1:"Closing volume",
+  h3:"Detail",s3:"Data from «volumen cierre cash apps.xlsx»",
+  cName:"Mailbox",cQty:"Count",cPct:"% of total",tot:"TOTAL",tipQ:"Emails",tipP:"% of total"}
+};
+let view_="main";
+const AT=k=>A18[lang][k];
+function hbars(el,data,colors){
+  const tot=data.reduce((a,x)=>a+x[1],0)||1,mx=Math.max(1,...data.map(x=>x[1]));
+  $(el).innerHTML=data.map((x,i)=>`<div class="hbar" title="${AT("tipQ")}: ${x[1]} · ${AT("tipP")}: ${fmt(x[1]/tot*100,1)}%"><div class="n">${x[0]}</div><div class="t"><div class="f" style="width:${x[1]/mx*100}%;background:${colors(i,x)}"></div></div><div class="v">${fmt(x[1])}<span class="p">${fmt(x[1]/tot*100,1)}%</span></div></div>`).join("");
+}
+function renderAnnex(){
+  const mb=[...ANNEX.mailbox].sort((a,b)=>b[1]-a[1]);
+  const tot=mb.reduce((a,x)=>a+x[1],0),T0=tot||1,act=mb.filter(x=>x[1]>0).length;
+  const t2=(mb[0]?mb[0][1]:0)+(mb[1]?mb[1][1]:0),pc=fmt(t2/T0*100,0);
+  $("btn-annex").className="annexbtn"+(view_==="annex"?" back":"");
+  $("btn-annex").textContent=view_==="annex"?AT("back"):"📎 "+AT("btn");
+  $("a-title").textContent=AT("title");
+  const k=[["--blue",AT("kTot"),fmt(tot),AT("kTotD")],
+   ["--purple",AT("kBox"),fmt(act),AT("kBoxD").replace("{n}",mb.length)],
+   ["--teal",AT("kTop"),mb[0][0],AT("kTopD").replace("{v}",mb[0][1]).replace("{p}",fmt(mb[0][1]/T0*100,1))],
+   ["--green",AT("kConc"),pc+"%",AT("kConcD").replace("{v}",t2).replace("{t}",tot)]];
+  $("a-kpis").innerHTML=k.map((x,i)=>`<div class="kpi" style="--c:var(${x[0]})"><div class="k">${x[1]}</div><div class="v" style="${i==2?"font-size:22px;line-height:1.4":""}">${x[2]}</div><div class="d">${x[3]}</div></div>`).join("");
+  $("a-call").innerHTML=mb.length>1?AT("call").replace("{a}",mb[0][0]).replace("{b}",mb[1][0]).replace("{p}",pc).replace("{v}",t2).replace("{t}",tot):"";
+  $("a-call").style.display=mb.length>1?"":"none";
+  $("a-h1").textContent=AT("h1");$("a-s1").textContent=AT("s1");
+  $("a-h3").textContent=AT("h3");$("a-s3").textContent=AT("s3");
+  hbars("a-c1",mb,i=>i==0?"#0f62fe":i==1?"#78a9ff":"#8d8d8d");
+  $("a-tbl").innerHTML=`<thead><tr><th>${AT("cName")}</th><th>${AT("cQty")}</th><th>${AT("cPct")}</th></tr></thead><tbody>${mb.map(x=>`<tr><td>${x[0]}</td><td>${fmt(x[1])}</td><td>${fmt(x[1]/T0*100,1)}%</td></tr>`).join("")}</tbody><tfoot><tr><td>${AT("tot")}</td><td>${fmt(tot)}</td><td>100%</td></tr></tfoot>`;
+}
+function showView(v){
+  view_=v;
+  $("view-main").hidden=v!=="main";$("view-annex").hidden=v!=="annex";
+  history.replaceState(null,"",v==="annex"?"#anexos":location.pathname+location.search);
+  renderAnnex();window.scrollTo(0,0);
+}
+$("btn-annex").onclick=()=>showView(view_==="annex"?"main":"annex");
+$("l-es").onclick=()=>{lang="es";render()};$("l-en").onclick=()=>{lang="en";render()};
+render();
+if(location.hash==='#anexos')showView('annex');
+</script>
 <!-- Botón flotante: volver a la portada -->
 <a class="fab-home" id="fab-home" href="./" title="Volver a la portada" aria-label="Volver a la portada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="btnHome">Portada</span></a>
 <style>

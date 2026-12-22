@@ -1,427 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>Billing · Resultados Diciembre Cemex</title>
+<title>Backoffice – Solicitudes por Categoría | Noviembre 2026</title>
 <style>
-  :root {
-    --ink: #0b1b3f;
-    --navy: #1a1aa6;
-    --blue: #3b6fd4;
-    --green: #16a34a;
-    --purple: #7c3aed;
-    --red: #ef1c2f;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e3e8f0;
-    --bg: #f4f6fa;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Portada */
-  .hero {
-    background: var(--ink);
-    color: #fff;
-    border-bottom: 4px solid var(--red);
-  }
-  .hero-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 12px 48px 14px;
-  }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255,255,255,.16);
-    font-size: 12px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-  }
-  .brand { font-weight: 800; letter-spacing: .18em; }
-  .brand span { display: inline-block; margin: 0 10px; opacity: .4; font-weight: 400; }
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .doc-type { opacity: .75; font-size: 11.5px; }
-  .lang-switch {
-    display: inline-flex;
-    border: 1px solid rgba(255,255,255,.6);
-    border-radius: 999px;
-    overflow: hidden;
-    background: rgba(255,255,255,.1);
-  }
-  .lang-switch button {
-    background: transparent;
-    color: #fff;
-    border: none;
-    padding: 3px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    letter-spacing: .05em;
-    transition: all .15s ease;
-  }
-  .lang-switch button.active {
-    background: #fff;
-    color: var(--ink);
-  }
-  .hero h1 {
-    margin-top: 10px;
-    font-size: 24px;
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -.01em;
-  }
-  .hero .subtitle {
-    margin-top: 2px;
-    font-size: 13.5px;
-    font-weight: 300;
-    opacity: .85;
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px;
-    margin-top: 10px;
-  }
-  .meta div { min-width: 100px; }
-  .meta .k {
-    font-size: 10px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    opacity: .6;
-  }
-  .meta .v { margin-top: 2px; font-size: 14px; font-weight: 700; }
-
-  /* Módulos */
-  main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 48px 18px; }
-  h2 {
-    font-size: 12px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 700;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 18px;
-  }
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 18px 20px 16px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 2px 8px rgba(11, 27, 63, .04);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  }
-  .card:hover, .card:focus-visible {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(11, 27, 63, .10);
-    border-color: #cbd5e1;
-    outline: none;
-  }
-  .card .num {
-    position: absolute;
-    top: 16px;
-    right: 18px;
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--accent);
-    opacity: .2;
-  }
-  .card .label {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .card .title {
-    font-size: 21px;
-    font-weight: 800;
-    margin: 2px 0 4px;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .card .desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-bottom: 12px; }
-
-  /* Dashboard Ejecutivo de Métricas */
-  .exec-dashboard {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  
-  .exec-hero-row {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .exec-hero-main .k {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .exec-hero-main .v {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.1;
-    margin-top: 2px;
-    font-variant-numeric: tabular-nums;
-  }
-  .exec-hero-badge {
-    text-align: right;
-  }
-  .pill-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: .02em;
-  }
-  .pill-badge.red {
-    background: #fee2e2;
-    color: #dc2626;
-    border: 1px solid #fca5a5;
-  }
-  .pill-badge.green {
-    background: #dcfce7;
-    color: #15803d;
-    border: 1px solid #86efac;
-  }
-  .pill-badge.blue {
-    background: #e0e7ff;
-    color: #3730a3;
-    border: 1px solid #a5b4fc;
-  }
-  .pill-badge.purple {
-    background: #f3e8ff;
-    color: #6b21a8;
-    border: 1px solid #d8b4fe;
-  }
-
-  .exec-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-  .exec-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .exec-grid-4 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  .exec-stat-card {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 58px;
-    transition: background-color .12s ease;
-  }
-  .card:hover .exec-stat-card {
-    background: #fbfcfe;
-  }
-  .exec-stat-card .sk {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #64748b;
-    margin-bottom: 2px;
-  }
-  .exec-stat-card .sv {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.2;
-  }
-  .exec-stat-card .sv.accent-val {
-    color: var(--navy);
-  }
-  .exec-stat-card .sv.highlight-val {
-    color: #1a1aa6;
-  }
-  .exec-stat-card .sv.green-val {
-    color: #16a34a;
-  }
-  .exec-stat-card .sv.purple-val {
-    color: #7c3aed;
-  }
-  .exec-stat-card.featured {
-    background: #faf5ff;
-    border-color: #e9d5ff;
-  }
-  .exec-stat-card.featured .sk {
-    color: #7e22ce;
-  }
-
-  /* Barra de progreso de cumplimiento */
-  .progress-wrap {
-    margin-top: 2px;
-  }
-  .progress-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .progress-bar-track {
-    width: 100%;
-    height: 6px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 100%);
-  }
-
-  .card .cta {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .card .cta span.arrow {
-    font-size: 15px;
-    transition: transform .15s ease;
-  }
-  .card:hover .cta span.arrow {
-    transform: translateX(4px);
-  }
-
-  .c1 { --accent: var(--navy); }
-  .c2 { --accent: var(--green); }
-  .c3 { --accent: var(--purple); }
-
-  footer {
-    background: var(--ink);
-    color: rgba(255,255,255,.65);
-    text-align: center;
-    font-size: 12px;
-    letter-spacing: .08em;
-    padding: 16px 24px;
-  }
-
-  @media (max-width: 768px) {
-    .hero-inner { padding: 22px 24px 36px; }
-    .hero h1 { font-size: 30px; margin-top: 24px; }
-    .topbar { gap: 8px; }
-    .meta { gap: 20px; }
-    main { padding: 24px 18px 36px; }
-    .exec-grid-3 { grid-template-columns: 1fr; }
-  }
-
-  /* Módulos aún sin página publicada (Cash-Apps, Billing): sin enlace, sin efecto hover */
-  .card.soon { cursor: default; }
-  .card.soon:hover { transform: none; box-shadow: 0 2px 8px rgba(11, 27, 63, .04); border-color: var(--border); }
-  .card.soon .cta { color: var(--muted); }
-  .card.soon:hover .cta span.arrow { transform: none; }
-
-  /* Modo oscuro automático según el dispositivo */
-  :root { color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f1218; --text:#e7eaf1; --muted:#9ba5b8; --border:#2c3342; --ink:#e7eaf1; }
-    .hero, footer { background: #0b1b3f; }
-    .hero { color: #fff; }
-    .card { background: #171b24; box-shadow: none; }
-    .card:hover, .card:focus-visible { border-color: #3a4560; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
-    .c1 { --accent: #8b9cff; }
-    .c3 { --accent: #a78bfa; }
-    .card .title { color: #e7eaf1; }
-    .exec-hero-row { background: linear-gradient(135deg, #1b2030 0%, #171b24 100%); }
-    .exec-stat-card { background: #1b2030; }
-    .card:hover .exec-stat-card { background: #202638; }
-    .exec-stat-card .sk { color: #9ba5b8; }
-    .exec-stat-card .sv, .exec-hero-main .v { color: #e7eaf1; }
-    .exec-stat-card .sv.accent-val, .exec-stat-card .sv.highlight-val { color: #9fb0ff; }
-    .exec-stat-card .sv.green-val { color: #4fd68b; }
-    .exec-stat-card .sv.purple-val { color: #b79bff; }
-    .exec-stat-card.featured { background: #231c38; border-color: #3d2f66; }
-    .progress-bar-track { background: #2a3040; }
-    .pill-badge.green { background: #12281c; color: #6fe0a0; border-color: #2f8f5b; }
-    .pill-badge.purple { background: #231c38; color: #c3adff; border-color: #5b44a0; }
-    .pill-badge.red { background: #321a1d; color: #ff8a94; border-color: #7a2a33; }
-    .pill-badge.blue { background: #1f2647; color: #9fb0ff; border-color: #3a4590; }
-    /* colores claros definidos en línea */
-    [style*="background:#fef2f2"] { background: #2b1618 !important; border-color: #6e2a31 !important; }
-    [style*="color:#991b1b"] { color: #ff9aa3 !important; }
-    [style*="color:#dc2626"] { color: #ff6b78 !important; }
-    [style*="color:#b91c1c"] { color: #ff6b78 !important; }
-    [style*="color:#16a34a"] { color: #4fd68b !important; }
-    [style*="color:#0284c7"] { color: #5cc4ff !important; }
-  }
-
-  /* Página Collections (corte 21 Dic) */
-  .wrap { max-width: 680px; }
-  .card.static:hover { transform: none; box-shadow: 0 2px 8px rgba(11, 27, 63, .04); border-color: var(--border); }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 22px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: background .15s ease, color .15s ease; }
-  .btn:hover, .btn:focus-visible { background: var(--accent); color: #fff; outline: none; }
-  .btn.primary { background: var(--accent); color: #fff; }
-  .btn.primary:hover, .btn.primary:focus-visible { filter: brightness(1.12); }
-  .note { margin-top: 14px; font-size: 12px; line-height: 1.5; color: var(--muted); }
-  @media (max-width: 768px) { .btn { width: 100%; justify-content: center; } }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #0f1218; } .btn:hover, .btn:focus-visible { color: #0f1218; } }</style>
+:root{--navy:#07194b;--blue:#087eb5;--blue2:#1598e5;--pale:#eaf2fb;--red:#e30620;--orange:#ef741f;--gray:#d9dee5;--muted:#71809a}
+*{box-sizing:border-box} body{margin:0;background:#f7f9fc;color:var(--navy);font-family:Arial,Helvetica,sans-serif;padding:22px}
+.dashboard{max-width:1600px;margin:auto;background:#fff;border-radius:20px;padding:22px 24px 18px;box-shadow:0 8px 30px rgba(9,35,75,.08);overflow:hidden}
+.header{display:flex;align-items:center;gap:26px;min-height:88px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:18px;flex-shrink:0}.cemex{font-weight:900;font-style:italic;font-size:30px;letter-spacing:-1.5px;color:#071c70;display:flex;align-items:center;gap:7px}.slashes{width:38px;height:34px;position:relative;display:inline-block}.slashes:before,.slashes:after{content:"";position:absolute;top:1px;width:12px;height:31px;transform:skew(-32deg);background:#ed1530}.slashes:after{left:18px;background:#111d8c}.brand-divider{height:50px;border-left:2px solid #c8ced8}.ibm{font-family:Georgia,serif;font-weight:900;font-size:34px;letter-spacing:1px;color:#0875b9;text-shadow:1px 1px #b8d7ec}.head-icon{color:#087ab8;font-size:54px;line-height:1;margin-left:55px}.heading h1{font-size:clamp(24px,3vw,42px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-1px}.heading p{margin:5px 0 0;color:#72819a;font-size:clamp(18px,2.2vw,31px);font-weight:700}.heading p strong{color:#1688d3}.corner-mark{margin-left:auto;width:100px;height:74px;position:relative;flex-shrink:0}.corner-mark:before,.corner-mark:after{content:"";position:absolute;top:5px;width:48px;height:67px;transform:skew(-34deg);background:#ed1530}.corner-mark:before{left:9px}.corner-mark:after{left:52px;background:#111d8c}
+.main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:stretch}.side{display:flex;flex-direction:column;gap:18px;padding-top:20px}.metric{border-radius:17px;min-height:150px;padding:22px 24px;display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#0c4777,#082b58);color:#fff;box-shadow:0 2px 5px #0b2d5a22}.metric .ico{font-size:48px;line-height:1}.metric .label{font-size:22px;font-weight:700}.metric .value{font-size:78px;font-weight:800;line-height:1.05;text-align:center}.metric.light{background:#e8eef8;color:var(--navy);box-shadow:none}.metric.period{background:linear-gradient(145deg,#e7f1ff,#dceaff);color:var(--navy);position:relative;overflow:hidden}.metric.period:after{content:"";position:absolute;bottom:0;left:0;right:0;height:12px;background:#148fe0;clip-path:polygon(0 70%,100% 0,100% 100%,0 100%)}.metric.period .value{font-size:28px;line-height:1.3}.metric .stack{flex:1}.metric .label.small{font-size:21px;line-height:1.15}.chart-panel{border:1.5px solid #dce1e8;border-radius:24px;padding:18px 24px 12px;min-height:580px;display:grid;grid-template-columns:minmax(280px,330px) minmax(0,1fr);gap:8px}.category-list{display:grid;grid-template-rows:repeat(13,1fr);padding:2px 0 38px}.category{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;white-space:nowrap;letter-spacing:-.3px}.category .icon{width:70px;height:34px;border-radius:24px;background:#eaf4ff;display:grid;place-items:center;color:#0b3d6d;font-size:24px;flex-shrink:0}.plot{position:relative;min-width:0;padding-bottom:48px}.plot-area{height:100%;position:relative;min-height:510px;border-left:3px solid #071b4c;margin-left:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(11.111% - 1px),#d8dce2 calc(11.111% - 1px),#d8dce2 11.111%)}.bars{height:100%;display:grid;grid-template-rows:repeat(13,1fr);position:relative}.bar-row{display:flex;align-items:center;position:relative}.bar{height:25px;min-width:0;background:linear-gradient(90deg,#0879ae,#0875b1);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:white;font-size:19px;font-weight:800}.bar.orange{background:#ef741f}.zero{font-size:19px;color:#858585;font-weight:700;margin-left:12px}.bar-value{font-size:19px;color:#666;font-weight:700;margin-left:8px}.axis{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:space-between;font-size:19px;color:#17213c;transform:translateX(-1px)}.axis-title{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:19px;font-weight:700;white-space:nowrap}
+.alert{margin:34px -8px 0;border:2px solid var(--red);border-radius:22px;display:grid;grid-template-columns:410px 1fr;min-height:145px;overflow:hidden;background:#fff0f1}.alert-label{background:var(--red);color:#fff;display:flex;align-items:center;gap:24px;padding:20px 34px;font-size:34px;font-weight:800;line-height:1.15}.alert-label .warning{font-size:65px;border-right:2px solid #fff;padding-right:24px}.alert-text{padding:20px 34px;display:flex;align-items:center;font-size:clamp(20px,2.1vw,30px);line-height:1.25;font-weight:800}.alert-text strong{color:#d7192d;margin-left:8px}
+@media(max-width:1050px){body{padding:10px}.dashboard{padding:16px}.header{gap:12px;flex-wrap:wrap}.head-icon{margin-left:8px}.corner-mark{display:none}.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(3,1fr);padding:0}.metric{min-height:120px;padding:14px}.metric .value{font-size:48px}.chart-panel{grid-template-columns:270px minmax(0,1fr);padding:14px;min-height:520px}.category{font-size:15px}.category .icon{width:48px;font-size:19px}.plot-area{min-height:455px}.alert{grid-template-columns:280px 1fr}.alert-label{font-size:25px;padding:16px}.alert-text{font-size:21px;padding:16px}}
+@media(max-width:650px){.brand{gap:10px}.cemex{font-size:22px}.ibm{font-size:26px}.brand-divider{height:36px}.head-icon{font-size:38px}.heading{flex:1 1 100%;order:3}.side{grid-template-columns:1fr}.metric{min-height:95px}.metric .value{font-size:42px}.chart-panel{grid-template-columns:1fr;gap:0}.category-list{padding:0;grid-template-rows:repeat(13,35px)}.category{font-size:14px}.category .icon{height:28px;width:48px}.plot{padding-bottom:45px}.plot-area{min-height:455px}.alert{grid-template-columns:1fr}.alert-label{justify-content:center}.alert-text{font-size:19px}.axis{font-size:13px}.axis-title{font-size:14px}}
+</style>
 <!-- Selector de tema (Claro / Oscuro / Sistema) - autocontenido; ver notas en informes-gerenciales.md -->
 <script id="theme-switch">
 (function(){
@@ -504,7 +97,7 @@
    +'@media print{#theme-switch{display:none;}}';
 
   var btn=null,menu=null;
-  function lang(){var b=doc.getElementById('lang-en');return(b&&b.classList.contains('active'))?'en':'es';}
+  function lang(){var b=doc.getElementById('lang-en')||doc.getElementById('l-en');return(b&&(b.classList.contains('active')||b.classList.contains('on')))?'en':'es';}
   function refreshUI(){
     if(!btn){return;}
     var p=pref(),t=T[lang()];
@@ -543,7 +136,7 @@
         i=(e.key==='ArrowDown')?(i+1)%it.length:(i-1+it.length)%it.length;it[i].focus();
       }
     });
-    var ls=doc.querySelector('.lang-switch');
+    var ls=doc.querySelector('.lang-switch')||doc.querySelector('.lang');
     if(ls&&W.MutationObserver){new MutationObserver(refreshUI).observe(ls,{attributes:true,subtree:true,attributeFilter:['class']});}
     refreshUI();
   }
@@ -555,174 +148,42 @@
   if(doc.readyState==='loading'){doc.addEventListener('DOMContentLoaded',ready);}else{ready();}
 })();
 </script>
+<style id="dm-invert">
+/* Modo oscuro de los modulos con diseño propio (sin variables de tema): inversion de luminosidad conservando el tono */
+html[data-theme-eff="dark"]{filter:invert(1) hue-rotate(180deg);background:#fff;}
+html[data-theme-eff="dark"] #theme-switch,html[data-theme-eff="dark"] .fab-home{filter:invert(1) hue-rotate(180deg);}
+</style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="topbar">
-        <div class="brand">CEMEX<span>|</span>IBM</div>
-        <div class="topbar-right">
-          <div class="doc-type" data-i18n="docType">Informe Gerencial de Seguimiento</div>
-          <div class="lang-switch" role="group" aria-label="Language / Idioma">
-            <button type="button" id="lang-es" class="active" onclick="setLang('es')" title="Español">ES</button>
-            <button type="button" id="lang-en" onclick="setLang('en')" title="English">EN</button>
-          </div>
-        </div>
-      </div>
-      <h1 data-i18n="heroTitle">Módulo Billing</h1>
-      <p class="subtitle" data-i18n="c3Desc"></p>
-    </div>
+<div class="dashboard">
+  <header class="header">
+    <div class="brand"><div class="cemex"><span class="slashes"></span>CEMEX</div><div class="brand-divider"></div><div class="ibm">IBM</div></div>
+    <div class="head-icon">▱</div>
+    <div class="heading"><h1>Backoffice – Solicitudes por Categoría</h1><p>Gestión Operativa – <strong>Noviembre 2026</strong></p></div>
+    <div class="corner-mark"></div>
   </header>
-
-  <main>
-    <h2 data-i18n="secTitle">Módulos del informe</h2>
-    <div class="wrap">
-      <div class="card c3 static">
-
-        <span class="num">03</span>
-        <div>
-          <div class="label" data-i18n="c3Label">Módulo</div>
-          <div class="title">Billing</div>
-          <div class="desc" data-i18n="c3Desc">Solicitudes de Noviembre 2026.</div>
-
-          <div class="exec-dashboard">
-            <!-- Hero Row: Solicitud Top (Cement Bonus) + Total -->
-            <div class="exec-hero-row">
-              <div class="exec-hero-main">
-                <div class="k">Cement Bonus</div>
-                <div class="v purple-val">79 <span style="font-size:13px;font-weight:600;color:var(--muted);" data-i18n="c3SolUnit">solicitudes</span></div>
-              </div>
-              <div class="exec-hero-badge">
-                <span class="pill-badge purple">
-                  <span data-i18n="c3Total">Total:</span> 112
-                </span>
-              </div>
-            </div>
-
-            <!-- Categories Grid -->
-            <div class="exec-grid-4">
-              <div class="exec-stat-card">
-                <span class="sk">Refas 1</span>
-                <span class="sv">4</span>
-              </div>
-              <div class="exec-stat-card">
-                <span class="sk">Refas 2</span>
-                <span class="sv" style="color:var(--muted);">0</span>
-              </div>
-              <div class="exec-stat-card">
-                <span class="sk" data-i18n="c3RefasCem">Refas Cemento</span>
-                <span class="sv">2</span>
-              </div>
-              <div class="exec-stat-card">
-                <span class="sk" data-i18n="c3ConcBonus">Concretos Bonuses</span>
-                <span class="sv">6</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="./"><span aria-hidden="true">←</span><span data-i18n="btnHome">Portada</span></a>
-        </div>
-        <p class="note" data-i18n="note">Resumen de indicadores del módulo según el consolidado de diciembre.</p>
-      </div>
-    </div>
+  <main class="main">
+    <aside class="side">
+      <section class="metric"><div class="ico">▱</div><div class="stack"><div class="label">Total Solicitudes</div><div class="value">112</div></div></section>
+      <section class="metric light"><div class="ico">⚙</div><div class="stack"><div class="label small">Categorías<br>Gestión</div><div class="value">12</div></div></section>
+      <section class="metric period"><div class="ico">▦</div><div class="stack"><div class="label">Periodo</div><div class="value">Noviembre 2026</div></div></section>
+    </aside>
+    <section class="chart-panel" aria-label="Solicitudes por categoría">
+      <div class="category-list" id="categories"></div>
+      <div class="plot"><div class="plot-area"><div class="bars" id="bars"></div></div><div class="axis" id="axis"></div><div class="axis-title">Cantidad de Solicitudes</div></div>
+    </section>
   </main>
-
-  <footer data-i18n="footerText">Resultados Diciembre Cemex</footer>
-
-  <script>
-    const I18N = {
-      es: {
-        docTitle: "Resultados Diciembre Cemex",
-        docType: "Informe Gerencial de Seguimiento",
-        heroTitle: "Resultados Diciembre Cemex",
-        heroSub: "Seleccione un módulo para ver el detalle",
-        metaPeriodK: "Período",
-        metaPeriodV: "Diciembre 2026",
-        metaCutK: "Corte",
-        metaCutV: "21 Diciembre 2026",
-        metaModK: "Módulos",
-        secTitle: "Módulos del informe",
-        c1Label: "Torres",
-        c1Desc: "Presentación con corte al 21 de diciembre.",
-        c1Cvp: "CVP al 21 Dic",
-        c1Pron: "Pronóstico",
-        c1Pend: "Pendiente Recaudar",
-        c1Cump: "% Cumplimiento",
-        c1ProgLabel: "Avance global pronóstico",
-        c2Label: "Módulo",
-        c2Desc: "Resultados de aplicación de pagos y métricas de cierre.",
-        c2Total: "Total Procesados",
-        c2Unit: "correos",
-        c2Auto: "Auto:",
-        c2Man: "Manual",
-        c2Bot: "Bot",
-        c2Avg: "T. Promedio",
-        c2Min: "minutos",
-        c3Label: "Módulo",
-        c3Desc: "Solicitudes de Noviembre 2026.",
-        c3SolUnit: "solicitudes",
-        c3Total: "Total:",
-        c3RefasCem: "Refas Cemento",
-        c3ConcBonus: "Concretos Bonuses",
-        cta: "Abrir Módulo",
-        ctaSoon: "Próximamente",
-        footerText: "Resultados Diciembre Cemex · Corte 21 Diciembre 2026"
-      },
-      en: {
-        docTitle: "Cemex December Results",
-        docType: "Management Follow-up Report",
-        heroTitle: "Cemex December Results",
-        heroSub: "Select a module to view details",
-        metaPeriodK: "Period",
-        metaPeriodV: "December 2026",
-        metaCutK: "Cut-off",
-        metaCutV: "December 21, 2026",
-        metaModK: "Modules",
-        secTitle: "Report Modules",
-        c1Label: "Towers",
-        c1Desc: "Follow-up presentation as of December 21.",
-        c1Cvp: "CVP as of Dec 21",
-        c1Pron: "Forecast/Target",
-        c1Pend: "Pending to Collect",
-        c1Cump: "% Compliance",
-        c1ProgLabel: "Overall Target Progress",
-        c2Label: "Module",
-        c2Desc: "Payment application results and closing metrics.",
-        c2Total: "Total Processed",
-        c2Unit: "emails",
-        c2Auto: "Auto:",
-        c2Man: "Manual",
-        c2Bot: "Bot",
-        c2Avg: "Avg. Time",
-        c2Min: "minutes",
-        c3Label: "Module",
-        c3Desc: "November 2026 Requests.",
-        c3SolUnit: "requests",
-        c3Total: "Total:",
-        c3RefasCem: "Refas Cement",
-        c3ConcBonus: "Concrete Bonuses",
-        cta: "Open Module",
-        ctaSoon: "Coming soon",
-        footerText: "Cemex December Results · Cut-off December 21, 2026"
-      }
-    };
-
-    Object.assign(I18N.es, { docTitle: "Billing · Resultados Diciembre Cemex", heroTitle: "Módulo Billing", btnHome: "Portada", note: "Resumen de indicadores del módulo según el consolidado de diciembre.", footerText: "Resultados Diciembre Cemex" });
-    Object.assign(I18N.en, { docTitle: "Billing · Cemex December Results", heroTitle: "Billing Module", btnHome: "Home", note: "Module indicators summary from the December consolidated report.", footerText: "Cemex December Results" });
-
-    function setLang(lang) {
-      document.documentElement.lang = lang;
-      document.title = I18N[lang].docTitle;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-      document.getElementById('lang-es').classList.toggle('active', lang === 'es');
-      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
-    }
-    setLang('es');
-  </script>
+  <section class="alert"><div class="alert-label"><span class="warning">⚠</span><span>Alerta<br>Operativa</span></div><div class="alert-text">Tenemos un gran número de solicitudes de bonificaciones pendientes de aprobación por parte de los gerentes y directores; la Vicepresidencia más afectada es <strong>Distribución.</strong></div></section>
+</div>
+<script>
+const data=[
+ ['SPECIAL INVOICING',10,'▤','orange'],['ANTICIPATED',2,'▦','blue'],['REFAS VINS',1,'⟳','blue'],['REFAS 2',0,'▤','blue'],['REFAS 1',4,'▤','blue'],['REFAS CEMENTO',2,'♧','blue'],['CEMENT BONUS',79,'⬡','blue'],['CONCRETE BONUSES',6,'♧','blue'],['BONUS AGGREGATES',4,'▧','blue'],['BACK OFFICE PORTFOLIO',4,'▱','orange'],['OTHER BUSINESSES',0,'•••','blue'],['ANTICIPATED PROMEXMA',2,'◷','blue'],['PROMEXMA',6,'▤','blue']
+];
+const max=90;
+document.getElementById('categories').innerHTML=data.map(d=>`<div class="category"><span class="icon">${d[2]}</span><span>${d[0]}</span></div>`).join('');
+document.getElementById('bars').innerHTML=data.map(d=>`<div class="bar-row">${d[1]===0?'<span class="zero">0</span>':`<div class="bar ${d[3]==='orange'?'orange':''}" style="width:${d[1]/max*100}%">${d[1]}</div>`}</div>`).join('');
+document.getElementById('axis').innerHTML=Array.from({length:10},(_,i)=>`<span>${i*10}</span>`).join('');
+</script>
 <!-- Botón flotante: volver a la portada -->
 <a class="fab-home" id="fab-home" href="./" title="Volver a la portada" aria-label="Volver a la portada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span data-i18n="btnHome">Portada</span></a>
 <style>
