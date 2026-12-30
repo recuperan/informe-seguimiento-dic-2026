@@ -586,11 +586,11 @@
               <div class="exec-hero-row">
                 <div class="exec-hero-main">
                   <div class="k">Cement Bonus</div>
-                  <div class="v purple-val">56 <span style="font-size:13px;font-weight:600;color:var(--muted);" data-i18n="c3SolUnit">solicitudes</span></div>
+                  <div class="v purple-val">70 <span style="font-size:13px;font-weight:600;color:var(--muted);" data-i18n="c3SolUnit">solicitudes</span></div>
                 </div>
                 <div class="exec-hero-badge">
                   <span class="pill-badge purple">
-                    <span data-i18n="c3Total">Total:</span> 102
+                    <span data-i18n="c3Total">Total:</span> 135
                   </span>
                 </div>
               </div>
@@ -599,11 +599,11 @@
               <div class="exec-grid-4">
                 <div class="exec-stat-card">
                   <span class="sk">Refas 1</span>
-                  <span class="sv" style="color:var(--muted);">0</span>
+                  <span class="sv">1</span>
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk">Refas 2</span>
-                  <span class="sv" style="color:var(--muted);">0</span>
+                  <span class="sv">2</span>
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c3RefasCem">Refas Cemento</span>
@@ -611,13 +611,17 @@
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c3ConcBonus">Concretos Bonuses</span>
-                  <span class="sv" style="color:var(--muted);">0</span>
+                  <span class="sv">16</span>
                 </div>
               </div>
             </div>
           </div>
           <div class="cta">
-            <span data-i18n="cta">Abrir M&oacute;dulo</span>
+            <div class="cta-buttons">
+              <span data-i18n="cta">Abrir M&oacute;dulo</span>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing-11');" title="Corte 11:00 am">11:00 am</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing');" title="Corte 6:00 pm">6:00 pm</button>
+            </div>
             <span class="arrow">&rarr;</span>
           </div>
         </div>
@@ -5740,7 +5744,7 @@ if(location.hash==='#anexos')showView('annex');
 </html>
   </template>
 
-  <template id="tpl-billing">
+  <template id="tpl-billing-11">
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5800,6 +5804,71 @@ const max=60;
 document.getElementById('categories').innerHTML=data.map(d=>`<div class="category"><span class="icon">${d[2]}</span><span>${d[0]}</span></div>`).join('');
 document.getElementById('bars').innerHTML=data.map(d=>`<div class="bar-row">${d[1]===0?'<span class="zero">0</span>':`<div class="bar ${d[3]==='orange'?'orange':''}" style="width:${d[1]/max*100}%">${d[1]}</div>`}</div>`).join('');
 document.getElementById('axis').innerHTML=Array.from({length:7},(_,i)=>`<span>${i*10}</span>`).join('');
+</script>
+</body>
+</html>
+  </template>
+
+  <template id="tpl-billing">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backoffice – Solicitudes por Categoría | Diciembre 2026</title>
+<style>
+:root{--navy:#07194b;--blue:#087eb5;--blue2:#1598e5;--pale:#eaf2fb;--red:#e30620;--orange:#ef741f;--gray:#d9dee5;--muted:#71809a}
+*{box-sizing:border-box} body{margin:0;background:#f7f9fc;color:var(--navy);font-family:Arial,Helvetica,sans-serif;padding:22px}
+.dashboard{max-width:1600px;margin:auto;background:#fff;border-radius:20px;padding:22px 24px 18px;box-shadow:0 8px 30px rgba(9,35,75,.08);overflow:hidden}
+.header{display:flex;align-items:center;gap:26px;min-height:88px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:18px;flex-shrink:0}.cemex{font-weight:900;font-style:italic;font-size:30px;letter-spacing:-1.5px;color:#071c70;display:flex;align-items:center;gap:7px}.slashes{width:38px;height:34px;position:relative;display:inline-block}.slashes:before,.slashes:after{content:"";position:absolute;top:1px;width:12px;height:31px;transform:skew(-32deg);background:#ed1530}.slashes:after{left:18px;background:#111d8c}.brand-divider{height:50px;border-left:2px solid #c8ced8}.ibm{font-family:Georgia,serif;font-weight:900;font-size:34px;letter-spacing:1px;color:#0875b9;text-shadow:1px 1px #b8d7ec}.head-icon{color:#087ab8;font-size:54px;line-height:1;margin-left:55px}.heading h1{font-size:clamp(24px,3vw,42px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-1px}.heading p{margin:5px 0 0;color:#72819a;font-size:clamp(18px,2.2vw,31px);font-weight:700}.heading p strong{color:#1688d3}.corner-mark{margin-left:auto;width:100px;height:74px;position:relative;flex-shrink:0}.corner-mark:before,.corner-mark:after{content:"";position:absolute;top:5px;width:48px;height:67px;transform:skew(-34deg);background:#ed1530}.corner-mark:before{left:9px}.corner-mark:after{left:52px;background:#111d8c}
+.main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:stretch}.side{display:flex;flex-direction:column;gap:18px;padding-top:20px}.metric{border-radius:17px;min-height:150px;padding:22px 24px;display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#0c4777,#082b58);color:#fff;box-shadow:0 2px 5px #0b2d5a22}.metric .ico{font-size:48px;line-height:1}.metric .label{font-size:22px;font-weight:700}.metric .value{font-size:78px;font-weight:800;line-height:1.05;text-align:center}.metric.light{background:#e8eef8;color:var(--navy);box-shadow:none}.metric.period{background:linear-gradient(145deg,#e7f1ff,#dceaff);color:var(--navy);position:relative;overflow:hidden}.metric.period:after{content:"";position:absolute;bottom:0;left:0;right:0;height:12px;background:#148fe0;clip-path:polygon(0 70%,100% 0,100% 100%,0 100%)}.metric.period .value{font-size:28px;line-height:1.3}.metric .stack{flex:1}.metric .label.small{font-size:21px;line-height:1.15}.chart-panel{border:1.5px solid #dce1e8;border-radius:24px;padding:18px 24px 12px;min-height:580px;display:grid;grid-template-columns:minmax(280px,330px) minmax(0,1fr);gap:8px}.category-list{display:grid;grid-template-rows:repeat(13,1fr);padding:2px 0 38px}.category{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;white-space:nowrap;letter-spacing:-.3px}.category .icon{width:70px;height:34px;border-radius:24px;background:#eaf4ff;display:grid;place-items:center;color:#0b3d6d;font-size:24px;flex-shrink:0}.plot{position:relative;min-width:0;padding-bottom:48px}.plot-area{height:100%;position:relative;min-height:510px;border-left:3px solid #071b4c;margin-left:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(11.111% - 1px),#d8dce2 calc(11.111% - 1px),#d8dce2 11.111%)}.bars{height:100%;display:grid;grid-template-rows:repeat(13,1fr);position:relative}.bar-row{display:flex;align-items:center;position:relative}.bar{height:25px;min-width:0;background:linear-gradient(90deg,#0879ae,#0875b1);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:white;font-size:19px;font-weight:800}.bar.orange{background:#ef741f}.zero{font-size:19px;color:#858585;font-weight:700;margin-left:12px}.bar-value{font-size:19px;color:#666;font-weight:700;margin-left:8px}.axis{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:space-between;font-size:19px;color:#17213c;transform:translateX(-1px)}.axis-title{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:19px;font-weight:700;white-space:nowrap}
+.alert{margin:34px -8px 0;border:2px solid var(--red);border-radius:22px;display:grid;grid-template-columns:410px 1fr;min-height:145px;overflow:hidden;background:#fff0f1}.alert-label{background:var(--red);color:#fff;display:flex;align-items:center;gap:24px;padding:20px 34px;font-size:34px;font-weight:800;line-height:1.15}.alert-label .warning{font-size:65px;border-right:2px solid #fff;padding-right:24px}.alert-text{padding:20px 34px;display:flex;align-items:center;font-size:clamp(20px,2.1vw,30px);line-height:1.25;font-weight:800}.alert-text strong{color:#d7192d;margin-left:8px}
+@media(max-width:1050px){body{padding:10px}.dashboard{padding:16px}.header{gap:12px;flex-wrap:wrap}.head-icon{margin-left:8px}.corner-mark{display:none}.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(3,1fr);padding:0}.metric{min-height:120px;padding:14px}.metric .value{font-size:48px}.chart-panel{grid-template-columns:270px minmax(0,1fr);padding:14px;min-height:520px}.category{font-size:15px}.category .icon{width:48px;font-size:19px}.plot-area{min-height:455px}.alert{grid-template-columns:280px 1fr}.alert-label{font-size:25px;padding:16px}.alert-text{font-size:21px;padding:16px}}
+@media(max-width:650px){.brand{gap:10px}.cemex{font-size:22px}.ibm{font-size:26px}.brand-divider{height:36px}.head-icon{font-size:38px}.heading{flex:1 1 100%;order:3}.side{grid-template-columns:1fr}.metric{min-height:95px}.metric .value{font-size:42px}.chart-panel{grid-template-columns:1fr;gap:0}.category-list{padding:0;grid-template-rows:repeat(13,35px)}.category{font-size:14px}.category .icon{height:28px;width:48px}.plot{padding-bottom:45px}.plot-area{min-height:455px}.alert{grid-template-columns:1fr}.alert-label{justify-content:center}.alert-text{font-size:19px}.axis{font-size:13px}.axis-title{font-size:14px}}
+</style>
+</head>
+<body>
+<a href="#consolidado" style="position:fixed;left:16px;bottom:16px;z-index:99999;background:#3b6fd4;color:#fff;font:700 14px 'Segoe UI',system-ui,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">&larr; Volver al inicio</a>
+<div class="dashboard">
+  <header class="header">
+    <div class="brand"><div class="cemex"><span class="slashes"></span>CEMEX</div><div class="brand-divider"></div><div class="ibm">IBM</div></div>
+    <div class="head-icon">▱</div>
+    <div class="heading"><h1>Backoffice – Solicitudes por Categoría</h1><p>Gestión Operativa – <strong>Diciembre 2026</strong></p></div>
+    <div class="corner-mark"></div>
+  </header>
+  <main class="main">
+    <aside class="side">
+      <section class="metric"><div class="ico">▱</div><div class="stack"><div class="label">Total Solicitudes</div><div class="value">135</div></div></section>
+      <section class="metric light"><div class="ico">⚙</div><div class="stack"><div class="label small">Categorías<br>Gestión</div><div class="value">13</div></div></section>
+      <section class="metric period"><div class="ico">▦</div><div class="stack"><div class="label">Periodo</div><div class="value">Diciembre 2026</div></div></section>
+    </aside>
+    <section class="chart-panel" aria-label="Solicitudes por categoría">
+      <div class="category-list" id="categories"></div>
+      <div class="plot"><div class="plot-area"><div class="bars" id="bars"></div></div><div class="axis" id="axis"></div><div class="axis-title">Cantidad de Solicitudes</div></div>
+    </section>
+  </main>
+  <section class="alert"><div class="alert-label"><span class="warning">⚠</span><span>Alerta<br>Operativa</span></div><div class="alert-text">Tenemos un gran número de solicitudes de bonificaciones pendientes de aprobación por parte de los gerentes y directores; la Vicepresidencia más afectada es <strong>Distribución.</strong></div></section>
+</div>
+<script>
+const data=[
+ ['SPECIAL INVOICING',10,'▤','orange'],
+ ['ANTICIPADA DYNAMICS',0,'▦','blue'],
+ ['REFAS VINS',7,'⟳','blue'],
+ ['REFAS 2',2,'▤','orange'],
+ ['REFAS 1',1,'▤','blue'],
+ ['REFAS CEMENTO',3,'♧','blue'],
+ ['CEMENT BONUS',70,'⬡','blue'],
+ ['CONCRETE BONUSES',16,'♧','blue'],
+ ['BONUS AGGREGATES',0,'▧','blue'],
+ ['BACK OFFICE PORTFOLIO',2,'▱','orange'],
+ ['OTHER BUSINESSES',0,'•••','blue'],
+ ['ANTICIPADA PROMEXMA',11,'◷','blue'],
+ ['PROMEXMA',13,'▤','blue']
+]
+const max=80;
+document.getElementById('categories').innerHTML=data.map(d=>`<div class="category"><span class="icon">${d[2]}</span><span>${d[0]}</span></div>`).join('');
+document.getElementById('bars').innerHTML=data.map(d=>`<div class="bar-row">${d[1]===0?'<span class="zero">0</span>':`<div class="bar ${d[3]==='orange'?'orange':''}" style="width:${d[1]/max*100}%">${d[1]}</div>`}</div>`).join('');
+document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${i*10}</span>`).join('');
 </script>
 </body>
 </html>
@@ -5898,7 +5967,8 @@ document.getElementById('axis').innerHTML=Array.from({length:7},(_,i)=>`<span>${
       'cashapps-11': { tpl: 'tpl-cashapps-11', titleEs: 'Cash-Apps \u00b7 11:00 am', titleEn: 'Cash-Apps \u00b7 11:00 am' },
       'cashapps-13': { tpl: 'tpl-cashapps-13', titleEs: 'Cash-Apps \u00b7 1:00 pm', titleEn: 'Cash-Apps \u00b7 1:00 pm' },
       'cashapps': { tpl: 'tpl-cashapps', titleEs: 'Cash-Apps \u00b7 3:00 pm', titleEn: 'Cash-Apps \u00b7 3:00 pm' },
-      'billing': { tpl: 'tpl-billing', titleEs: 'Billing', titleEn: 'Billing' }
+      'billing-11': { tpl: 'tpl-billing-11', titleEs: 'Billing \u00b7 11:00 am', titleEn: 'Billing \u00b7 11:00 am' },
+      'billing': { tpl: 'tpl-billing', titleEs: 'Billing \u00b7 6:00 pm', titleEn: 'Billing \u00b7 6:00 pm' }
     };
 
     let currentLang = 'es';
