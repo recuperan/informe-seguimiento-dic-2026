@@ -454,7 +454,7 @@
         <p class="subtitle" data-i18n="heroSub">Seleccione un m&oacute;dulo para ver el detalle</p>
         <div class="meta">
           <div><div class="k" data-i18n="metaPeriodK">Per&iacute;odo</div><div class="v" data-i18n="metaPeriodV">Diciembre 2026</div></div>
-          <div><div class="k" data-i18n="metaCutK">Corte</div><div class="v" data-i18n="metaCutV">30 Diciembre 2026</div></div>
+          <div><div class="k" data-i18n="metaCutK">Corte</div><div class="v" data-i18n="metaCutV">31 Diciembre 2026 &middot; 11:00 am</div></div>
           <div><div class="k" data-i18n="metaModK">M&oacute;dulos</div><div class="v">3</div></div>
         </div>
       </div>
@@ -464,19 +464,19 @@
       <h2 data-i18n="secTitle">M&oacute;dulos del informe</h2>
       <div class="grid">
         <!-- MODULO 1: COLLECTIONS -->
-        <div class="card c1" onclick="openModule('collections-30')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModule('collections-30')">
+        <div class="card c1" onclick="openModule('collections-31')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModule('collections-31')">
           <span class="num">01</span>
           <div>
             <div class="label" data-i18n="c1Label">Torres</div>
             <div class="title">Collections</div>
-            <div class="desc" data-i18n="c1Desc">Presentaci&oacute;n con corte al 30 de diciembre.</div>
+            <div class="desc" data-i18n="c1Desc">Presentaci&oacute;n con corte al 31 de diciembre (11:00 am).</div>
 
             <div class="exec-dashboard">
               <!-- Fila Principal: CVP vs Pronostico -->
               <div class="exec-grid-2">
                 <div class="exec-stat-card">
-                  <span class="sk" data-i18n="c1Cvp">CVP al 30 Dic</span>
-                  <span class="sv accent-val">$134.3M</span>
+                  <span class="sk" data-i18n="c1Cvp">CVP al 31 Dic</span>
+                  <span class="sv accent-val">$123.5M</span>
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c1Pron">Pron&oacute;stico</span>
@@ -488,11 +488,11 @@
               <div class="exec-grid-2">
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c1Pend">Pendiente Recaudar</span>
-                  <span class="sv" style="color:#b91c1c;">$75.1M</span>
+                  <span class="sv" style="color:#b91c1c;">$64.4M</span>
                 </div>
                 <div class="exec-stat-card" style="background:#fef2f2;border-color:#fecaca;">
                   <span class="sk" style="color:#991b1b;" data-i18n="c1Cump">% Cumplimiento</span>
-                  <span class="sv" style="color:#dc2626;">44.0%</span>
+                  <span class="sv" style="color:#dc2626;">47.9%</span>
                 </div>
               </div>
 
@@ -500,10 +500,10 @@
               <div class="progress-wrap">
                 <div class="progress-header">
                   <span data-i18n="c1ProgLabel">Avance global pron&oacute;stico</span>
-                  <span>44.0%</span>
+                  <span>47.9%</span>
                 </div>
                 <div class="progress-bar-track">
-                  <div class="progress-bar-fill" style="width: 44.0%;"></div>
+                  <div class="progress-bar-fill" style="width: 47.9%;"></div>
                 </div>
               </div>
             </div>
@@ -515,13 +515,14 @@
               <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-23');" title="Ver versi&oacute;n con corte al 23 de diciembre" data-i18n="c1SubBtn23">Corte 23 Dic</button>
               <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-29');" title="Ver versi&oacute;n con corte al 29 de diciembre" data-i18n="c1SubBtn29">Corte al 29</button>
               <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-30');" title="Ver versi&oacute;n con corte al 30 de diciembre" data-i18n="c1SubBtn30">Corte al 30</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-31');" title="Ver versi&oacute;n con corte al 31 de diciembre" data-i18n="c1SubBtn31">Corte al 31</button>
             </div>
             <span class="arrow">&rarr;</span>
           </div>
         </div>
 
         <!-- MODULO 2: CASH-APPS -->
-        <div class="card c2" onclick="openModule('cashapps')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModule('cashapps')">
+        <div class="card c2" onclick="openModule('cashapps-31-11')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModule('cashapps-31-11')">
           <span class="num">02</span>
           <div>
             <div class="label" data-i18n="c2Label">M&oacute;dulo</div>
@@ -533,7 +534,7 @@
               <div class="exec-hero-row">
                 <div class="exec-hero-main">
                   <div class="k" data-i18n="c2Total">Total Procesados</div>
-                  <div class="v">972 <span style="font-size:13px;font-weight:600;color:var(--muted);" data-i18n="c2Unit">correos</span></div>
+                  <div class="v">1,121 <span style="font-size:13px;font-weight:600;color:var(--muted);" data-i18n="c2Unit">correos</span></div>
                 </div>
                 <div class="exec-hero-badge">
                   <span class="pill-badge green">
@@ -546,17 +547,17 @@
               <div class="exec-grid-3">
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c2Man">Manual</span>
-                  <span class="sv">702</span>
+                  <span class="sv">809</span>
                   <span style="font-size:11px;color:var(--muted);font-weight:600;">72.2%</span>
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c2Bot">Bot</span>
-                  <span class="sv green-val">270</span>
+                  <span class="sv green-val">312</span>
                   <span style="font-size:11px;color:#16a34a;font-weight:600;">27.8%</span>
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c2Avg">T. Promedio</span>
-                  <span class="sv" style="color:#0284c7;">8.18</span>
+                  <span class="sv" style="color:#0284c7;">8.99</span>
                   <span style="font-size:11px;color:var(--muted);font-weight:600;" data-i18n="c2Min">minutos</span>
                 </div>
               </div>
@@ -565,17 +566,18 @@
           <div class="cta">
             <div class="cta-buttons">
               <span data-i18n="cta">Abrir M&oacute;dulo</span>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-11');" title="Corte 11:00 am">11:00 am</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-13');" title="Corte 1:00 pm">1:00 pm</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-15');" title="Corte 3:00 pm">3:00 pm</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps');" title="Corte 9:00 pm">9:00 pm</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-11');" title="30 Dic · Corte 11:00 am">30 Dic 11am</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-13');" title="30 Dic · Corte 1:00 pm">30 Dic 1pm</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-15');" title="30 Dic · Corte 3:00 pm">30 Dic 3pm</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps');" title="30 Dic · Corte 9:00 pm">30 Dic 9pm</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-31-11');" title="31 Dic · Corte 11:00 am">31 Dic 11am</button>
             </div>
             <span class="arrow">&rarr;</span>
           </div>
         </div>
 
         <!-- MODULO 3: BILLING -->
-        <div class="card c3" onclick="openModule('billing')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModule('billing')">
+        <div class="card c3" onclick="openModule('billing-31-11')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModule('billing-31-11')">
           <span class="num">03</span>
           <div>
             <div class="label" data-i18n="c3Label">M&oacute;dulo</div>
@@ -587,11 +589,11 @@
               <div class="exec-hero-row">
                 <div class="exec-hero-main">
                   <div class="k">Cement Bonus</div>
-                  <div class="v purple-val">70 <span style="font-size:13px;font-weight:600;color:var(--muted);" data-i18n="c3SolUnit">solicitudes</span></div>
+                  <div class="v purple-val">45 <span style="font-size:13px;font-weight:600;color:var(--muted);" data-i18n="c3SolUnit">solicitudes</span></div>
                 </div>
                 <div class="exec-hero-badge">
                   <span class="pill-badge purple">
-                    <span data-i18n="c3Total">Total:</span> 135
+                    <span data-i18n="c3Total">Total:</span> 83
                   </span>
                 </div>
               </div>
@@ -600,19 +602,19 @@
               <div class="exec-grid-4">
                 <div class="exec-stat-card">
                   <span class="sk">Refas 1</span>
-                  <span class="sv">1</span>
+                  <span class="sv">0</span>
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk">Refas 2</span>
-                  <span class="sv">2</span>
+                  <span class="sv">5</span>
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c3RefasCem">Refas Cemento</span>
-                  <span class="sv">3</span>
+                  <span class="sv">0</span>
                 </div>
                 <div class="exec-stat-card">
                   <span class="sk" data-i18n="c3ConcBonus">Concretos Bonuses</span>
-                  <span class="sv">16</span>
+                  <span class="sv">10</span>
                 </div>
               </div>
             </div>
@@ -620,8 +622,9 @@
           <div class="cta">
             <div class="cta-buttons">
               <span data-i18n="cta">Abrir M&oacute;dulo</span>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing-11');" title="Corte 11:00 am">11:00 am</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing');" title="Corte 6:00 pm">6:00 pm</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing-11');" title="30 Dic · Corte 11:00 am">30 Dic 11am</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing');" title="30 Dic · Corte 6:00 pm">30 Dic 6pm</button>
+              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing-31-11');" title="31 Dic · Corte 11:00 am">31 Dic 11am</button>
             </div>
             <span class="arrow">&rarr;</span>
           </div>
@@ -629,7 +632,7 @@
       </div>
     </main>
 
-    <footer data-i18n="footerText">Resultados Diciembre Cemex &middot; Corte 30 de Diciembre 2026</footer>
+    <footer data-i18n="footerText">Resultados Diciembre Cemex &middot; Corte 31 de Diciembre 2026 &middot; 11:00 am</footer>
   </div>
 
   <!-- VISTA MODULO INTEGRADO (PANTALLA COMPLETA SIN TOPBAR SUPERIOR) -->
@@ -3024,6 +3027,841 @@ window.addEventListener('load',()=>{
 </html>
   </template>
 
+  <template id="tpl-collections-31">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Gerencial — Seguimiento Tres Segmentos · Corte 31 Diciembre 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg:#ffffff; --card:#ffffff; --border:#d0d7de; --text:#1a1a2e; --muted:#5a6275;
+    --accent:#0000B3; --red:#F22331; --green:#53CC80; --orange:#FFB000; --purple:#9A4CF5;
+    --blue-tint:#f0f0ff; --green-tint:#f0fdf6; --orange-tint:#fffbee; --red-tint:#fff5f5;
+    --blue-light:#e6e6ff; --green-light:#e8faf0; --red-light:#fde8ea; --orange-light:#fff5d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;}
+  .header{background:#3B6FD4;color:#fff;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;}
+  .header h1{font-size:18px;font-weight:700;letter-spacing:0.3px;}
+  .header .subtitle{font-size:12px;color:#e6eeff;margin-top:2px;}
+  .header .badge{background:#F22331;color:#fff;font-size:11px;padding:3px 10px;border-radius:12px;font-weight:600;}
+  .filters-bar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .filter-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .filter-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-right:4px;}
+  .filter-btn{padding:5px 13px;border-radius:16px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:12px;cursor:pointer;font-weight:500;white-space:nowrap;}
+  .filter-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .filter-btn.clear-btn{background:#fde8ea;border-color:#F22331;color:#F22331;font-weight:600;}
+  .filter-btn.clear-btn:hover{background:#F22331;color:#fff;}
+  .filter-divider{width:1px;height:24px;background:var(--border);margin:0 4px;}
+  .active-filters{background:#e6e6ff;padding:6px 28px;border-bottom:1px solid #9999ff;font-size:12px;color:#0000B3;display:none;}
+  .active-filters.visible{display:block;}
+  .main{padding:20px 28px;max-width:1400px;margin:0 auto;}
+  .kpi-section{margin-bottom:24px;}
+  .kpi-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  @media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr);}}
+  .kpi-card{border:1px solid var(--border);border-radius:10px;padding:18px 20px;border-left-width:4px;}
+  .kpi-card.blue{background:transparent;border-left-color:var(--accent);}
+  .kpi-card.green{background:transparent;border-left-color:var(--green);}
+  .kpi-card.orange{background:transparent;border-left-color:var(--orange);}
+  .kpi-card.red{background:transparent;border-left-color:var(--red);}
+  .kpi-card.purple{background:transparent;border-left-color:var(--purple);}
+  .kpi-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+  .kpi-card.blue .kpi-label{color:var(--accent);}
+  .kpi-card.green .kpi-label{color:#1a8c48;}
+  .kpi-card.orange .kpi-label{color:#a07000;}
+  .kpi-card.red .kpi-label{color:var(--red);}
+  .kpi-card.purple .kpi-label{color:#6a2fcf;}
+  .kpi-value{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:6px;}
+  .kpi-card.blue .kpi-value{color:var(--accent);}
+  .kpi-card.green .kpi-value{color:#1a8c48;}
+  .kpi-card.orange .kpi-value{color:#a07000;}
+  .kpi-card.red .kpi-value{color:var(--red);}
+  .kpi-card.purple .kpi-value{color:#6a2fcf;}
+  .kpi-sub{font-size:11px;color:var(--muted);}
+  .section{margin-bottom:24px;}
+  .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .section-title{font-size:15px;font-weight:700;color:var(--text);}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:1000px){.grid-2{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+  .card-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+  .card-title .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .chart-container{width:100%;height:320px;}
+  .chart-lg{height:380px;}
+  .data-table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed;}
+  .data-table th{background:#f4f5ff;padding:5px 6px;text-align:left;font-weight:700;color:var(--muted);font-size:10px;text-transform:uppercase;border-bottom:1.5px solid var(--accent);white-space:normal;line-height:1.3;}
+  .data-table td{padding:5px 6px;border-bottom:1px solid #f3f4f6;vertical-align:middle;white-space:nowrap;}
+  .data-table tr:hover td{background:#f8fafc;}
+  .data-table .num{text-align:right;font-variant-numeric:tabular-nums;}
+  #detail-table col.c-rank{width:36px;}#detail-table col.c-adcar{width:130px;}
+  #detail-table col.c-seg{width:90px;}#detail-table col.c-dir{width:76px;}
+  #detail-table col.c-cli{width:40px;}#detail-table col.c-n{width:28px;}
+  #detail-table col.c-pct{width:54px;}#detail-table col.c-sub{width:36px;}
+  #detail-table col.c-money{width:76px;}#detail-table col.c-pctm{width:78px;}#detail-table col.c-tot{width:64px;}#detail-table col.c-pond{width:92px;}
+  .data-table td.sticky,.data-table th.sticky{position:sticky;left:0;background:#fff;z-index:1;box-shadow:2px 0 4px rgba(0,0,0,0.06);}
+  .data-table tr:hover td.sticky{background:#f8fafc;}
+  .seg-badge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;white-space:nowrap;}
+  .seg-badge.cons{background:#f0edff;color:#6a2fcf;}
+  .seg-badge.dist{background:#e6e6ff;color:#0000B3;}
+  .seg-badge.indt{background:#fff5d6;color:#996600;}
+  .dir-badge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;}
+  .dir-badge.norte{background:#e8faf0;color:#1a7a45;}
+  .dir-badge.centro{background:#fff5d6;color:#996600;}
+  .dir-badge.pacifico{background:#e6f2ff;color:#1a5c9e;}
+  .progress-bar-bg{background:#f3f4f6;border-radius:3px;height:6px;overflow:hidden;}
+  .progress-bar-fill{height:100%;border-radius:3px;}
+  .top-list{display:flex;flex-direction:column;gap:10px;}
+  .top-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;border:1px solid var(--border);}
+  .top-item:hover{background:#f8fafc;}
+  .top-pos{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
+  .top-pos.pos1{background:#0000B3;color:#fff;}.top-pos.pos2{background:#3333cc;color:#fff;}
+  .top-pos.pos3{background:#6666e0;color:#fff;}.top-pos.pos4{background:#e6e6ff;color:#0000B3;}
+  .top-pos.pos5{background:#e6e6ff;color:#0000B3;}
+  .top-info{flex:1;min-width:0;}
+  .top-name{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .top-meta{font-size:11px;color:var(--muted);margin-top:1px;}
+  .top-val{font-weight:800;font-size:14px;text-align:right;flex-shrink:0;}
+  .top-val.positive{color:#2aaa60;}.top-val.negative{color:var(--red);}
+  .chip{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;}
+  .chip.wa{background:#e8faf0;color:#1a7a45;}.chip.correo{background:#e6e6ff;color:#0000B3;}
+  .chip.llamada{background:#fff5d6;color:#996600;}.chip.teams{background:#f0edff;color:#6a2fcf;}
+  .sum-item{background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:12px;}
+  .sum-item strong{font-weight:700;}
+  .cut-btn{font-family:inherit;color:var(--text);cursor:pointer;font-weight:500;}
+  .cut-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);}
+  .cut-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .cut-btn:disabled{opacity:.45;cursor:not-allowed;border-style:dashed;}
+  .no-data{text-align:center;padding:40px;color:var(--muted);font-size:13px;}
+  tr.hidden{display:none;}.top-item.hidden{display:none;}
+  .footer{text-align:center;padding:20px;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:10px;}
+  .lang-switch{display:inline-flex;border:1px solid rgba(255,255,255,.7);border-radius:12px;overflow:hidden;}
+  .lang-switch button{background:transparent;color:#fff;border:none;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.4px;}
+  .lang-switch button.active{background:#fff;color:#3B6FD4;}
+</style>
+</head>
+<body>
+<a href="#consolidado" style="position:fixed;left:16px;bottom:16px;z-index:99999;background:#3b6fd4;color:#fff;font:700 14px 'Segoe UI',system-ui,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">&larr; Volver al inicio</a>
+
+<div class="header">
+  <div>
+    <div style="font-size:18px;font-weight:800;color:#fff;" data-i18n="hdrTitle">📊 Informe Gerencial de Seguimiento</div>
+    <div class="subtitle" data-i18n="hdrSub">Tres Segmentos · Cartera Vencida &amp; Actividades · Seguimiento con Corte al 31 de Diciembre 2026 (01–31 Dic)</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="badge" id="badge-cut">Corte 31 Diciembre 2026</div>
+    <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <button type="button" id="lang-es" class="active" onclick="setLang('es')" title="Español">ES</button>
+      <button type="button" id="lang-en" onclick="setLang('en')" title="English">EN</button>
+    </div>
+  </div>
+</div>
+
+<div class="filters-bar">
+  <span class="filter-label" data-i18n="fSeg">Segmento</span>
+  <div class="filter-group">
+    <button class="filter-btn" data-type="seg" data-value="Distribucion" onclick="toggleFilter(this)" data-i18n="segDist">Distribución</button>
+    <button class="filter-btn" data-type="seg" data-value="Construccion" onclick="toggleFilter(this)" data-i18n="segCons">Construcción</button>
+    <button class="filter-btn" data-type="seg" data-value="IndustrialTransformacion" onclick="toggleFilter(this)" data-i18n="segInd">Ind. y Transformación</button>
+  </div>
+  <div class="filter-divider"></div>
+  <span class="filter-label" data-i18n="fDir">Dirección</span>
+  <div class="filter-group">
+    <button class="filter-btn" data-type="dir" data-value="Norte-Bajio" onclick="toggleFilter(this)" data-i18n="dirNB">Norte-Bajío</button>
+    <button class="filter-btn" data-type="dir" data-value="Centro-Sur" onclick="toggleFilter(this)" data-i18n="dirCS">Centro-Sur</button>
+    <button class="filter-btn" data-type="dir" data-value="Pacifico" onclick="toggleFilter(this)" data-i18n="dirPac">Pacífico</button>
+  </div>
+  <div class="filter-divider"></div>
+  <button class="filter-btn clear-btn" onclick="clearFilters()" data-i18n="clearF">✕ Borrar filtros</button>
+</div>
+<div class="active-filters" id="active-filters-bar"></div>
+
+<div class="main">
+
+  <div class="kpi-section">
+    <div class="kpi-title" data-i18n="kpiTitle">Resumen Consolidado — Corte al 31 de Diciembre 2026</div>
+    <div class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-label" data-i18n="kpiCli">Clientes Totales</div>
+        <div class="kpi-value" id="kpi-clientes">—</div>
+        <div class="kpi-sub" id="kpi-sub-clientes">3 segmentos · 3 direcciones · 43 ADCARs</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label" data-i18n="kpiCvp1">CVP al 01 Dic</div>
+        <div class="kpi-value" id="kpi-cvp1">—</div>
+        <div class="kpi-sub" id="kpi-sub-cvp1">Cartera proyectada inicio período</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label" data-i18n="kpiCvp">CVP al 31 Dic</div>
+        <div class="kpi-value" id="kpi-cvp">—</div>
+        <div class="kpi-sub" data-i18n="kpiCvpSub">Cartera proyectada al corte</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label" data-i18n="kpiPron">Pronóstico</div>
+        <div class="kpi-value" id="kpi-pronostico">—</div>
+        <div class="kpi-sub" data-i18n="kpiPronSub">Meta de recaudo proyectada</div>
+      </div>
+      <div class="kpi-card red" id="kpi-card-cumpl">
+        <div class="kpi-label" data-i18n="kpiCumpl">Cumplimiento Pronóstico</div>
+        <div class="kpi-value" id="kpi-pendiente">—</div>
+        <div id="kpi-pend-recaudar" style="font-size:12px;font-weight:400;color:#4a4a4a;margin-bottom:6px;">—</div>
+        <div class="kpi-sub" data-i18n="kpiCumplSub">Pronóstico ÷ CVP al 31 Dic</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);">
+      <span class="filter-label" style="margin-right:2px;" data-i18n="cutTimes">Horarios de corte</span>
+      <button type="button" class="sum-item cut-btn" data-cut="11" onclick="selectCut(this)" data-i18n="cut1">🕚 11:00 am</button>
+      <button type="button" class="sum-item cut-btn" data-cut="14" onclick="selectCut(this)" data-i18n="cut2">🕑 2:00 pm</button>
+      <button type="button" class="sum-item cut-btn" data-cut="18" onclick="selectCut(this)" data-i18n="cut3">🕕 6:00 pm</button>
+      <button type="button" class="sum-item cut-btn" data-cut="22" onclick="selectCut(this)" data-i18n="cut4">🕙 10:00 pm</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title" data-i18n="secCump">🎯 Porcentaje de cumplimiento</div></div>
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#8DB8F2"></span> <span data-i18n="cumpTitle">Porcentaje de cumplimiento</span> <span style="font-size:11px;color:var(--muted);font-weight:400;" data-i18n="cumpNote">· Pronóstico ÷ CVP al 31 Dic · corte del 31 de Diciembre de 2026</span></div>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:#f4f7ff;border:1.5px solid #8DB8F2;border-left:6px solid #3B6FD4;border-radius:10px;padding:14px 20px;margin-bottom:18px;">
+        <div style="min-width:170px;">
+          <div style="font-size:11px;font-weight:800;color:#3B6FD4;text-transform:uppercase;letter-spacing:.6px;" data-i18n="cumpTotal">Cumplimiento Total General</div>
+          <div id="cump-total-pct" style="font-size:44px;font-weight:800;line-height:1.1;">—</div>
+          <div id="cump-total-estado" style="font-size:12px;font-weight:700;"></div>
+        </div>
+        <div style="flex:1;min-width:300px;">
+          <div class="chart-container" id="chart-cumplimiento-total" style="height:90px;"></div>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;" data-i18n="segProgress">Avance por segmento</div>
+      <div class="chart-container" id="chart-cumplimiento" style="height:200px;"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="font-size:11px;font-weight:800;color:#3B6FD4;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;" data-i18n="semTitle">Semáforo % cumplimiento pronóstico</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="width:14px;height:14px;border-radius:50%;background:#F22331;display:inline-block;"></span>
+          <span style="font-size:15px;color:var(--muted);">≤</span>
+          <input type="number" id="sem-red" value="60" min="0" step="1" oninput="onSemChange()" style="width:76px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);">
+          <span style="width:14px;height:14px;border-radius:50%;background:#FFB000;display:inline-block;margin-left:10px;"></span>
+          <span id="sem-yellow-range" style="font-size:15px;color:var(--muted);min-width:96px;">&gt; 60 y &lt; 90</span>
+          <span style="width:14px;height:14px;border-radius:50%;background:#53CC80;display:inline-block;margin-left:10px;"></span>
+          <span style="font-size:15px;color:var(--muted);">≥</span>
+          <input type="number" id="sem-green" value="90" min="0" step="1" oninput="onSemChange()" style="width:76px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title" data-i18n="secTrend">📈 Evolución Semanal de Actividades</div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#0000B3"></span> <span data-i18n="trendTitle">Tendencia Semanal de Actividades</span> <span style="font-size:11px;color:var(--muted);font-weight:400;" data-i18n="trendNote">· Semanas 1 a 5 · 01-31 Dic (corte parcial)</span></div>
+        <div class="chart-container chart-lg" id="chart-tendencia"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#53CC80"></span> <span data-i18n="sumTitle">Resumen de Actividades del Período</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <div class="sum-item"><span data-i18n="sumEc">Est. Cuenta/Sem:</span> <strong id="sum-ec">—</strong></div>
+          <div class="sum-item"><span data-i18n="sumPp">Promesa Pago:</span> <strong id="sum-pp">—</strong></div>
+          <div class="sum-item"><span data-i18n="sumCc">Cont. Comercial:</span> <strong id="sum-cc">—</strong></div>
+        </div>
+        <div style="border:1.5px solid #d0d7de;border-radius:8px;padding:12px 14px;background:#f4f5ff;">
+          <div style="font-size:11px;font-weight:800;color:#5a6275;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">
+            <span data-i18n="contactTotal">Contacto Cliente — Total:</span> <strong id="sum-cte" style="color:#0000B3;font-size:13px;">—</strong>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <div class="chip wa"><span data-i18n="chWa">WhatsApp:</span> <strong id="chip-wa">—</strong></div>
+            <div class="chip correo"><span data-i18n="chMail">Correo:</span> <strong id="chip-correo">—</strong></div>
+            <div class="chip llamada"><span data-i18n="chCall">Llamada:</span> <strong id="chip-llamada">—</strong></div>
+            <div class="chip teams"><span data-i18n="chTeams">Teams:</span> <strong id="chip-teams">—</strong></div>
+          </div>
+          <div class="chart-container" id="chart-contacto-tipo" style="height:180px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title" data-i18n="secDetail">📋 Detalle por ADCAR</div></div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="overflow-x:auto;width:100%;">
+        <table class="data-table" id="detail-table">
+          <colgroup>
+            <col class="c-rank"><col class="c-adcar"><col class="c-seg"><col class="c-dir"><col class="c-cli">
+            <col class="c-n"><col class="c-pct"><col class="c-n"><col class="c-pct">
+            <col class="c-n"><col class="c-pct">
+            <col class="c-sub"><col class="c-sub"><col class="c-sub"><col class="c-sub"><col class="c-n"><col class="c-pct">
+            <col class="c-tot"><col class="c-money"><col class="c-money"><col class="c-pctm"><col class="c-pond">
+          </colgroup>
+          <thead>
+            <tr>
+              <th rowspan="2" class="sticky" style="text-align:center;" data-i18n="thRk">Rk</th>
+              <th rowspan="2">ADCAR</th><th rowspan="2" data-i18n="thSeg">Seg.</th><th rowspan="2" data-i18n="thDir">Dir.</th>
+              <th rowspan="2" class="num" data-i18n="thCli">Cli</th>
+              <th colspan="2" class="num" style="text-align:center;background:#e6e6ff;color:#0000B3;border-bottom:1px solid #9999ff;" data-i18n="thEc">Est.Cta/Sem</th>
+              <th colspan="2" class="num" style="text-align:center;background:#e8faf0;color:#1a7a45;border-bottom:1px solid #a3e8c0;" data-i18n="thPp">Prom.Pago</th>
+              <th colspan="2" class="num" style="text-align:center;background:#fff5d6;color:#996600;border-bottom:1px solid #ffd980;" data-i18n="thCc">Ct.Comercial</th>
+              <th colspan="6" class="num" style="text-align:center;background:#f0edff;color:#6a2fcf;border-bottom:1px solid #c9bef5;" data-i18n="thCte">Contacto Cliente</th>
+              <th rowspan="2" class="num" style="background:#e6e6ff;color:#0000B3;font-weight:800;" data-i18n="thTotAct">Total Act.</th>
+              <th rowspan="2" class="num" data-i18n="thCvp">CVP 31Dic</th>
+              <th rowspan="2" class="num" data-i18n="thPron">Pronóst.</th>
+              <th rowspan="2" class="num" style="background:#fde8ea;color:#F22331;" data-i18n="thAv">%Av.Pron</th>
+              <th rowspan="2" class="num" style="background:#e6e6ff;color:#0000B3;font-weight:800;" data-i18n="thPond">Ponderado</th>
+            </tr>
+            <tr>
+              <th class="num" style="background:#e6e6ff;color:#0000B3;" data-i18n="thN">N°</th><th class="num" style="background:#d0d0f5;color:#0000B3;">%</th>
+              <th class="num" style="background:#e8faf0;color:#1a7a45;" data-i18n="thN">N°</th><th class="num" style="background:#d2f3e2;color:#1a7a45;">%</th>
+              <th class="num" style="background:#fff5d6;color:#996600;" data-i18n="thN">N°</th><th class="num" style="background:#ffe9a0;color:#996600;">%</th>
+              <th class="num" style="background:#e8faf0;color:#1a7a45;">WA</th>
+              <th class="num" style="background:#e6e6ff;color:#0000B3;" data-i18n="thMail">Mail</th>
+              <th class="num" style="background:#fff5d6;color:#996600;" data-i18n="thTel">Tel</th>
+              <th class="num" style="background:#f0edff;color:#6a2fcf;">Teams</th>
+              <th class="num" style="background:#e6d8ff;font-weight:800;" data-i18n="thTot">Tot</th>
+              <th class="num" style="background:#ddd0ff;color:#6a2fcf;">%</th>
+            </tr>
+          </thead>
+          <tbody id="detail-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title" data-i18n="secTop">📊 Top 5 Gestión — Total Actividades Registradas</div></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#53CC80"></span> <span data-i18n="topPos">Top 5 Gestión Positiva</span></div>
+        <div class="top-list" id="top5-positiva"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#F22331"></span> <span data-i18n="topImp">Top 5 Oportunidad de Mejora</span></div>
+        <div class="top-list" id="top5-mejora"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="font-size:12px;color:var(--muted);line-height:1.6;">
+    <div class="card-title" data-i18n="notesTitle">ℹ️ Notas de datos · Corte al 31 de Diciembre 2026</div>
+    <ul style="padding-left:18px;">
+      <li data-i18n="note1">Seguimiento correspondiente al mes de diciembre de 2026 con corte al 31 de Diciembre (01–31 Dic); las semanas 1 a 5 corresponden a la gestión transcurrida en el período.</li>
+      <li data-i18n="note3">Ranking de ADCAR = ponderado: 20% Est.Cta/Sem + 20% Prom.Pago + 20% Ct.Comercial + 20% Contacto Cliente (cada uno en relación con la cantidad de clientes, con tope de 100%) + 20% %Av.Pron (Pronóstico).</li>
+      <li data-i18n="note2">Cumplimiento = Pronóstico ÷ CVP al 31 Dic.</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+// ===================== DATA (Seguimiento corte 31 Diciembre.xlsx) =====================
+// ===================== DATA POR HORARIO DE CORTE (Seguimiento corte 31 Diciembre.xlsx) =====================
+// Para cargar un nuevo corte: reemplazar "data:null" por el arreglo de filas generado desde el Excel de ese horario.
+const DATA_11 = [
+  {adcar:"Heidy Melo", seg:"Distribucion", dir:"Centro-Sur", cli:131, ec:15, pp:139, cc:28, wa:20, correo:3, llamada:8, teams:1, cvp1:29943117.940000005, cvp:1370149.56, pron:450000, tot:319, s1:53, s2:45, s3:108, s4:57, s5:56},
+  {adcar:"Luis Gregorio Guasca", seg:"Distribucion", dir:"Centro-Sur", cli:226, ec:4, pp:28, cc:25, wa:36, correo:18, llamada:0, teams:0, cvp1:62788971.69000002, cvp:1793634.28, pron:0, tot:253, s1:2, s2:87, s3:73, s4:44, s5:47},
+  {adcar:"Geraldine Triana Morera", seg:"Distribucion", dir:"Centro-Sur", cli:188, ec:22, pp:11, cc:8, wa:27, correo:6, llamada:7, teams:1, cvp1:56624680.959999986, cvp:648189.18, pron:0, tot:275, s1:12, s2:86, s3:40, s4:66, s5:71},
+  {adcar:"Carlos Munoz", seg:"Distribucion", dir:"Centro-Sur", cli:531, ec:20, pp:0, cc:0, wa:0, correo:0, llamada:0, teams:0, cvp1:43582390.360000007, cvp:2100006.78, pron:0, tot:188, s1:12, s2:24, s3:51, s4:65, s5:36},
+  {adcar:"Luz Heidi Mazorra", seg:"Distribucion", dir:"Centro-Sur", cli:152, ec:28, pp:0, cc:160, wa:188, correo:0, llamada:2, teams:105, cvp1:42208146.480000012, cvp:1888698.13, pron:0, tot:624, s1:95, s2:280, s3:190, s4:0, s5:59},
+  {adcar:"Lorena Gallo", seg:"Distribucion", dir:"Norte-Bajio", cli:135, ec:0, pp:1, cc:17, wa:184, correo:23, llamada:1, teams:33, cvp1:36989570.599999987, cvp:405705.44, pron:0, tot:836, s1:136, s2:204, s3:256, s4:152, s5:88},
+  {adcar:"Viviana Chocue Romero", seg:"Distribucion", dir:"Norte-Bajio", cli:264, ec:35, pp:51, cc:372, wa:379, correo:112, llamada:20, teams:77, cvp1:48510874.32, cvp:3794677.91, pron:0, tot:1015, s1:216, s2:305, s3:161, s4:164, s5:169},
+  {adcar:"Yenifer Yulied Zamora Ortegon", seg:"Distribucion", dir:"Norte-Bajio", cli:111, ec:12, pp:12, cc:158, wa:81, correo:65, llamada:7, teams:53, cvp1:34428651.479999989, cvp:2117015.89, pron:0, tot:536, s1:131, s2:116, s3:157, s4:44, s5:88},
+  {adcar:"Cristian Felipe Sierra Pena", seg:"Distribucion", dir:"Norte-Bajio", cli:253, ec:0, pp:1, cc:52, wa:36, correo:10, llamada:8, teams:29, cvp1:24481274.36999999, cvp:1989014.22, pron:0, tot:200, s1:1, s2:27, s3:65, s4:66, s5:41},
+  {adcar:"Andrea Saenz", seg:"Distribucion", dir:"Norte-Bajio", cli:216, ec:0, pp:1, cc:18, wa:17, correo:64, llamada:10, teams:16, cvp1:47546096.579999991, cvp:2722422.71, pron:0, tot:353, s1:62, s2:102, s3:64, s4:67, s5:58},
+  {adcar:"Maria Del Pilar Cardenas", seg:"Distribucion", dir:"Pacifico", cli:236, ec:0, pp:0, cc:0, wa:0, correo:0, llamada:0, teams:0, cvp1:65900538.220000006, cvp:7691715.36, pron:0, tot:152, s1:14, s2:28, s3:43, s4:34, s5:33},
+  {adcar:"Yeimy Patricia Villamil Sanchez", seg:"Distribucion", dir:"Pacifico", cli:173, ec:16, pp:36, cc:207, wa:230, correo:145, llamada:28, teams:43, cvp1:68458448.139999956, cvp:10291713.5, pron:1500000, tot:800, s1:153, s2:174, s3:179, s4:191, s5:103},
+  {adcar:"Lineth Alba", seg:"Distribucion", dir:"Pacifico", cli:105, ec:12, pp:18, cc:32, wa:74, correo:31, llamada:2, teams:9, cvp1:30668652.450000007, cvp:2368650.3, pron:0, tot:254, s1:28, s2:0, s3:123, s4:68, s5:35},
+  {adcar:"Cristian Felipe Sierra Pena", seg:"Distribucion", dir:"Pacifico", cli:118, ec:0, pp:1, cc:52, wa:36, correo:10, llamada:8, teams:29, cvp1:9250341.29, cvp:0, pron:0, tot:200, s1:1, s2:27, s3:65, s4:66, s5:41},
+  {adcar:"David Buitrago", seg:"Distribucion", dir:"Pacifico", cli:125, ec:0, pp:1, cc:0, wa:10, correo:0, llamada:0, teams:0, cvp1:36022019.88, cvp:755847.71, pron:0, tot:85, s1:13, s2:28, s3:12, s4:17, s5:15},
+  {adcar:"Ronald Ospina", seg:"Distribucion", dir:"Pacifico", cli:177, ec:45, pp:19, cc:22, wa:60, correo:0, llamada:19, teams:25, cvp1:20277584.419999998, cvp:508693.62, pron:0, tot:341, s1:28, s2:117, s3:105, s4:49, s5:42},
+  {adcar:"Stefany Garcia Rocha", seg:"Distribucion", dir:"Pacifico", cli:149, ec:6, pp:27, cc:113, wa:55, correo:35, llamada:13, teams:64, cvp1:32926377.400000006, cvp:626934.99, pron:0, tot:376, s1:17, s2:77, s3:120, s4:91, s5:71},
+  {adcar:"Maria Camila Garzon Florez", seg:"IndustrialTransformacion", dir:"Centro-Sur", cli:106, ec:21, pp:8, cc:6, wa:16, correo:12, llamada:9, teams:1, cvp1:20985307.19, cvp:1934549, pron:300000, tot:205, s1:11, s2:79, s3:47, s4:34, s5:34},
+  {adcar:"Paola Orjuela", seg:"IndustrialTransformacion", dir:"Centro-Sur", cli:99, ec:28, pp:57, cc:7, wa:22, correo:1, llamada:31, teams:0, cvp1:24573779.46, cvp:4149692.65, pron:1216258.0899999999, tot:331, s1:30, s2:98, s3:80, s4:62, s5:61},
+  {adcar:"Jose Sepulveda", seg:"IndustrialTransformacion", dir:"Centro-Sur", cli:156, ec:6, pp:29, cc:22, wa:16, correo:89, llamada:1, teams:8, cvp1:61863204.7, cvp:5840819.02, pron:4917372.42, tot:384, s1:25, s2:40, s3:169, s4:19, s5:131},
+  {adcar:"Daniel Taborda", seg:"IndustrialTransformacion", dir:"Norte-Bajio", cli:144, ec:0, pp:0, cc:42, wa:0, correo:79, llamada:0, teams:0, cvp1:54840796.669999987, cvp:3217079.92, pron:300000, tot:245, s1:18, s2:77, s3:56, s4:58, s5:36},
+  {adcar:"Jean Carlos Onate", seg:"IndustrialTransformacion", dir:"Norte-Bajio", cli:132, ec:20, pp:5, cc:119, wa:46, correo:75, llamada:4, teams:6, cvp1:37271761.850000009, cvp:973058.4, pron:600282.01, tot:352, s1:27, s2:25, s3:109, s4:144, s5:47},
+  {adcar:"Omar Fabio Sanchez Cabezas", seg:"IndustrialTransformacion", dir:"Pacifico", cli:103, ec:8, pp:3, cc:67, wa:17, correo:62, llamada:6, teams:7, cvp1:36658764.440000013, cvp:2573858.07, pron:2894069.07, tot:530, s1:105, s2:127, s3:109, s4:127, s5:62},
+  {adcar:"Marlon Jayr Serrano Montanez", seg:"IndustrialTransformacion", dir:"Pacifico", cli:104, ec:18, pp:3, cc:101, wa:109, correo:2, llamada:1, teams:23, cvp1:43593481.410000004, cvp:8821350.39, pron:2830243.29, tot:616, s1:117, s2:185, s3:132, s4:105, s5:77},
+  {adcar:"Alejandra Arias Matiz", seg:"Construccion", dir:"Centro-Sur", cli:40, ec:17, pp:29, cc:16, wa:22, correo:23, llamada:0, teams:0, cvp1:36995624.599999994, cvp:9530249.76, pron:6549830.7200000007, tot:232, s1:33, s2:5, s3:121, s4:51, s5:22},
+  {adcar:"Angela Yazmin Melo Zipacon", seg:"Construccion", dir:"Centro-Sur", cli:70, ec:198, pp:40, cc:23, wa:55, correo:56, llamada:17, teams:0, cvp1:25461761.099999998, cvp:6408453.9100000011, pron:1188615.1099999999, tot:604, s1:87, s2:191, s3:146, s4:106, s5:74},
+  {adcar:"David Reyes Molina", seg:"Construccion", dir:"Centro-Sur", cli:44, ec:25, pp:8, cc:9, wa:0, correo:0, llamada:3, teams:0, cvp1:14283796.759999994, cvp:1438833.84, pron:1294117.75, tot:115, s1:4, s2:17, s3:34, s4:40, s5:20},
+  {adcar:"Francisco Javier Rojas Rojas", seg:"Construccion", dir:"Centro-Sur", cli:30, ec:100, pp:29, cc:41, wa:88, correo:1, llamada:0, teams:0, cvp1:26535727.250000007, cvp:392161.25, pron:3744530.89, tot:335, s1:141, s2:52, s3:58, s4:49, s5:35},
+  {adcar:"Yessica del Carmen Perez Martinez", seg:"Construccion", dir:"Centro-Sur", cli:35, ec:23, pp:20, cc:26, wa:14, correo:29, llamada:0, teams:1, cvp1:11332108.230000004, cvp:2867040.5199999996, pron:1457572.1833333333, tot:168, s1:53, s2:66, s3:12, s4:14, s5:23},
+  {adcar:"Faride Andrea Cedeno Leon", seg:"Construccion", dir:"Centro-Sur", cli:36, ec:28, pp:22, cc:15, wa:19, correo:1, llamada:1, teams:0, cvp1:17367005.340000004, cvp:1617792.0200000003, pron:3451226.37, tot:222, s1:8, s2:23, s3:72, s4:43, s5:76},
+  {adcar:"Brigitte Tatiana Rodriguez Gaona", seg:"Construccion", dir:"Norte-Bajio", cli:42, ec:197, pp:29, cc:68, wa:108, correo:120, llamada:1, teams:2, cvp1:9776067.8499999978, cvp:298598.34, pron:137934.09, tot:665, s1:127, s2:164, s3:133, s4:117, s5:124},
+  {adcar:"Cindy Yohana Muñoz Mora", seg:"Construccion", dir:"Norte-Bajio", cli:64, ec:268, pp:106, cc:58, wa:44, correo:50, llamada:40, teams:19, cvp1:19645656.66, cvp:1944381.0199999996, pron:4984282.05, tot:744, s1:189, s2:167, s3:139, s4:141, s5:108},
+  {adcar:"Daniel Sebastian Reina Garzón", seg:"Construccion", dir:"Norte-Bajio", cli:27, ec:142, pp:45, cc:25, wa:47, correo:36, llamada:1, teams:5, cvp1:16676621.459999997, cvp:870455.23, pron:870454.96, tot:494, s1:56, s2:120, s3:117, s4:131, s5:70},
+  {adcar:"Joshua Asmed Manrique Cortés", seg:"Construccion", dir:"Norte-Bajio", cli:38, ec:71, pp:31, cc:54, wa:65, correo:33, llamada:7, teams:14, cvp1:12545594.14, cvp:945464.96000000008, pron:1233355.09, tot:448, s1:98, s2:118, s3:139, s4:54, s5:39},
+  {adcar:"Karen Tatiana Izquierdo Delgado", seg:"Construccion", dir:"Norte-Bajio", cli:24, ec:126, pp:33, cc:34, wa:101, correo:55, llamada:9, teams:4, cvp1:14546581.090000002, cvp:758390.62, pron:1403868.3400000003, tot:437, s1:68, s2:123, s3:103, s4:89, s5:54},
+  {adcar:"Miguel Santiago Tapia Julio", seg:"Construccion", dir:"Norte-Bajio", cli:32, ec:62, pp:42, cc:101, wa:116, correo:86, llamada:82, teams:0, cvp1:16988994.1, cvp:3434277.4099999997, pron:0, tot:693, s1:202, s2:151, s3:102, s4:130, s5:108},
+  {adcar:"Adolfo Mendez Meza", seg:"Construccion", dir:"Pacifico", cli:57, ec:118, pp:28, cc:56, wa:71, correo:53, llamada:1, teams:2, cvp1:42551667.600000009, cvp:7212886.38, pron:6887108.3800000008, tot:534, s1:118, s2:114, s3:169, s4:63, s5:70},
+  {adcar:"Andrea Stefania Ospina Soto", seg:"Construccion", dir:"Pacifico", cli:31, ec:148, pp:65, cc:28, wa:78, correo:65, llamada:13, teams:1, cvp1:46333866.430000007, cvp:5876052.32, pron:3589429.8200000022, tot:653, s1:172, s2:124, s3:180, s4:91, s5:86},
+  {adcar:"Daniel Steven Perez Quinche", seg:"Construccion", dir:"Pacifico", cli:41, ec:107, pp:40, cc:61, wa:101, correo:12, llamada:13, teams:10, cvp1:11343560.610000001, cvp:877043.23, pron:1314951.14, tot:500, s1:108, s2:120, s3:118, s4:105, s5:49},
+  {adcar:"Haimer Alexander Herrera Holguin", seg:"Construccion", dir:"Pacifico", cli:25, ec:153, pp:67, cc:138, wa:219, correo:148, llamada:47, teams:29, cvp1:15312823.67, cvp:5284010.0399999991, pron:2233357.84, tot:948, s1:205, s2:262, s3:177, s4:163, s5:141},
+  {adcar:"Karen Tatiana Aldana Veloza", seg:"Construccion", dir:"Pacifico", cli:40, ec:172, pp:45, cc:49, wa:124, correo:55, llamada:3, teams:4, cvp1:25047611.299999993, cvp:792475.79999999993, pron:650293.86000000022, tot:598, s1:136, s2:124, s3:150, s4:120, s5:68},
+  {adcar:"Valentina Olarte Moreno", seg:"Construccion", dir:"Pacifico", cli:41, ec:144, pp:36, cc:31, wa:65, correo:71, llamada:9, teams:0, cvp1:20010279.930000003, cvp:1483968.77, pron:788574.26000000013, tot:510, s1:137, s2:77, s3:143, s4:98, s5:55},
+  {adcar:"Yeimy Carolina Garzon Vargas", seg:"Construccion", dir:"Pacifico", cli:54, ec:235, pp:80, cc:74, wa:24, correo:83, llamada:81, teams:0, cvp1:23899361.569999997, cvp:2906223.5799999996, pron:2342971.96, tot:716, s1:113, s2:220, s3:144, s4:105, s5:134},
+];
+const DATA_14 = null;
+const DATA_18 = null;
+const DATA_22 = null;
+const CUTS = {
+  "11": {data: DATA_11},
+  "14": {data: DATA_14},
+  "18": {data: DATA_18},
+  "22": {data: DATA_22}
+};
+let CUT = "11";
+let RAW_DATA = CUTS[CUT].data;
+
+function normN(s){return s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');}
+let TOTAL_ACT=Object.fromEntries(RAW_DATA.map(r=>[normN(r.adcar),r.tot]));
+function getTotalAct(adcar){return TOTAL_ACT[normN(adcar)]??0;}
+const INCAPACIDAD=new Set([]);
+function adcarLabel(adcar){return INCAPACIDAD.has(normN(adcar))?'🏥 '+adcar:adcar;}
+
+// ===================== IDIOMA / LANGUAGE (ES · EN) =====================
+const I18N={
+  es:{
+    title:'Informe Gerencial — Seguimiento Tres Segmentos · Corte 31 Diciembre 2026',
+    hdrTitle:'📊 Informe Gerencial de Seguimiento',
+    hdrSub:'Tres Segmentos · Cartera Vencida & Actividades · Seguimiento con Corte al 31 de Diciembre 2026 (01–31 Dic)',
+    badge:'Corte 31 Diciembre 2026',
+    fSeg:'Segmento',fDir:'Dirección',clearF:'✕ Borrar filtros',
+    segDist:'Distribución',segCons:'Construcción',segInd:'Ind. y Transformación',segIndShort:'Ind.Transf.',
+    dirNB:'Norte-Bajío',dirCS:'Centro-Sur',dirPac:'Pacífico',
+    activeFilters:'Filtros activos',noData:'Sin datos',na:'N/D',
+    kpiTitle:'Resumen Consolidado — Corte al 31 de Diciembre 2026',
+    kpiCli:'Clientes Totales',segUnit:'segmento(s)',dirUnit:'dirección(es)',
+    kpiCvp1:'CVP al 01 Dic',kpiCvp1Sub:'Cartera proyectada inicio período',
+    kpiCvp1SubPartial:'Sin Construcción (dato no disponible)',kpiCvp1SubNA:'Dato no disponible en el Excel',
+    kpiCvp:'CVP al 31 Dic',kpiCvpSub:'Cartera proyectada al corte',
+    kpiPron:'Pronóstico',kpiPronSub:'Meta de recaudo proyectada',
+    kpiCumpl:'Cumplimiento Pronóstico',kpiCumplSub:'Pronóstico ÷ CVP al 31 Dic',kpiPend:'Pendiente por recaudar',
+    cutTimes:'Horarios de corte',cut1:'🕚 11:00 am',cut2:'🕑 2:00 pm',cut3:'🕕 6:00 pm',cut4:'🕙 10:00 pm',
+    cutLbl11:'11:00 am',cutLbl14:'2:00 pm',cutLbl18:'6:00 pm',cutLbl22:'10:00 pm',cutPending:'Corte pendiente de carga',
+    secCump:'🎯 Porcentaje de cumplimiento',cumpTitle:'Porcentaje de cumplimiento',
+    cumpNote:'· Pronóstico ÷ CVP al 31 Dic · corte del 31 de Diciembre de 2026',
+    cumpTotal:'Cumplimiento Total General',stOk:'En cumplimiento',stRisk:'En riesgo',stBad:'Incumplimiento',
+    segProgress:'Avance por segmento',semTitle:'Semáforo % cumplimiento pronóstico',
+    grandTotal:'Total General',tipForecast:'Pronóstico (Meta)',tipPortfolio:'CVP al 31 Dic',tipCompliance:'Porcentaje de cumplimiento',
+    secTrend:'📈 Evolución Semanal de Actividades',trendTitle:'Tendencia Semanal de Actividades',
+    trendNote:'· Semanas 1 a 5 · 01-31 Dic (corte parcial)',
+    wk1:'Semana 1\n(01-07 Dic)',wk2:'Semana 2\n(08-14 Dic)',wk3:'Semana 3\n(15-20 Dic)',wk4:'Semana 4\n(21-28 Dic)',wk5:'Semana 5\n(29-31 Dic)',
+    sumTitle:'Resumen de Actividades del Período',sumEc:'Est. Cuenta/Sem:',sumPp:'Promesa Pago:',sumCc:'Cont. Comercial:',
+    contactTotal:'Contacto Cliente — Total:',
+    chWa:'WhatsApp:',chMail:'Correo:',chCall:'Llamada:',chTeams:'Teams:',
+    mail:'Correo',call:'Llamada',
+    secDetail:'📋 Detalle por ADCAR',
+    thRk:'Rk',thSeg:'Seg.',thDir:'Dir.',thCli:'Cli',thEc:'Est.Cta/Sem',thPp:'Prom.Pago',thCc:'Ct.Comercial',thCte:'Contacto Cliente',
+    thTotAct:'Total Act.',thCvp:'CVP 31Dic',thPron:'Pronóst.',thAv:'%Av.Pron',thPond:'Ponderado',thN:'N°',thMail:'Mail',thTel:'Tel',thTot:'Tot',
+    secTop:'📊 Top 5 Gestión — Total Actividades Registradas',topPos:'Top 5 Gestión Positiva',topImp:'Top 5 Oportunidad de Mejora',
+    notesTitle:'ℹ️ Notas de datos · Corte al 31 de Diciembre 2026',
+    note1:'Seguimiento correspondiente al mes de diciembre de 2026 con corte al 31 de Diciembre (01–31 Dic); las semanas 1 a 5 corresponden a la gestión transcurrida en el período.',
+    note3:'Ranking de ADCAR = ponderado: 20% Est.Cta/Sem + 20% Prom.Pago + 20% Ct.Comercial + 20% Contacto Cliente (cada uno en relación con la cantidad de clientes, con tope de 100%) + 20% %Av.Pron (Pronóstico).',
+    note2:'Cumplimiento = Pronóstico ÷ CVP al 31 Dic.'
+  },
+  en:{
+    title:'Management Report — Three-Segment Follow-up · December 31, 2026 Cut-off',
+    hdrTitle:'📊 Management Follow-up Report',
+    hdrSub:'Three Segments · Overdue Portfolio & Activities · Follow-up as of December 31, 2026 (Dec 1–31)',
+    badge:'December 31 Cut-off',
+    fSeg:'Segment',fDir:'Region',clearF:'✕ Clear filters',
+    segDist:'Distribution',segCons:'Construction',segInd:'Industrial & Transformation',segIndShort:'Ind. & Transf.',
+    dirNB:'North-Bajío',dirCS:'Center-South',dirPac:'Pacific',
+    activeFilters:'Active filters',noData:'No data',na:'N/A',
+    kpiTitle:'Consolidated Summary — December 31, 2026 Cut-off',
+    kpiCli:'Total Customers',segUnit:'segment(s)',dirUnit:'region(s)',
+    kpiCvp1:'CVP as of Dec 01',kpiCvp1Sub:'Projected portfolio at period start',
+    kpiCvp1SubPartial:'Excludes Construction (data not available)',kpiCvp1SubNA:'Data not available in the Excel file',
+    kpiCvp:'CVP as of Dec 31',kpiCvpSub:'Projected portfolio at cut-off',
+    kpiPron:'Forecast/Target',kpiPronSub:'Projected collection target',
+    kpiCumpl:'Forecast/Target',kpiCumplSub:'Forecast/Target ÷ CVP as of Dec 31',kpiPend:'Pending to collect',
+    cutTimes:'Cut-off times',cut1:'🕚 11:00 AM',cut2:'🕑 2:00 PM',cut3:'🕕 6:00 PM',cut4:'🕙 10:00 PM',
+    cutLbl11:'11:00 AM',cutLbl14:'2:00 PM',cutLbl18:'6:00 PM',cutLbl22:'10:00 PM',cutPending:'Cut-off pending upload',
+    secCump:'🎯 Compliance percentage',cumpTitle:'Compliance percentage',
+    cumpNote:'· Forecast/Target ÷ CVP as of Dec 31 · cut-off as of December 31, 2026',
+    cumpTotal:'Overall Total Compliance',stOk:'On target',stRisk:'At risk',stBad:'Non-compliance',
+    segProgress:'Progress by segment',semTitle:'Forecast/Target compliance % traffic light',
+    grandTotal:'Grand Total',tipForecast:'Forecast/Target',tipPortfolio:'CVP as of Dec 31',tipCompliance:'Compliance percentage',
+    secTrend:'📈 Weekly Activity Trend',trendTitle:'Weekly Activity Trend',
+    trendNote:'· Weeks 1 to 5 · Dec 1–31 (interim cut-off)',
+    wk1:'Week 1\n(Dec 1–7)',wk2:'Week 2\n(Dec 8–14)',wk3:'Week 3\n(Dec 15–20)',wk4:'Week 4\n(Dec 21–28)',wk5:'Week 5\n(Dec 29–31)',
+    sumTitle:'Period Activity Summary',sumEc:'Account Stmt./Wk:',sumPp:'Payment Promise:',sumCc:'Commercial Contact:',
+    contactTotal:'Customer Contact — Total:',
+    chWa:'WhatsApp:',chMail:'Email:',chCall:'Call:',chTeams:'Teams:',
+    mail:'Email',call:'Call',
+    secDetail:'📋 ADCAR Detail',
+    thRk:'Rk',thSeg:'Seg.',thDir:'Reg.',thCli:'Cust.',thEc:'Acct.Stmt/Wk',thPp:'Pay.Promise',thCc:'Comm.Contact',thCte:'Customer Contact',
+    thTotAct:'Total Act.',thCvp:'CVP Dec 31',thPron:'Forecast/Target',thAv:'%Fcst/Tgt.Prog.',thPond:'Weighted',thN:'No.',thMail:'Mail',thTel:'Call',thTot:'Tot',
+    secTop:'📊 Top 5 Performance — Total Activities Logged',topPos:'Top 5 Best Performers',topImp:'Top 5 Improvement Opportunities',
+    notesTitle:'ℹ️ Data notes · December 31, 2026 Cut-off',
+    note1:'Follow-up covering December 2026 with cut-off as of December 31 (Dec 1–31); weeks 1 to 5 reflect elapsed activity.',
+    note3:'ADCAR ranking = weighted score: 20% Acct.Stmt/Wk + 20% Pay.Promise + 20% Comm.Contact + 20% Customer Contact (each relative to number of customers, capped at 100%) + 20% %Fcst/Tgt.Prog. (Forecast/Target).',
+    note2:'Compliance = Forecast/Target ÷ CVP as of Dec 31.'
+  }
+};
+let LANG='es';
+function t(k){return (I18N[LANG]&&I18N[LANG][k])??I18N.es[k]??k;}
+function loc(){return LANG==='en'?'en-US':'es-CO';}
+function segName(s){return t(s==='Construccion'?'segCons':s==='Distribucion'?'segDist':'segInd');}
+function dirName(d){return t(d==='Norte-Bajio'?'dirNB':d==='Centro-Sur'?'dirCS':'dirPac');}
+
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.title=t('title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{e.innerHTML=t(e.dataset.i18nHtml);});
+  document.getElementById('lang-es').classList.toggle('active',LANG==='es');
+  document.getElementById('lang-en').classList.toggle('active',LANG==='en');
+  updateSemRange();
+  updateCutUI();
+  applyFilters();
+}
+function setLang(l){LANG=l;applyLang();}
+
+// ===================== HORARIO DE CORTE =====================
+function updateCutUI(){
+  document.querySelectorAll('.cut-btn').forEach(b=>{
+    const loaded=!!CUTS[b.dataset.cut].data;
+    b.disabled=!loaded;
+    b.title=loaded?'':t('cutPending');
+    b.classList.toggle('active',b.dataset.cut===CUT);
+  });
+  document.getElementById('badge-cut').textContent=t('badge')+' · '+t('cutLbl'+CUT);
+}
+function selectCut(btn){
+  const c=btn.dataset.cut;
+  if(!CUTS[c].data)return;
+  CUT=c;
+  RAW_DATA=CUTS[c].data;
+  TOTAL_ACT=Object.fromEntries(RAW_DATA.map(r=>[normN(r.adcar),r.tot]));
+  updateCutUI();
+  applyFilters();
+}
+
+// ===================== STATE =====================
+let activeFilters={seg:[],dir:[]};
+
+// ===================== UTILS =====================
+function fmtC(v){if(v>=1e9)return'$'+(v/1e9).toFixed(1)+'B';if(v>=1e6)return'$'+(v/1e6).toFixed(1)+'M';if(v===0)return'$0';return'$'+v.toLocaleString(loc(),{maximumFractionDigits:0});}
+function fmtN(v){return v.toLocaleString(loc());}
+
+function getFiltered(){
+  return RAW_DATA.filter(r=>{
+    const sOk=activeFilters.seg.length===0||activeFilters.seg.includes(r.seg);
+    const dOk=activeFilters.dir.length===0||activeFilters.dir.includes(r.dir);
+    return sOk&&dOk;
+  });
+}
+
+// ===================== CHARTS =====================
+let charts={};
+function initCharts(){
+  charts['t']=echarts.init(document.getElementById('chart-tendencia'));
+  charts['c']=echarts.init(document.getElementById('chart-contacto-tipo'));
+  charts['k']=echarts.init(document.getElementById('chart-cumplimiento'));
+  charts['kt']=echarts.init(document.getElementById('chart-cumplimiento-total'));
+}
+
+const SEM={red:60,green:90};
+function updateSemRange(){
+  document.getElementById('sem-yellow-range').textContent='> '+SEM.red+(LANG==='en'?' and':' y')+' < '+SEM.green;
+}
+function onSemChange(){
+  const r=parseFloat(document.getElementById('sem-red').value);
+  const g=parseFloat(document.getElementById('sem-green').value);
+  if(!isNaN(r))SEM.red=r;
+  if(!isNaN(g))SEM.green=g;
+  updateSemRange();
+  renderCumplimiento(getFiltered());
+}
+function semCump(p){return p>=SEM.green?'#53CC80':p<=SEM.red?'#F22331':'#FFB000';}
+function semCumpSoft(p){return p>=SEM.green?'#9BE0B6':p<=SEM.red?'#F22331':'#FFD27A';}
+
+function renderCumplimiento(data){
+  const groups=[
+    {name:t('segCons'),rows:data.filter(r=>r.seg==='Construccion')},
+    {name:t('segDist'),rows:data.filter(r=>r.seg==='Distribucion')},
+    {name:t('segInd'),rows:data.filter(r=>r.seg==='IndustrialTransformacion')}
+  ].filter(g=>g.rows.length>0);
+  const sum=(rows,k)=>rows.reduce((s,r)=>s+r[k],0);
+  const stats=groups.map(g=>{
+    const pron=sum(g.rows,'pron'),cart=sum(g.rows,'cvp');
+    return{name:g.name,pron,cart,pct:cart>0?(pron/cart)*100:0};
+  });
+  const tPron=sum(data,'pron'),tCart=sum(data,'cvp');
+  const total={name:t('grandTotal'),pron:tPron,cart:tCart,pct:tCart>0?(tPron/tCart)*100:0};
+  const xMax=Math.max(100,Math.ceil(Math.max(total.pct,...stats.map(s=>s.pct))/10)*10);
+  const tColor=semCump(total.pct);
+  const pctEl=document.getElementById('cump-total-pct');
+  pctEl.textContent=total.pct.toFixed(1)+'%';
+  pctEl.style.color=tColor;
+  const estEl=document.getElementById('cump-total-estado');
+  estEl.textContent=total.pct>=SEM.green?t('stOk'):total.pct>SEM.red?t('stRisk'):t('stBad');
+  estEl.style.color=tColor;
+  const tip=s=>`<b>${s.name}</b><br>${t('tipForecast')}: <b>${fmtC(s.pron)}</b><br>${t('tipPortfolio')}: <b>${fmtC(s.cart)}</b><br>${t('tipCompliance')}: <b>${s.pct.toFixed(1)}%</b>`;
+  charts['kt'].setOption({
+    animationDuration:1400,animationEasing:'cubicOut',
+    tooltip:{trigger:'item',formatter:()=>tip(total)},
+    grid:{left:'2%',right:'8%',bottom:'14%',top:'6%',containLabel:true},
+    xAxis:{type:'value',min:0,max:xMax,axisLabel:{fontSize:11,formatter:'{value}%'},splitLine:{lineStyle:{color:'#eef0f3'}}},
+    yAxis:{type:'category',data:[total.name],axisTick:{show:false},axisLine:{show:false},axisLabel:{show:false}},
+    series:[{type:'bar',barWidth:40,showBackground:true,backgroundStyle:{color:'#e3ebfa',borderRadius:6},
+      data:[{value:+total.pct.toFixed(1),itemStyle:{color:semCumpSoft(total.pct),borderRadius:6}}],
+      label:{show:true,position:'right',fontSize:15,fontWeight:'800',color:tColor,formatter:p=>p.value.toFixed(1)+'%'}}]
+  },true);
+  const rev=[...stats].reverse();
+  const names=rev.map(s=>s.name);
+  charts['k'].setOption({
+    tooltip:{
+      trigger:'axis',axisPointer:{type:'shadow'},
+      formatter:params=>tip(rev[params[0].dataIndex])
+    },
+    grid:{left:'3%',right:'8%',bottom:'4%',top:'4%',containLabel:true},
+    xAxis:{type:'value',min:0,max:xMax,axisLabel:{fontSize:11,formatter:'{value}%'},splitLine:{lineStyle:{color:'#eef0f3'}}},
+    yAxis:{type:'category',data:names,axisTick:{show:false},axisLabel:{fontSize:12,fontWeight:'bold'}},
+    series:[
+      {name:t('tipCompliance'),type:'bar',barMaxWidth:40,
+        data:rev.map(s=>({value:+s.pct.toFixed(1),itemStyle:{color:semCumpSoft(s.pct)}})),
+        label:{show:true,position:'right',fontSize:11,fontWeight:'bold',color:p=>semCump(p.value),formatter:p=>p.value.toFixed(1)+'%'}}
+    ]
+  },true);
+}
+
+function renderTendencia(data){
+  const lbl=[t('wk1'),t('wk2'),t('wk3'),t('wk4'),t('wk5')];
+  let conS1=0,conS2=0,conS3=0,conS4=0,conS5=0;
+  let disS1=0,disS2=0,disS3=0,disS4=0,disS5=0;
+  let indS1=0,indS2=0,indS3=0,indS4=0,indS5=0;
+  data.forEach(r=>{
+    const s1=r.s1||0, s2=r.s2||0, s3=r.s3||0, s4=r.s4||0, s5=r.s5||0;
+    if(r.seg==='Construccion'){conS1+=s1;conS2+=s2;conS3+=s3;conS4+=s4;conS5+=s5;}
+    else if(r.seg==='Distribucion'){disS1+=s1;disS2+=s2;disS3+=s3;disS4+=s4;disS5+=s5;}
+    else if(r.seg==='IndustrialTransformacion'){indS1+=s1;indS2+=s2;indS3+=s3;indS4+=s4;indS5+=s5;}
+  });
+  const totalS1=RAW_DATA.reduce((s,r)=>s+(r.s1||0),0);
+  const totalS2=RAW_DATA.reduce((s,r)=>s+(r.s2||0),0);
+  const totalS3=RAW_DATA.reduce((s,r)=>s+(r.s3||0),0);
+  const totalS4=RAW_DATA.reduce((s,r)=>s+(r.s4||0),0);
+  const totalS5=RAW_DATA.reduce((s,r)=>s+(r.s5||0),0);
+  const nCons=t('segCons'),nDist=t('segDist'),nInd=t('segInd'),nTot=t('grandTotal');
+
+  charts['t'].setOption({
+    tooltip:{
+      trigger:'axis',
+      axisPointer:{type:'shadow'},
+      formatter:params=>{
+        let txt=`<b>${params[0].axisValue.replace('\n',' ')}</b><br>`;
+        params.forEach(p=>{txt+=p.marker+p.seriesName+': <b>'+p.value.toLocaleString(loc())+'</b><br>';});
+        return txt;
+      }
+    },
+    legend:{data:[nCons,nDist,nInd,nTot],bottom:0,textStyle:{fontSize:11}},
+    grid:{left:'3%',right:'4%',bottom:'18%',top:'8%',containLabel:true},
+    xAxis:{type:'category',data:lbl,axisLabel:{fontSize:11,fontWeight:'bold',lineHeight:15}},
+    yAxis:{type:'value',axisLabel:{fontSize:11},splitLine:{lineStyle:{color:'#eef0f3'}}},
+    series:[
+      {name:nCons,type:'bar',barMaxWidth:32,data:[conS1,conS2,conS3,conS4,conS5],
+        itemStyle:{color:'#0000B3'},
+        label:{show:true,position:'top',fontSize:10,color:'#0000B3',fontWeight:'bold',formatter:p=>p.value.toLocaleString(loc())}},
+      {name:nDist,type:'bar',barMaxWidth:32,data:[disS1,disS2,disS3,disS4,disS5],
+        itemStyle:{color:'#53CC80'},
+        label:{show:true,position:'top',fontSize:10,color:'#1a8c48',fontWeight:'bold',formatter:p=>p.value.toLocaleString(loc())}},
+      {name:nInd,type:'bar',barMaxWidth:32,data:[indS1,indS2,indS3,indS4,indS5],
+        itemStyle:{color:'#FFB000'},
+        label:{show:true,position:'top',fontSize:10,color:'#a07000',fontWeight:'bold',formatter:p=>p.value.toLocaleString(loc())}},
+      {name:nTot,type:'line',data:[totalS1,totalS2,totalS3,totalS4,totalS5],
+        silent:true,animation:false,smooth:false,symbol:'diamond',symbolSize:12,
+        emphasis:{disabled:true},
+        lineStyle:{width:3,color:'#F22331',type:'dashed'},itemStyle:{color:'#F22331'},
+        label:{show:true,position:'top',fontSize:12,color:'#F22331',fontWeight:'800',formatter:p=>p.value.toLocaleString(loc())}}
+    ]
+  },true);
+}
+
+function renderContactoTipo(data){
+  const wa=data.reduce((s,r)=>s+r.wa,0);
+  const co=data.reduce((s,r)=>s+r.correo,0);
+  const ll=data.reduce((s,r)=>s+r.llamada,0);
+  const te=data.reduce((s,r)=>s+r.teams,0);
+  charts['c'].setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    grid:{left:'10%',right:'6%',top:'8%',bottom:'12%',containLabel:false},
+    xAxis:{type:'category',data:['WhatsApp',t('mail'),t('call'),'Teams'],axisLabel:{fontSize:11},axisTick:{show:false},axisLine:{lineStyle:{color:'#d0d7de'}}},
+    yAxis:{type:'value',axisLabel:{fontSize:10},splitLine:{lineStyle:{color:'#eef0f3'}}},
+    series:[{type:'bar',barMaxWidth:40,
+      data:[{value:wa,itemStyle:{color:'#53CC80'}},{value:co,itemStyle:{color:'#0000B3'}},{value:ll,itemStyle:{color:'#FFB000'}},{value:te,itemStyle:{color:'#9A4CF5'}}],
+      label:{show:true,position:'top',fontSize:11,fontWeight:'bold',color:'#1a1a2e'}
+    }]
+  },true);
+}
+
+// ===================== KPIs =====================
+function updateKPIs(data){
+  const totalCli=data.reduce((s,r)=>s+r.cli,0);
+  const cvp1Rows=data.filter(r=>r.cvp1!==null);
+  const totalCvp1=cvp1Rows.reduce((s,r)=>s+r.cvp1,0);
+  const totalCvp=data.reduce((s,r)=>s+r.cvp,0);
+  const totalPron=data.reduce((s,r)=>s+r.pron,0);
+  const cumplimiento=totalCvp>0?(totalPron/totalCvp)*100:0;
+  const segs=new Set(data.map(r=>r.seg));
+  const dirs=new Set(data.map(r=>r.dir));
+  document.getElementById('kpi-clientes').textContent=fmtN(totalCli);
+  document.getElementById('kpi-cvp1').textContent=cvp1Rows.length?fmtC(totalCvp1):t('na');
+  document.getElementById('kpi-sub-cvp1').textContent=cvp1Rows.length===data.length?t('kpiCvp1Sub'):(cvp1Rows.length?t('kpiCvp1SubPartial'):t('kpiCvp1SubNA'));
+  document.getElementById('kpi-cvp').textContent=fmtC(totalCvp);
+  document.getElementById('kpi-pronostico').textContent=fmtC(totalPron);
+  document.getElementById('kpi-pendiente').textContent=cumplimiento.toFixed(1)+'%';
+  document.getElementById('kpi-pend-recaudar').textContent=t('kpiPend')+': '+fmtC(Math.max(totalCvp-totalPron,0));
+  const kpiColor=cumplimiento>=90?'#53CC80':cumplimiento<50?'#F22331':'#FFB000';
+  const kpiCard=document.getElementById('kpi-card-cumpl');
+  kpiCard.className='kpi-card';
+  kpiCard.style.borderLeftColor=kpiColor;
+  kpiCard.querySelector('.kpi-label').style.color=kpiColor;
+  document.getElementById('kpi-pendiente').style.color=kpiColor;
+  document.getElementById('kpi-sub-clientes').textContent=`${segs.size} ${t('segUnit')} · ${dirs.size} ${t('dirUnit')} · ${new Set(data.map(r=>normN(r.adcar))).size} ADCARs`;
+}
+
+function updateContactChips(data){
+  const wa=data.reduce((s,r)=>s+r.wa,0);
+  const co=data.reduce((s,r)=>s+r.correo,0);
+  const ll=data.reduce((s,r)=>s+r.llamada,0);
+  const te=data.reduce((s,r)=>s+r.teams,0);
+  const ec=data.reduce((s,r)=>s+r.ec,0);
+  const pp=data.reduce((s,r)=>s+r.pp,0);
+  const cc=data.reduce((s,r)=>s+r.cc,0);
+  document.getElementById('chip-wa').textContent=fmtN(wa);
+  document.getElementById('chip-correo').textContent=fmtN(co);
+  document.getElementById('chip-llamada').textContent=fmtN(ll);
+  document.getElementById('chip-teams').textContent=fmtN(te);
+  document.getElementById('sum-ec').textContent=fmtN(ec);
+  document.getElementById('sum-pp').textContent=fmtN(pp);
+  document.getElementById('sum-cc').textContent=fmtN(cc);
+  document.getElementById('sum-cte').textContent=fmtN(wa+co+ll+te);
+}
+
+// ===================== BADGES =====================
+function segBadge(seg){
+  if(seg==='Construccion') return `<span class="seg-badge cons">${t('segCons')}</span>`;
+  if(seg==='Distribucion') return `<span class="seg-badge dist">${t('segDist')}</span>`;
+  return `<span class="seg-badge indt">${t('segIndShort')}</span>`;
+}
+function dirBadge(dir){
+  if(dir==='Norte-Bajio') return `<span class="dir-badge norte">${t('dirNB')}</span>`;
+  if(dir==='Centro-Sur')  return `<span class="dir-badge centro">${t('dirCS')}</span>`;
+  return `<span class="dir-badge pacifico">${t('dirPac')}</span>`;
+}
+
+// ===================== TOP 5 =====================
+function renderTop5(data){
+  const enriched=data.map(r=>({...r,totalAct:getTotalAct(r.adcar)}));
+  const sorted=[...enriched].sort((a,b)=>b.totalAct-a.totalAct);
+  const maxAct=sorted[0]?.totalAct||1;
+  const positiva=sorted.slice(0,5);
+  const posNames=new Set(positiva.map(r=>r.adcar));
+  const mejora=[...enriched].filter(r=>r.totalAct>0&&!posNames.has(r.adcar)).sort((a,b)=>a.totalAct-b.totalAct).slice(0,5).sort((a,b)=>b.totalAct-a.totalAct);
+  const posClasses=['pos1','pos2','pos3','pos4','pos5'];
+  function buildItem(r,idx,isPos){
+    const pct=Math.round((r.totalAct/maxAct)*100);
+    return `<div class="top-item">
+      <div class="top-pos ${posClasses[idx]}">${idx+1}</div>
+      <div class="top-info">
+        <div class="top-name" title="${r.adcar}">${adcarLabel(r.adcar)}</div>
+        <div class="top-meta">${segBadge(r.seg)} ${dirBadge(r.dir)}</div>
+        <div style="margin-top:5px;"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;background:${isPos?'#53CC80':'#F22331'}"></div></div></div>
+      </div>
+      <div class="top-val ${isPos?'positive':'negative'}">${fmtN(r.totalAct)}</div>
+    </div>`;
+  }
+  document.getElementById('top5-positiva').innerHTML=positiva.length?positiva.map((r,i)=>buildItem(r,i,true)).join(''):`<div class="no-data">${t('noData')}</div>`;
+  document.getElementById('top5-mejora').innerHTML=mejora.length?mejora.map((r,i)=>buildItem(r,i,false)).join(''):`<div class="no-data">${t('noData')}</div>`;
+}
+
+// ===================== TABLE =====================
+function pctBar(pct,color){
+  const w=Math.min(pct,100);
+  return `<div style="background:#f3f4f6;border-radius:3px;height:6px;overflow:hidden;"><div style="width:${w}%;height:100%;background:${color};border-radius:3px;"></div></div>`;
+}
+function rankBadge(rank){
+  const colors=['#0000B3','#3333cc','#6666e0'];
+  const bg=['#e6e6ff','#d0d0f5','#f0edff'];
+  const c=rank<=3?colors[rank-1]:'#5a6275';
+  const b=rank<=3?bg[rank-1]:'#f4f5ff';
+  return `<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:${b};color:${c};font-weight:800;font-size:12px;">${rank}</span>`;
+}
+function semaforo(pct){return pct>=100?'#2aaa60':pct>=50?'#c08800':'#F22331';}
+
+function renderTable(data){
+  const enriched=data.map(r=>{
+    const cte=r.wa+r.correo+r.llamada+r.teams;
+    const totalAct=getTotalAct(r.adcar);
+    const p=r.cli>0?v=>(v/r.cli)*100:()=>0;
+    const pctEc=p(r.ec),pctPp=p(r.pp),pctCc=p(r.cc),pctCte=p(cte),pctPron=r.cvp>0?(r.pron/r.cvp)*100:0;
+    const cap=v=>Math.min(v,100);
+    const score=0.2*cap(pctEc)+0.2*cap(pctPp)+0.2*cap(pctCc)+0.2*cap(pctCte)+0.2*cap(pctPron);
+    return{...r,cte,totalAct,pctEc,pctPp,pctCc,pctCte,pctAct:p(totalAct),pctPron,score};
+  }).sort((a,b)=>b.score-a.score);
+
+  document.getElementById('detail-tbody').innerHTML=enriched.map((r,i)=>`<tr>
+    <td class="sticky" style="text-align:center;">${rankBadge(i+1)}</td>
+    <td style="font-weight:600;max-width:130px;overflow:hidden;text-overflow:ellipsis;" title="${r.adcar}">${adcarLabel(r.adcar)}</td>
+    <td>${segBadge(r.seg)}</td>
+    <td>${dirBadge(r.dir)}</td>
+    <td class="num"><strong>${r.cli}</strong></td>
+    <td class="num">${r.ec}</td><td class="num">${pctBar(r.pctEc,semaforo(r.pctEc))}</td>
+    <td class="num">${r.pp}</td><td class="num">${pctBar(r.pctPp,semaforo(r.pctPp))}</td>
+    <td class="num">${r.cc}</td><td class="num">${pctBar(r.pctCc,semaforo(r.pctCc))}</td>
+    <td class="num">${r.wa}</td><td class="num">${r.correo}</td><td class="num">${r.llamada}</td><td class="num">${r.teams}</td>
+    <td class="num"><strong>${r.cte}</strong></td><td class="num">${pctBar(r.pctCte,semaforo(r.pctCte))}</td>
+    <td class="num" style="font-weight:800;color:#0000B3;background:#f4f5ff;">${fmtN(r.totalAct)}</td>
+    <td class="num" style="color:#F22331;font-weight:700;">${fmtC(r.cvp)}</td>
+    <td class="num" style="color:#2aaa60;font-weight:700;">${fmtC(r.pron)}</td>
+    <td class="num">${pctBar(r.pctPron,r.pctPron>=50?'#2aaa60':r.pctPron>=20?'#c08800':'#F22331')}</td>
+    <td class="num" title="${r.score.toFixed(1)}%">${pctBar(r.score,semaforo(r.score))}</td>
+  </tr>`).join('');
+}
+
+// ===================== FILTERS =====================
+function toggleFilter(btn){
+  const type=btn.dataset.type,value=btn.dataset.value,list=activeFilters[type],idx=list.indexOf(value);
+  if(idx===-1){list.push(value);btn.classList.add('active');}else{list.splice(idx,1);btn.classList.remove('active');}
+  applyFilters();
+}
+function clearFilters(){
+  activeFilters={seg:[],dir:[]};
+  document.querySelectorAll('.filter-btn[data-type]').forEach(b=>b.classList.remove('active'));
+  applyFilters();
+}
+function applyFilters(){
+  const data=getFiltered();
+  const bar=document.getElementById('active-filters-bar');
+  const parts=[];
+  if(activeFilters.seg.length) parts.push(t('fSeg')+': '+activeFilters.seg.map(segName).join(', '));
+  if(activeFilters.dir.length) parts.push(t('fDir')+': '+activeFilters.dir.map(dirName).join(', '));
+  if(parts.length){bar.innerHTML='🔍 '+t('activeFilters')+': '+parts.join(' &nbsp;|&nbsp; ')+` &nbsp;<strong>(${new Set(data.map(r=>normN(r.adcar))).size} ADCARs)</strong>`;bar.classList.add('visible');}
+  else{bar.classList.remove('visible');}
+  updateKPIs(data);
+  updateContactChips(data);
+  renderCumplimiento(data);
+  renderTendencia(data);
+  renderContactoTipo(data);
+  renderTop5(data);
+  renderTable(data);
+}
+
+// ===================== INIT =====================
+window.addEventListener('load',()=>{
+  initCharts();
+  applyLang();
+  window.addEventListener('resize',()=>{Object.values(charts).forEach(c=>c.resize());});
+});
+</script>
+</body>
+</html>
+  </template>
   <template id="tpl-collections-30">
 <!DOCTYPE html>
 <html lang="es">
@@ -6124,6 +6962,339 @@ if(location.hash==='#anexos')showView('annex');
 </html>
   </template>
 
+  <template id="tpl-cashapps-11-31">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte de Métricas de Fin de Mes · v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0f62fe; --blue-dark:#0043ce; --amber:#f1c21b; --amber-text:#8e6a00;
+  --green:#198038; --purple:#8a3ffc; --teal:#009d9a;
+  --bg:#f4f4f4; --card:#fff; --line:#e0e0e0; --text:#161616; --muted:#525252;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+header{background:var(--blue);color:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;font-weight:600}
+header p{margin:4px 0 0;font-size:12.5px;opacity:.92}
+.hright{display:flex;align-items:center;gap:12px}
+.badge{background:#da1e28;color:#fff;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.lang{display:inline-flex;border:1px solid #fff;border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:4px 12px;font:600 11px "IBM Plex Sans",sans-serif;cursor:pointer}
+.lang button.on{background:#fff;color:var(--blue)}
+.filters{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filters .lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.pill{border:1px solid #c6c6c6;background:#fff;color:var(--text);border-radius:999px;padding:6px 14px;font:400 12.5px "IBM Plex Sans",sans-serif;cursor:pointer}
+.pill:hover{border-color:var(--blue)}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.pill.clear{border-color:#da1e28;color:#da1e28;display:none}
+.pill.clear.show{display:inline-block}
+main{max-width:1280px;margin:0 auto;padding:24px 28px 40px}
+h2.sec{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:6px 0 12px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);padding:14px 16px;min-height:112px}
+.kpi .k{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--c);text-transform:uppercase}
+.kpi .v{font-size:30px;font-weight:700;color:var(--c);margin:6px 0 4px;line-height:1.1}
+.kpi .v small{font-size:14px;font-weight:500;margin-left:4px}
+.kpi .d{font-size:11.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(300px,1fr) 2fr;gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.card h3{margin:0 0 2px;font-size:15px;font-weight:600}
+.card .sub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.donutwrap{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0}
+.legend div{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:6px 0}
+.legend i{width:12px;height:12px;display:inline-block}
+svg text{font-family:"IBM Plex Sans",sans-serif}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.tip{position:absolute;pointer-events:none;background:#161616;color:#fff;font-size:12px;padding:8px 10px;opacity:0;transition:opacity .08s;white-space:nowrap;z-index:4;line-height:1.5}
+.tip b{font-weight:600}
+.lg{display:flex;gap:18px;justify-content:center;font-size:12px;margin-top:6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#f4f4f4;text-align:right;font-weight:600;padding:9px 10px;border-bottom:2px solid #c6c6c6;font-size:11.5px;letter-spacing:.03em}
+td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#edf5ff}
+tfoot td{font-weight:700;background:#f4f4f4;border-top:2px solid #c6c6c6}
+.mini{display:inline-block;height:8px;background:var(--amber);vertical-align:middle;margin-left:8px}
+.tblwrap{max-height:460px;overflow:auto}
+footer{text-align:center;color:var(--muted);font-size:11.5px;padding:0 0 28px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media print{.filters,.lang{display:none}.tblwrap{max-height:none}body{background:#fff}}
+
+.annexbtn{background:#fff;color:var(--blue);border:2px solid #fff;border-radius:999px;padding:6px 16px;font:700 13px "IBM Plex Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.annexbtn:hover{background:#edf5ff}
+.annexbtn.back{background:transparent;color:#fff}
+.annexbtn.back:hover{background:rgba(255,255,255,.15)}
+.hbar{display:grid;grid-template-columns:minmax(200px,34%) 1fr 54px;align-items:center;gap:10px;min-height:38px;position:relative}
+.hbar .n{font-size:13px;font-weight:500}
+.hbar .t{height:22px;background:#f4f4f4;position:relative}
+.hbar .f{height:100%;transition:filter .15s}
+.hbar:hover .f{filter:brightness(.85)}
+.hbar .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.hbar .p{font-size:11px;color:var(--muted);font-weight:400;display:block}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.acallout{background:#161616;color:#fff;padding:16px 20px;margin-bottom:14px;font-size:14px;border-left:4px solid var(--blue)}
+.acallout b{color:#78a9ff}
+@media(max-width:1000px){.agrid{grid-template-columns:1fr}.hbar{grid-template-columns:40% 1fr 48px}}
+@media print{.annexbtn{display:none}}
+</style>
+</head>
+<body>
+<a href="#consolidado" style="position:fixed;left:16px;bottom:16px;z-index:99999;background:#3b6fd4;color:#fff;font:700 14px 'Segoe UI',system-ui,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">&larr; Volver al inicio</a>
+<header>
+  <div>
+    <h1 id="t-title"></h1>
+    <p id="t-sub"></p>
+  </div>
+  <div class="hright">
+    <span class="badge" id="t-upd"></span>
+    <button id="btn-annex" class="annexbtn"></button>
+    <span class="lang"><button id="l-es" class="on">ES</button><button id="l-en">EN</button></span>
+  </div>
+</header>
+
+<div id="view-main">
+<div class="filters" id="filters"></div>
+
+<main>
+  <h2 class="sec" id="t-sum"></h2>
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="card">
+      <h3 id="t-dn"></h3><div class="sub" id="t-dn-s"></div>
+      <div class="donutwrap" id="donut"></div>
+    </div>
+    <div class="card">
+      <h3 id="t-tl"></h3><div class="sub" id="t-tl-s"></div>
+      <div class="chart" id="line"></div>
+      <div class="lg"><span><i style="background:var(--blue)"></i><span id="lg-m"></span></span><span><i style="background:var(--amber)"></i><span id="lg-b"></span></span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <h3 id="t-av"></h3><div class="sub" id="t-av-s"></div>
+    <div class="chart" id="bars"></div>
+  </div>
+
+  <div class="card">
+    <h3 id="t-tb"></h3><div class="sub" id="t-tb-s"></div>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </div>
+</main>
+</div>
+
+<div id="view-annex" hidden>
+<main>
+  <h2 class="sec" id="a-title"></h2>
+  <section class="kpis" id="a-kpis" style="grid-template-columns:repeat(4,1fr)"></section>
+  <div class="acallout" id="a-call"></div>
+  <div class="agrid">
+    <div class="card"><h3 id="a-h1"></h3><div class="sub" id="a-s1"></div><div id="a-c1"></div></div>
+    <div class="card"><h3 id="a-h3"></h3><div class="sub" id="a-s3"></div><table id="a-tbl"></table></div>
+  </div>
+</main>
+</div>
+
+<script>
+const DATA = {"generated": "2026-12-31 10:01", "start": "2026-12-30", "end": "2026-12-31", "slots": [{"label": "12/30 08 - 10", "date": "2026-12-30", "manual": 20, "bot": 13, "min": 11.1}, {"label": "12/30 10 - 12", "date": "2026-12-30", "manual": 89, "bot": 40, "min": 8.72}, {"label": "12/30 12 - 14", "date": "2026-12-30", "manual": 143, "bot": 54, "min": 6.31}, {"label": "12/30 14 - 16", "date": "2026-12-30", "manual": 123, "bot": 40, "min": 8.33}, {"label": "12/30 16 - 18", "date": "2026-12-30", "manual": 105, "bot": 43, "min": 10.21}, {"label": "12/30 18 - 20", "date": "2026-12-30", "manual": 172, "bot": 63, "min": 7.74}, {"label": "12/30 20 - 22", "date": "2026-12-30", "manual": 67, "bot": 22, "min": 7.78}, {"label": "12/30 22 - 24", "date": "2026-12-30", "manual": 2, "bot": 2, "min": 6.0}, {"label": "12/31 08 - 10", "date": "2026-12-31", "manual": 31, "bot": 1, "min": 34.9}, {"label": "12/31 10 - 12", "date": "2026-12-31", "manual": 57, "bot": 34, "min": 5.81}], "totals": {"manual": 809, "bot": 312, "avgMin": 8.99}};
+const I18N = {
+ es:{loc:"es-CO",title:"📊 Reporte de Métricas de Fin de Mes",sub:"Correos procesados Manual (Pagos) vs Bot · Cierre {p}",upd:"Actualizado: {d}",
+  day:"DÍA",all:"Todos",clear:"✕ Quitar filtro",sum:"Resumen consolidado — {p}",
+  kTotal:"Total procesados",kTotalD:"{n} franjas horarias",kMan:"Manual (Pagos)",kManD:"Correos gestionados manualmente",kBot:"Bot",kBotD:"Correos procesados por el bot",
+  kPct:"% Automatización",kPctD:"Bot ÷ Total procesados",kAvg:"Tiempo promedio manual",kAvgD:"Minutos promedio de gestión manual",unitC:"correos",unitM:"min",
+  dn:"Porcentajes Bot y Manual",dnS:"Participación sobre el total de correos",man:"Manual",bot:"Bot",
+  tl:"Timeline de cierre",tlS:"Correos por franja de 2 horas (hora Colombia)",
+  av:"Tiempo promedio manual por franja",avS:"Minutos promedio · línea punteada = promedio total",
+  tb:"Detalle por franja",tbS:"Datos de los 4 Excel consolidados",
+  cSlot:"Franja",cMan:"Manual",cBot:"Bot",cTot:"Total",cPct:"% Bot",cMin:"Min. prom. manual",total:"TOTAL",
+  ttMan:"Manual (Pagos)",ttBot:"Bot",ttMin:"Min. prom.",nodata:"sin datos"},
+ en:{loc:"en-US",title:"📊 End-of-Month Metrics Report",sub:"Processed emails Manual (Payments) vs Bot · Closing {p}",upd:"Updated: {d}",
+  day:"DAY",all:"All",clear:"✕ Clear filter",sum:"Consolidated summary — {p}",
+  kTotal:"Total processed",kTotalD:"{n} time slots",kMan:"Manual (Payments)",kManD:"Emails handled manually",kBot:"Bot",kBotD:"Emails processed by the bot",
+  kPct:"Automation %",kPctD:"Bot ÷ Total processed",kAvg:"Avg. manual time",kAvgD:"Average minutes of manual handling",unitC:"emails",unitM:"min",
+  dn:"Bot vs Manual share",dnS:"Share of total emails",man:"Manual",bot:"Bot",
+  tl:"Closing timeline",tlS:"Emails per 2-hour slot (Colombia time)",
+  av:"Average manual time per slot",avS:"Average minutes · dashed line = overall average",
+  tb:"Detail by slot",tbS:"Data from the 4 Excel files consolidated",
+  cSlot:"Slot",cMan:"Manual",cBot:"Bot",cTot:"Total",cPct:"Bot %",cMin:"Avg. manual min.",total:"TOTAL",
+  ttMan:"Manual (Payments)",ttBot:"Bot",ttMin:"Avg. min",nodata:"no data"}
+};
+let lang="es", day="all";
+const $=id=>document.getElementById(id);
+const T=k=>I18N[lang][k];
+const fmt=(n,d=0)=>Number(n).toLocaleString(T("loc"),{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtDay=iso=>new Date(iso+"T12:00:00").toLocaleDateString(T("loc"),{day:"numeric",month:"short"}).replace(".","");
+const fmtPeriod=()=>fmtDay(DATA.start)+" – "+fmtDay(DATA.end)+" "+DATA.end.slice(0,4);
+const days=[...new Set(DATA.slots.map(s=>s.date))];
+const view=()=>day==="all"?DATA.slots:DATA.slots.filter(s=>s.date===day);
+
+function stats(sl){
+  const m=sl.reduce((a,s)=>a+s.manual,0), b=sl.reduce((a,s)=>a+s.bot,0);
+  let avg;
+  if(day==="all"&&DATA.totals.avgMin!=null) avg=DATA.totals.avgMin;
+  else{const w=sl.filter(s=>s.min!=null&&s.manual>0);const den=w.reduce((a,s)=>a+s.manual,0);
+       avg=den?w.reduce((a,s)=>a+s.min*s.manual,0)/den:null;}
+  return {m,b,t:m+b,pct:(m+b)?b/(m+b)*100:0,avg};
+}
+
+function renderFilters(){
+  let h=`<span class="lbl">${T("day")}</span><button class="pill ${day==="all"?"on":""}" data-d="all">${T("all")}</button>`;
+  days.forEach(d=>h+=`<button class="pill ${day===d?"on":""}" data-d="${d}">${fmtDay(d)}</button>`);
+  h+=`<button class="pill clear ${day!=="all"?"show":""}" data-d="all">${T("clear")}</button>`;
+  $("filters").innerHTML=h;
+  $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{day=b.dataset.d;render();});
+}
+
+function renderKpis(s,n){
+  const k=[
+   ["--blue",T("kTotal"),fmt(s.t),T("unitC"),T("kTotalD").replace("{n}",n)],
+   ["--purple",T("kMan"),fmt(s.m),T("unitC"),T("kManD")],
+   ["--amber-text",T("kBot"),fmt(s.b),T("unitC"),T("kBotD")],
+   ["--green",T("kPct"),fmt(s.pct,1)+"%","",T("kPctD")],
+   ["--teal",T("kAvg"),s.avg==null?"–":fmt(s.avg,2),s.avg==null?"":T("unitM"),T("kAvgD")]];
+  $("kpis").innerHTML=k.map(x=>`<div class="kpi" style="--c:var(${x[0]})"><div class="k">${x[1]}</div><div class="v">${x[2]}<small>${x[3]}</small></div><div class="d">${x[4]}</div></div>`).join("");
+}
+
+function renderDonut(s){
+  const R=70,C=2*Math.PI*R,pm=s.t?s.m/s.t:0,pb=1-pm;
+  $("donut").innerHTML=`<svg width="190" height="190" viewBox="0 0 190 190">
+   <circle cx="95" cy="95" r="${R}" fill="none" stroke="#e0e0e0" stroke-width="28"/>
+   <circle cx="95" cy="95" r="${R}" fill="none" stroke="#0f62fe" stroke-width="28" stroke-dasharray="${pm*C} ${C}" transform="rotate(-90 95 95)"/>
+   <circle cx="95" cy="95" r="${R}" fill="none" stroke="#f1c21b" stroke-width="28" stroke-dasharray="${pb*C} ${C}" stroke-dashoffset="${-pm*C}" transform="rotate(-90 95 95)"/>
+   <text x="95" y="93" text-anchor="middle" font-size="24" font-weight="700">${fmt(s.t)}</text>
+   <text x="95" y="112" text-anchor="middle" font-size="11" fill="#525252">${T("unitC")}</text></svg>
+   <div class="legend"><div><i style="background:#0f62fe"></i>${T("man")}: <b>${fmt(pm*100,1)}%</b> (${fmt(s.m)})</div>
+   <div><i style="background:#f1c21b"></i>${T("bot")}: <b>${fmt(pb*100,1)}%</b> (${fmt(s.b)})</div></div>`;
+}
+
+function niceMax(v){if(v<=0)return 10;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
+function smooth(pts){ if(pts.length<2)return"";let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],mx=(x0+x1)/2;d+=` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;}return d;}
+
+function hover(el,sl,xs,W,build){
+  const svg=el.querySelector("svg"),tip=el.querySelector(".tip");
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
+    let i=0,best=1e9;xs.forEach((v,j)=>{const dd=Math.abs(v-x);if(dd<best){best=dd;i=j;}});
+    tip.innerHTML=build(sl[i]);tip.style.opacity=1;
+    let left=xs[i]/W*r.width+12;if(left>r.width-170)left-=190;tip.style.left=left+"px";tip.style.top="10px";
+    svg.querySelectorAll(".hl").forEach(n=>n.setAttribute("opacity",n.dataset.i==i?1:0));};
+  svg.onmouseleave=()=>{tip.style.opacity=0;svg.querySelectorAll(".hl").forEach(n=>n.setAttribute("opacity",0));};
+}
+
+function renderLine(sl){
+  const W=1000,H=340,m={l:46,r:18,t:14,b:78},iw=W-m.l-m.r,ih=H-m.t-m.b,n=sl.length;
+  const ymax=niceMax(Math.max(1,...sl.map(s=>Math.max(s.manual,s.bot))));
+  const X=i=>m.l+(n>1?i*iw/(n-1):iw/2), Y=v=>m.t+ih-v/ymax*ih;
+  let g="";for(let i=0;i<=4;i++){const v=ymax/4*i,y=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#e0e0e0"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#525252">${fmt(v)}</text>`;}
+  const xs=sl.map((_,i)=>X(i));
+  const pm=sl.map((s,i)=>[X(i),Y(s.manual)]),pb=sl.map((s,i)=>[X(i),Y(s.bot)]);
+  let lab=sl.map((s,i)=>`<text transform="translate(${X(i)},${m.t+ih+14}) rotate(-45)" text-anchor="end" font-size="10.5" fill="#525252">${s.label}</text>`).join("");
+  const dots=(p,c)=>p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="${c}"/>`).join("");
+  const hl=sl.map((s,i)=>`<g class="hl" data-i="${i}" opacity="0"><line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${m.t+ih}" stroke="#8d8d8d" stroke-dasharray="3 3"/><circle cx="${X(i)}" cy="${Y(s.manual)}" r="6" fill="none" stroke="#0f62fe" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(s.bot)}" r="6" fill="none" stroke="#b28600" stroke-width="2"/></g>`).join("");
+  $("line").innerHTML=`<div class="tip"></div><svg viewBox="0 0 ${W} ${H}">${g}
+    <path d="${smooth(pb)}" fill="none" stroke="#f1c21b" stroke-width="2.5"/><path d="${smooth(pm)}" fill="none" stroke="#0f62fe" stroke-width="2.5"/>
+    ${dots(pb,"#f1c21b")}${dots(pm,"#0f62fe")}${lab}${hl}</svg>`;
+  hover($("line"),sl,xs,W,s=>`<b>${s.label}</b><br>${T("ttMan")}: ${fmt(s.manual)}<br>${T("ttBot")}: ${fmt(s.bot)}`);
+}
+
+function renderBars(sl,avg){
+  const W=1000,H=300,m={l:46,r:74,t:14,b:78},iw=W-m.l-m.r,ih=H-m.t-m.b,n=sl.length;
+  const vals=sl.map(s=>s.min||0),ymax=niceMax(Math.max(1,...vals,avg||0));
+  const slotW=iw/Math.max(n,1),bw=Math.min(34,slotW*.62),X=i=>m.l+slotW*(i+.5),Y=v=>m.t+ih-v/ymax*ih;
+  let g="";for(let i=0;i<=4;i++){const v=ymax/4*i,y=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#e0e0e0"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#525252">${fmt(v)}</text>`;}
+  const bars=sl.map((s,i)=>s.min==null?"":`<rect x="${X(i)-bw/2}" y="${Y(s.min)}" width="${bw}" height="${m.t+ih-Y(s.min)}" fill="${avg!=null&&s.min>avg*1.5?"#da1e28":"#009d9a"}" opacity=".85"/>`).join("");
+  const lab=sl.map((s,i)=>`<text transform="translate(${X(i)},${m.t+ih+14}) rotate(-45)" text-anchor="end" font-size="10.5" fill="#525252">${s.label}</text>`).join("");
+  const al=avg==null?"":`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#161616" stroke-dasharray="5 4"/><text x="${W-m.r+6}" y="${Y(avg)+4}" text-anchor="start" font-size="11" font-weight="600">${fmt(avg,2)} ${T("unitM")}</text>`;
+  const hl=sl.map((s,i)=>`<rect class="hl" data-i="${i}" opacity="0" x="${X(i)-slotW/2}" y="${m.t}" width="${slotW}" height="${ih}" fill="#0f62fe" fill-opacity=".08"/>`).join("");
+  $("bars").innerHTML=`<div class="tip"></div><svg viewBox="0 0 ${W} ${H}">${g}${hl}${bars}${al}${lab}</svg>`;
+  hover($("bars"),sl,sl.map((_,i)=>X(i)),W,s=>`<b>${s.label}</b><br>${T("ttMin")}: ${s.min==null?T("nodata"):fmt(s.min,2)}<br>${T("ttMan")}: ${fmt(s.manual)}`);
+}
+
+function renderTable(sl,s){
+  const mx=Math.max(1,...sl.map(x=>x.min||0));
+  const rows=sl.map(x=>{const t=x.manual+x.bot;return `<tr><td>${x.label}</td><td>${fmt(x.manual)}</td><td>${fmt(x.bot)}</td><td>${fmt(t)}</td><td>${t?fmt(x.bot/t*100,1)+"%":"–"}</td><td>${x.min==null?"–":fmt(x.min,2)+`<span class="mini" style="width:${x.min/mx*60}px"></span>`}</td></tr>`}).join("");
+  $("tbl").innerHTML=`<thead><tr><th>${T("cSlot")}</th><th>${T("cMan")}</th><th>${T("cBot")}</th><th>${T("cTot")}</th><th>${T("cPct")}</th><th>${T("cMin")}</th></tr></thead><tbody>${rows}</tbody>
+   <tfoot><tr><td>${T("total")}</td><td>${fmt(s.m)}</td><td>${fmt(s.b)}</td><td>${fmt(s.t)}</td><td>${fmt(s.pct,1)}%</td><td>${s.avg==null?"–":fmt(s.avg,2)}</td></tr></tfoot>`;
+}
+
+function render(){
+  document.documentElement.lang=lang;
+  const sl=view(),s=stats(sl),p=day==="all"?fmtPeriod():fmtDay(day)+" "+day.slice(0,4);
+  $("t-title").textContent=T("title");
+  $("t-sub").textContent=T("sub").replace("{p}",fmtPeriod());
+  const [d,t]=DATA.generated.split(" ");const dd=d.split("-").reverse().join("/");
+  $("t-upd").textContent=T("upd").replace("{d}",dd+" · "+t);
+  $("t-sum").textContent=T("sum").replace("{p}",p);
+  ["dn","dn-s","tl","tl-s","av","av-s","tb","tb-s"].forEach(k=>$("t-"+k).textContent=T(k.replace("-s","S")));
+  $("lg-m").textContent=T("ttMan");$("lg-b").textContent=T("ttBot");
+  $("l-es").classList.toggle("on",lang==="es");$("l-en").classList.toggle("on",lang==="en");
+  renderFilters();renderKpis(s,sl.length);renderDonut(s);renderLine(sl);renderBars(sl,s.avg);renderTable(sl,s);renderAnnex();
+}
+
+const ANNEX = {"mailbox": [["Bandeja de entrada", 0], ["Cash", 2], ["Pagos Tarjeta", 0], ["Liga Mail Order Ingresos", 0], ["Liga Mail Order Creacion", 0], ["Rastreos", 1], ["Facturacion Especial", 1], ["Desaplicaciones", 0]]};
+const A18 = {
+ es:{btn:"Anexos",back:"← Volver al reporte",title:"Anexos — Volumen de correos del cierre (Cash Apps)",
+  kTot:"Total correos",kTotD:"Suma de todos los buzones",kBox:"Buzones con correos",kBoxD:"de {n} buzones listados",
+  kTop:"Buzón con más volumen",kTopD:"{v} correos · {p}% del total",kConc:"Top 2 buzones",kConcD:"{v} de {t} correos",
+  call:"<b>{a}</b> y <b>{b}</b> concentran el <b>{p}%</b> del total de correos gestionados ({v} de {t}).",
+  h1:"Cantidad de correos por buzón",s1:"Volumen de cierre",
+  h3:"Detalle",s3:"Datos de «volumen cierre cash apps.xlsx»",
+  cName:"Buzón",cQty:"Cantidad",cPct:"% del total",tot:"TOTAL",tipQ:"Correos",tipP:"% del total"},
+ en:{btn:"Appendix",back:"← Back to report",title:"Appendix — Closing email volume (Cash Apps)",
+  kTot:"Total emails",kTotD:"Sum of all mailboxes",kBox:"Mailboxes with emails",kBoxD:"of {n} mailboxes listed",
+  kTop:"Highest-volume mailbox",kTopD:"{v} emails · {p}% of total",kConc:"Top 2 mailboxes",kConcD:"{v} of {t} emails",
+  call:"<b>{a}</b> and <b>{b}</b> account for <b>{p}%</b> of all emails handled ({v} of {t}).",
+  h1:"Emails per mailbox",s1:"Closing volume",
+  h3:"Detail",s3:"Data from «volumen cierre cash apps.xlsx»",
+  cName:"Mailbox",cQty:"Count",cPct:"% of total",tot:"TOTAL",tipQ:"Emails",tipP:"% of total"}
+};
+let view_="main";
+const AT=k=>A18[lang][k];
+function hbars(el,data,colors){
+  const tot=data.reduce((a,x)=>a+x[1],0)||1,mx=Math.max(1,...data.map(x=>x[1]));
+  $(el).innerHTML=data.map((x,i)=>`<div class="hbar" title="${AT("tipQ")}: ${x[1]} · ${AT("tipP")}: ${fmt(x[1]/tot*100,1)}%"><div class="n">${x[0]}</div><div class="t"><div class="f" style="width:${x[1]/mx*100}%;background:${colors(i,x)}"></div></div><div class="v">${fmt(x[1])}<span class="p">${fmt(x[1]/tot*100,1)}%</span></div></div>`).join("");
+}
+function renderAnnex(){
+  const mb=[...ANNEX.mailbox].sort((a,b)=>b[1]-a[1]);
+  const tot=mb.reduce((a,x)=>a+x[1],0),T0=tot||1,act=mb.filter(x=>x[1]>0).length;
+  const t2=(mb[0]?mb[0][1]:0)+(mb[1]?mb[1][1]:0),pc=fmt(t2/T0*100,0);
+  $("btn-annex").className="annexbtn"+(view_==="annex"?" back":"");
+  $("btn-annex").textContent=view_==="annex"?AT("back"):"📎 "+AT("btn");
+  $("a-title").textContent=AT("title");
+  const k=[["--blue",AT("kTot"),fmt(tot),AT("kTotD")],
+   ["--purple",AT("kBox"),fmt(act),AT("kBoxD").replace("{n}",mb.length)],
+   ["--teal",AT("kTop"),mb[0][0],AT("kTopD").replace("{v}",mb[0][1]).replace("{p}",fmt(mb[0][1]/T0*100,1))],
+   ["--green",AT("kConc"),pc+"%",AT("kConcD").replace("{v}",t2).replace("{t}",tot)]];
+  $("a-kpis").innerHTML=k.map((x,i)=>`<div class="kpi" style="--c:var(${x[0]})"><div class="k">${x[1]}</div><div class="v" style="${i==2?"font-size:22px;line-height:1.4":""}">${x[2]}</div><div class="d">${x[3]}</div></div>`).join("");
+  $("a-call").innerHTML=mb.length>1?AT("call").replace("{a}",mb[0][0]).replace("{b}",mb[1][0]).replace("{p}",pc).replace("{v}",t2).replace("{t}",tot):"";
+  $("a-call").style.display=mb.length>1?"":"none";
+  $("a-h1").textContent=AT("h1");$("a-s1").textContent=AT("s1");
+  $("a-h3").textContent=AT("h3");$("a-s3").textContent=AT("s3");
+  hbars("a-c1",mb,i=>i==0?"#0f62fe":i==1?"#78a9ff":"#8d8d8d");
+  $("a-tbl").innerHTML=`<thead><tr><th>${AT("cName")}</th><th>${AT("cQty")}</th><th>${AT("cPct")}</th></tr></thead><tbody>${mb.map(x=>`<tr><td>${x[0]}</td><td>${fmt(x[1])}</td><td>${fmt(x[1]/T0*100,1)}%</td></tr>`).join("")}</tbody><tfoot><tr><td>${AT("tot")}</td><td>${fmt(tot)}</td><td>100%</td></tr></tfoot>`;
+}
+function showView(v){
+  view_=v;
+  $("view-main").hidden=v!=="main";$("view-annex").hidden=v!=="annex";
+  history.replaceState(null,"",v==="annex"?"#anexos":location.pathname+location.search);
+  renderAnnex();window.scrollTo(0,0);
+}
+$("btn-annex").onclick=()=>showView(view_==="annex"?"main":"annex");
+$("l-es").onclick=()=>{lang="es";render()};$("l-en").onclick=()=>{lang="en";render()};
+render();
+if(location.hash==='#anexos')showView('annex');
+</script>
+</body>
+</html>
+  </template>
   <template id="tpl-billing-11">
 <!DOCTYPE html>
 <html lang="es">
@@ -6253,6 +7424,70 @@ document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${
 </body>
 </html>
   </template>
+  <template id="tpl-billing-11-31">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backoffice – Solicitudes por Categoría | Diciembre 2026</title>
+<style>
+:root{--navy:#07194b;--blue:#087eb5;--blue2:#1598e5;--pale:#eaf2fb;--red:#e30620;--orange:#ef741f;--gray:#d9dee5;--muted:#71809a}
+*{box-sizing:border-box} body{margin:0;background:#f7f9fc;color:var(--navy);font-family:Arial,Helvetica,sans-serif;padding:22px}
+.dashboard{max-width:1600px;margin:auto;background:#fff;border-radius:20px;padding:22px 24px 18px;box-shadow:0 8px 30px rgba(9,35,75,.08);overflow:hidden}
+.header{display:flex;align-items:center;gap:26px;min-height:88px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:18px;flex-shrink:0}.cemex{font-weight:900;font-style:italic;font-size:30px;letter-spacing:-1.5px;color:#071c70;display:flex;align-items:center;gap:7px}.slashes{width:38px;height:34px;position:relative;display:inline-block}.slashes:before,.slashes:after{content:"";position:absolute;top:1px;width:12px;height:31px;transform:skew(-32deg);background:#ed1530}.slashes:after{left:18px;background:#111d8c}.brand-divider{height:50px;border-left:2px solid #c8ced8}.ibm{font-family:Georgia,serif;font-weight:900;font-size:34px;letter-spacing:1px;color:#0875b9;text-shadow:1px 1px #b8d7ec}.head-icon{color:#087ab8;font-size:54px;line-height:1;margin-left:55px}.heading h1{font-size:clamp(24px,3vw,42px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-1px}.heading p{margin:5px 0 0;color:#72819a;font-size:clamp(18px,2.2vw,31px);font-weight:700}.heading p strong{color:#1688d3}.corner-mark{margin-left:auto;width:100px;height:74px;position:relative;flex-shrink:0}.corner-mark:before,.corner-mark:after{content:"";position:absolute;top:5px;width:48px;height:67px;transform:skew(-34deg);background:#ed1530}.corner-mark:before{left:9px}.corner-mark:after{left:52px;background:#111d8c}
+.main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:stretch}.side{display:flex;flex-direction:column;gap:18px;padding-top:20px}.metric{border-radius:17px;min-height:150px;padding:22px 24px;display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#0c4777,#082b58);color:#fff;box-shadow:0 2px 5px #0b2d5a22}.metric .ico{font-size:48px;line-height:1}.metric .label{font-size:22px;font-weight:700}.metric .value{font-size:78px;font-weight:800;line-height:1.05;text-align:center}.metric.light{background:#e8eef8;color:var(--navy);box-shadow:none}.metric.period{background:linear-gradient(145deg,#e7f1ff,#dceaff);color:var(--navy);position:relative;overflow:hidden}.metric.period:after{content:"";position:absolute;bottom:0;left:0;right:0;height:12px;background:#148fe0;clip-path:polygon(0 70%,100% 0,100% 100%,0 100%)}.metric.period .value{font-size:28px;line-height:1.3}.metric .stack{flex:1}.metric .label.small{font-size:21px;line-height:1.15}.chart-panel{border:1.5px solid #dce1e8;border-radius:24px;padding:18px 24px 12px;min-height:580px;display:grid;grid-template-columns:minmax(280px,330px) minmax(0,1fr);gap:8px}.category-list{display:grid;grid-template-rows:repeat(13,1fr);padding:2px 0 38px}.category{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;white-space:nowrap;letter-spacing:-.3px}.category .icon{width:70px;height:34px;border-radius:24px;background:#eaf4ff;display:grid;place-items:center;color:#0b3d6d;font-size:24px;flex-shrink:0}.plot{position:relative;min-width:0;padding-bottom:48px}.plot-area{height:100%;position:relative;min-height:510px;border-left:3px solid #071b4c;margin-left:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(11.111% - 1px),#d8dce2 calc(11.111% - 1px),#d8dce2 11.111%)}.bars{height:100%;display:grid;grid-template-rows:repeat(13,1fr);position:relative}.bar-row{display:flex;align-items:center;position:relative}.bar{height:25px;min-width:0;background:linear-gradient(90deg,#0879ae,#0875b1);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:white;font-size:19px;font-weight:800}.bar.orange{background:#ef741f}.zero{font-size:19px;color:#858585;font-weight:700;margin-left:12px}.bar-value{font-size:19px;color:#666;font-weight:700;margin-left:8px}.axis{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:space-between;font-size:19px;color:#17213c;transform:translateX(-1px)}.axis-title{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:19px;font-weight:700;white-space:nowrap}
+.alert{margin:34px -8px 0;border:2px solid var(--red);border-radius:22px;display:grid;grid-template-columns:410px 1fr;min-height:145px;overflow:hidden;background:#fff0f1}.alert-label{background:var(--red);color:#fff;display:flex;align-items:center;gap:24px;padding:20px 34px;font-size:34px;font-weight:800;line-height:1.15}.alert-label .warning{font-size:65px;border-right:2px solid #fff;padding-right:24px}.alert-text{padding:20px 34px;display:flex;align-items:center;font-size:clamp(20px,2.1vw,30px);line-height:1.25;font-weight:800}.alert-text strong{color:#d7192d;margin-left:8px}
+@media(max-width:1050px){body{padding:10px}.dashboard{padding:16px}.header{gap:12px;flex-wrap:wrap}.head-icon{margin-left:8px}.corner-mark{display:none}.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(3,1fr);padding:0}.metric{min-height:120px;padding:14px}.metric .value{font-size:48px}.chart-panel{grid-template-columns:270px minmax(0,1fr);padding:14px;min-height:520px}.category{font-size:15px}.category .icon{width:48px;font-size:19px}.plot-area{min-height:455px}.alert{grid-template-columns:280px 1fr}.alert-label{font-size:25px;padding:16px}.alert-text{font-size:21px;padding:16px}}
+@media(max-width:650px){.brand{gap:10px}.cemex{font-size:22px}.ibm{font-size:26px}.brand-divider{height:36px}.head-icon{font-size:38px}.heading{flex:1 1 100%;order:3}.side{grid-template-columns:1fr}.metric{min-height:95px}.metric .value{font-size:42px}.chart-panel{grid-template-columns:1fr;gap:0}.category-list{padding:0;grid-template-rows:repeat(13,35px)}.category{font-size:14px}.category .icon{height:28px;width:48px}.plot{padding-bottom:45px}.plot-area{min-height:455px}.alert{grid-template-columns:1fr}.alert-label{justify-content:center}.alert-text{font-size:19px}.axis{font-size:13px}.axis-title{font-size:14px}}
+</style>
+</head>
+<body>
+<a href="#consolidado" style="position:fixed;left:16px;bottom:16px;z-index:99999;background:#3b6fd4;color:#fff;font:700 14px 'Segoe UI',system-ui,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">&larr; Volver al inicio</a>
+<div class="dashboard">
+  <header class="header">
+    <div class="brand"><div class="cemex"><span class="slashes"></span>CEMEX</div><div class="brand-divider"></div><div class="ibm">IBM</div></div>
+    <div class="head-icon">▱</div>
+    <div class="heading"><h1>Backoffice – Solicitudes por Categoría</h1><p>Gestión Operativa – <strong>Diciembre 2026</strong></p></div>
+    <div class="corner-mark"></div>
+  </header>
+  <main class="main">
+    <aside class="side">
+      <section class="metric"><div class="ico">▱</div><div class="stack"><div class="label">Total Solicitudes</div><div class="value">83</div></div></section>
+      <section class="metric light"><div class="ico">⚙</div><div class="stack"><div class="label small">Categorías<br>Gestión</div><div class="value">13</div></div></section>
+      <section class="metric period"><div class="ico">▦</div><div class="stack"><div class="label">Periodo</div><div class="value">Diciembre 2026</div></div></section>
+    </aside>
+    <section class="chart-panel" aria-label="Solicitudes por categoría">
+      <div class="category-list" id="categories"></div>
+      <div class="plot"><div class="plot-area"><div class="bars" id="bars"></div></div><div class="axis" id="axis"></div><div class="axis-title">Cantidad de Solicitudes</div></div>
+    </section>
+  </main>
+  <section class="alert"><div class="alert-label"><span class="warning">⚠</span><span>Alerta<br>Operativa</span></div><div class="alert-text">Tenemos un gran número de solicitudes de bonificaciones pendientes de aprobación por parte de los gerentes y directores; la Vicepresidencia más afectada es <strong>Distribución.</strong></div></section>
+</div>
+<script>
+const data=[
+ ['SPECIAL INVOICING',0,'▤','orange'],
+ ['ANTICIPADA DYNAMICS',6,'▦','blue'],
+ ['REFAS VINS',4,'⟳','blue'],
+ ['REFAS 2',5,'▤','orange'],
+ ['REFAS 1',0,'▤','blue'],
+ ['REFAS CEMENTO',0,'♧','blue'],
+ ['CEMENT BONUS',45,'⬡','blue'],
+ ['CONCRETE BONUSES',10,'♧','blue'],
+ ['BONUS AGGREGATES',1,'▧','blue'],
+ ['BACK OFFICE PORTFOLIO',1,'▱','orange'],
+ ['OTHER BUSINESSES',0,'•••','blue'],
+ ['ANTICIPADA PROMEXMA',5,'◷','blue'],
+ ['PROMEXMA',6,'▤','blue']
+]
+const max=50;
+document.getElementById('categories').innerHTML=data.map(d=>`<div class="category"><span class="icon">${d[2]}</span><span>${d[0]}</span></div>`).join('');
+document.getElementById('bars').innerHTML=data.map(d=>`<div class="bar-row">${d[1]===0?'<span class="zero">0</span>':`<div class="bar ${d[3]==='orange'?'orange':''}" style="width:${d[1]/max*100}%">${d[1]}</div>`}</div>`).join('');
+document.getElementById('axis').innerHTML=Array.from({length:11},(_,i)=>`<span>${i*5}</span>`).join('');
+</script>
+</body>
+</html>
+  </template>
 
   <script>
     const I18N = {
@@ -6264,12 +7499,12 @@ document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${
         metaPeriodK: "Per\u00edodo",
         metaPeriodV: "Diciembre 2026",
         metaCutK: "Corte",
-        metaCutV: "30 Diciembre 2026",
+        metaCutV: "31 Diciembre 2026 \u00b7 11:00 am",
         metaModK: "M\u00f3dulos",
         secTitle: "M\u00f3dulos del informe",
         c1Label: "Torres",
-        c1Desc: "Presentaci\u00f3n con corte al 30 de diciembre.",
-        c1Cvp: "CVP al 30 Dic",
+        c1Desc: "Presentaci\u00f3n con corte al 31 de diciembre (11:00 am).",
+        c1Cvp: "CVP al 31 Dic",
         c1Pron: "Pron\u00f3stico",
         c1Pend: "Pendiente Recaudar",
         c1Cump: "% Cumplimiento",
@@ -6278,6 +7513,7 @@ document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${
         c1SubBtn23: "Corte 23 Dic",
         c1SubBtn29: "Corte al 29",
         c1SubBtn30: "Corte al 30",
+        c1SubBtn31: "Corte al 31",
         c2Label: "M\u00f3dulo",
         c2Desc: "Resultados de aplicaci\u00f3n de pagos y m\u00e9tricas de cierre.",
         c2Total: "Total Procesados",
@@ -6294,7 +7530,7 @@ document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${
         c3RefasCem: "Refas Cemento",
         c3ConcBonus: "Concretos Bonuses",
         cta: "Abrir M\u00f3dulo",
-        footerText: "Resultados Diciembre Cemex \u00b7 Corte 30 de Diciembre 2026"
+        footerText: "Resultados Diciembre Cemex \u00b7 Corte 31 de Diciembre 2026 \u00b7 11:00 am"
       },
       en: {
         docTitle: "Cemex December Results",
@@ -6304,12 +7540,12 @@ document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${
         metaPeriodK: "Period",
         metaPeriodV: "December 2026",
         metaCutK: "Cut-off",
-        metaCutV: "December 30, 2026",
+        metaCutV: "December 31, 2026 \u00b7 11:00 am",
         metaModK: "Modules",
         secTitle: "Report Modules",
         c1Label: "Towers",
-        c1Desc: "Follow-up presentation as of December 30.",
-        c1Cvp: "CVP as of Dec 30",
+        c1Desc: "Follow-up presentation as of December 31 (11:00 am).",
+        c1Cvp: "CVP as of Dec 31",
         c1Pron: "Forecast/Target",
         c1Pend: "Pending to Collect",
         c1Cump: "% Compliance",
@@ -6318,6 +7554,7 @@ document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${
         c1SubBtn23: "Dec 23 Cut-off",
         c1SubBtn29: "Dec 29 Cut-off",
         c1SubBtn30: "Dec 30 Cut-off",
+        c1SubBtn31: "Dec 31 Cut-off",
         c2Label: "Module",
         c2Desc: "Payment application results and closing metrics.",
         c2Total: "Total Processed",
@@ -6334,22 +7571,25 @@ document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${
         c3RefasCem: "Refas Cement",
         c3ConcBonus: "Concrete Bonuses",
         cta: "Open Module",
-        footerText: "Cemex December Results \u00b7 Cut-off December 30, 2026"
+        footerText: "Cemex December Results \u00b7 Cut-off December 31, 2026 \u00b7 11:00 am"
       }
     };
 
     const MODULES = {
+      'collections-31': { tpl: 'tpl-collections-31', titleEs: 'Collections \u00b7 31 Dic', titleEn: 'Collections \u00b7 Dec 31' },
       'collections-30': { tpl: 'tpl-collections-30', titleEs: 'Collections \u00b7 30 Dic', titleEn: 'Collections \u00b7 Dec 30' },
       'collections-29': { tpl: 'tpl-collections-29', titleEs: 'Collections \u00b7 29 Dic', titleEn: 'Collections \u00b7 Dec 29' },
       'collections-28': { tpl: 'tpl-collections-28', titleEs: 'Collections \u00b7 28 Dic', titleEn: 'Collections \u00b7 Dec 28' },
       'collections-23': { tpl: 'tpl-collections-23', titleEs: 'Collections \u00b7 23 Dic', titleEn: 'Collections \u00b7 Dec 23' },
       'collections-11': { tpl: 'tpl-collections-11', titleEs: 'Collections \u00b7 11 Dic', titleEn: 'Collections \u00b7 Dec 11' },
-      'cashapps-11': { tpl: 'tpl-cashapps-11', titleEs: 'Cash-Apps \u00b7 11:00 am', titleEn: 'Cash-Apps \u00b7 11:00 am' },
-      'cashapps-13': { tpl: 'tpl-cashapps-13', titleEs: 'Cash-Apps \u00b7 1:00 pm', titleEn: 'Cash-Apps \u00b7 1:00 pm' },
-      'cashapps-15': { tpl: 'tpl-cashapps-15', titleEs: 'Cash-Apps \u00b7 3:00 pm', titleEn: 'Cash-Apps \u00b7 3:00 pm' },
-      'cashapps': { tpl: 'tpl-cashapps', titleEs: 'Cash-Apps \u00b7 9:00 pm', titleEn: 'Cash-Apps \u00b7 9:00 pm' },
-      'billing-11': { tpl: 'tpl-billing-11', titleEs: 'Billing \u00b7 11:00 am', titleEn: 'Billing \u00b7 11:00 am' },
-      'billing': { tpl: 'tpl-billing', titleEs: 'Billing \u00b7 6:00 pm', titleEn: 'Billing \u00b7 6:00 pm' }
+      'cashapps-11': { tpl: 'tpl-cashapps-11', titleEs: 'Cash-Apps \u00b7 30 Dic 11:00 am', titleEn: 'Cash-Apps \u00b7 Dec 30 11:00 am' },
+      'cashapps-13': { tpl: 'tpl-cashapps-13', titleEs: 'Cash-Apps \u00b7 30 Dic 1:00 pm', titleEn: 'Cash-Apps \u00b7 Dec 30 1:00 pm' },
+      'cashapps-15': { tpl: 'tpl-cashapps-15', titleEs: 'Cash-Apps \u00b7 30 Dic 3:00 pm', titleEn: 'Cash-Apps \u00b7 Dec 30 3:00 pm' },
+      'cashapps': { tpl: 'tpl-cashapps', titleEs: 'Cash-Apps \u00b7 30 Dic 9:00 pm', titleEn: 'Cash-Apps \u00b7 Dec 30 9:00 pm' },
+      'cashapps-31-11': { tpl: 'tpl-cashapps-11-31', titleEs: 'Cash-Apps \u00b7 31 Dic 11:00 am', titleEn: 'Cash-Apps \u00b7 Dec 31 11:00 am' },
+      'billing-11': { tpl: 'tpl-billing-11', titleEs: 'Billing \u00b7 30 Dic 11:00 am', titleEn: 'Billing \u00b7 Dec 30 11:00 am' },
+      'billing': { tpl: 'tpl-billing', titleEs: 'Billing \u00b7 30 Dic 6:00 pm', titleEn: 'Billing \u00b7 Dec 30 6:00 pm' },
+      'billing-31-11': { tpl: 'tpl-billing-11-31', titleEs: 'Billing \u00b7 31 Dic 11:00 am', titleEn: 'Billing \u00b7 Dec 31 11:00 am' }
     };
 
     let currentLang = 'es';
