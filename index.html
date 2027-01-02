@@ -708,15 +708,7 @@
             </div>
           </div>
           <div class="cta">
-            <div class="cta-buttons">
-              <span data-i18n="cta">Abrir Torre</span>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-11');" title="Ver versi&oacute;n con corte al 11 de diciembre" data-i18n="c1SubBtn">Corte 11 Dic</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-23');" title="Ver versi&oacute;n con corte al 23 de diciembre" data-i18n="c1SubBtn23">Corte 23 Dic</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-28');" title="Ver versi&oacute;n con corte al 28 de diciembre" data-i18n="c1SubBtn28">Corte al 28</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-29');" title="Ver versi&oacute;n con corte al 29 de diciembre" data-i18n="c1SubBtn29">Corte al 29</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-30');" title="Ver versi&oacute;n con corte al 30 de diciembre" data-i18n="c1SubBtn30">Corte al 30</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('collections-31');" title="Ver versi&oacute;n con corte al 31 de diciembre" data-i18n="c1SubBtn31">Corte al 31</button>
-            </div>
+            <div class="cta-buttons"><span data-i18n="cta">Abrir Torre</span></div>
             <span class="arrow">&rarr;</span>
           </div>
         </div>
@@ -764,15 +756,7 @@
             </div>
           </div>
           <div class="cta">
-            <div class="cta-buttons">
-              <span data-i18n="cta">Abrir Torre</span>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps');" title="Consolidado cortes 30 Dic" data-i18n="subDic30">Dic 30</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-31-11');" title="31 Dic · Corte 11:00 am">11:00 am</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-31-13');" title="31 Dic · Corte 1:00 pm">1:00 pm</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-31-15');" title="31 Dic · Corte 3:00 pm">3:00 pm</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-31-17');" title="31 Dic · Corte 5:00 pm">5:00 pm</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('cashapps-31-19');" title="31 Dic · Corte 7:00 pm">7:00 pm</button>
-            </div>
+            <div class="cta-buttons"><span data-i18n="cta">Abrir Torre</span></div>
             <span class="arrow">&rarr;</span>
           </div>
         </div>
@@ -821,11 +805,7 @@
             </div>
           </div>
           <div class="cta">
-            <div class="cta-buttons">
-              <span data-i18n="cta">Abrir Torre</span>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing');" title="Consolidado cortes 30 Dic" data-i18n="subDic30">Dic 30</button>
-              <button type="button" class="sub-btn" onclick="event.stopPropagation(); openModule('billing-31-11');" title="31 Dic · Corte 11:00 am">11:00 am</button>
-            </div>
+            <div class="cta-buttons"><span data-i18n="cta">Abrir Torre</span></div>
             <span class="arrow">&rarr;</span>
           </div>
         </div>
@@ -13654,6 +13634,29 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
       document.getElementById('lang-es').classList.toggle('active', lang === 'es');
       document.getElementById('lang-en').classList.toggle('active', lang === 'en');
 
+      
+      // Sync cut-bar language in iframe
+      if (frame && frame.contentDocument) {
+        try {
+          const doc = frame.contentDocument;
+          const lbl = doc.querySelector('.tower-cut-lbl');
+          if (lbl) {
+            const svg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
+            lbl.innerHTML = svg + (lang === 'en' ? 'Available cut-offs:' : 'Cortes disponibles:');
+          }
+          doc.querySelectorAll('.tower-cut-day').forEach(el => {
+            const txt = el.getAttribute('data-day-' + lang);
+            if (txt !== null) el.textContent = txt;
+          });
+          doc.querySelectorAll('.tower-cut-btn').forEach(btn => {
+            const l = btn.getAttribute('data-lbl-' + lang);
+            const t = btn.getAttribute('data-title-' + lang);
+            if (l) btn.textContent = l;
+            if (t) btn.title = t;
+          });
+        } catch(e) {}
+      }
+
       // Sync language inside iframe if loaded
       const frame = document.getElementById('module-frame');
       if (frame && frame.contentWindow) {
@@ -13663,6 +13666,109 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
           }
         } catch(e) {}
       }
+    }
+
+    
+    const TOWER_CUTS = {
+      collections: {
+        accent: '#3B6FD4',
+        labelEs: 'Cortes disponibles',
+        labelEn: 'Available cut-offs',
+        groups: [
+          {
+            dayEs: '',
+            dayEn: '',
+            cuts: [
+              { id: 'collections-11', labelEs: '11 Dic', labelEn: 'Dec 11', titleEs: 'Corte 11 de Diciembre', titleEn: 'December 11 Cut-off' },
+              { id: 'collections-23', labelEs: '23 Dic', labelEn: 'Dec 23', titleEs: 'Corte 23 de Diciembre', titleEn: 'December 23 Cut-off' },
+              { id: 'collections-28', labelEs: '28 Dic', labelEn: 'Dec 28', titleEs: 'Corte 28 de Diciembre', titleEn: 'December 28 Cut-off' },
+              { id: 'collections-29', labelEs: '29 Dic', labelEn: 'Dec 29', titleEs: 'Corte 29 de Diciembre', titleEn: 'December 29 Cut-off' },
+              { id: 'collections-30', labelEs: '30 Dic', labelEn: 'Dec 30', titleEs: 'Corte 30 de Diciembre', titleEn: 'December 30 Cut-off' },
+              { id: 'collections-31', labelEs: '31 Dic', labelEn: 'Dec 31', titleEs: 'Corte 31 de Diciembre', titleEn: 'December 31 Cut-off' }
+            ]
+          }
+        ]
+      },
+      cashapps: {
+        accent: '#0f62fe',
+        labelEs: 'Cortes disponibles',
+        labelEn: 'Available cut-offs',
+        groups: [
+          {
+            dayEs: '30 Dic:',
+            dayEn: 'Dec 30:',
+            cuts: [
+              { id: 'cashapps-11', labelEs: '11:00 am', labelEn: '11:00 am', titleEs: '30 Dic · 11:00 am', titleEn: 'Dec 30 · 11:00 am' },
+              { id: 'cashapps-13', labelEs: '1:00 pm', labelEn: '1:00 pm', titleEs: '30 Dic · 1:00 pm', titleEn: 'Dec 30 · 1:00 pm' },
+              { id: 'cashapps-15', labelEs: '3:00 pm', labelEn: '3:00 pm', titleEs: '30 Dic · 3:00 pm', titleEn: 'Dec 30 · 3:00 pm' },
+              { id: 'cashapps',    labelEs: '9:00 pm (Cierre)', labelEn: '9:00 pm (Close)', titleEs: '30 Dic · 9:00 pm (Cierre)', titleEn: 'Dec 30 · 9:00 pm (Close)' }
+            ]
+          },
+          {
+            dayEs: '31 Dic:',
+            dayEn: 'Dec 31:',
+            cuts: [
+              { id: 'cashapps-31-11', labelEs: '11:00 am', labelEn: '11:00 am', titleEs: '31 Dic · 11:00 am', titleEn: 'Dec 31 · 11:00 am' },
+              { id: 'cashapps-31-13', labelEs: '1:00 pm', labelEn: '1:00 pm', titleEs: '31 Dic · 1:00 pm', titleEn: 'Dec 31 · 1:00 pm' },
+              { id: 'cashapps-31-15', labelEs: '3:00 pm', labelEn: '3:00 pm', titleEs: '31 Dic · 3:00 pm', titleEn: 'Dec 31 · 3:00 pm' },
+              { id: 'cashapps-31-17', labelEs: '5:00 pm', labelEn: '5:00 pm', titleEs: '31 Dic · 5:00 pm', titleEn: 'Dec 31 · 5:00 pm' },
+              { id: 'cashapps-31-19', labelEs: '7:00 pm', labelEn: '7:00 pm', titleEs: '31 Dic · 7:00 pm', titleEn: 'Dec 31 · 7:00 pm' }
+            ]
+          }
+        ]
+      },
+      billing: {
+        accent: '#3B6FD4',
+        labelEs: 'Cortes disponibles',
+        labelEn: 'Available cut-offs',
+        groups: [
+          {
+            dayEs: '30 Dic:',
+            dayEn: 'Dec 30:',
+            cuts: [
+              { id: 'billing-11', labelEs: '11:00 am', labelEn: '11:00 am', titleEs: '30 Dic · 11:00 am', titleEn: 'Dec 30 · 11:00 am' },
+              { id: 'billing',    labelEs: '6:00 pm (Cierre)', labelEn: '6:00 pm (Close)', titleEs: '30 Dic · 6:00 pm (Cierre)', titleEn: 'Dec 30 · 6:00 pm (Close)' }
+            ]
+          },
+          {
+            dayEs: '31 Dic:',
+            dayEn: 'Dec 31:',
+            cuts: [
+              { id: 'billing-31-11', labelEs: '11:00 am', labelEn: '11:00 am', titleEs: '31 Dic · 11:00 am', titleEn: 'Dec 31 · 11:00 am' }
+            ]
+          }
+        ]
+      }
+    };
+
+    function buildTowerCutBar(modId, lang) {
+      let towerKey = null;
+      if (modId.startsWith('collections')) towerKey = 'collections';
+      else if (modId.startsWith('cashapps')) towerKey = 'cashapps';
+      else if (modId.startsWith('billing')) towerKey = 'billing';
+      if (!towerKey || !TOWER_CUTS[towerKey]) return '';
+
+      const cfg = TOWER_CUTS[towerKey];
+      const isEn = lang === 'en';
+      const label = isEn ? cfg.labelEn : cfg.labelEs;
+
+      let cutsHtml = '';
+      cfg.groups.forEach((g, gIdx) => {
+        if (gIdx > 0) cutsHtml += '<span class="tower-cut-sep"></span>';
+        const day = isEn ? g.dayEn : g.dayEs;
+        if (g.dayEs || g.dayEn) cutsHtml += '<span class="tower-cut-day" data-day-es="' + g.dayEs + '" data-day-en="' + g.dayEn + '">' + day + '</span>';
+        g.cuts.forEach(c => {
+          const active = c.id === modId;
+          const cLabel = isEn ? c.labelEn : c.labelEs;
+          const cTitle = isEn ? c.titleEn : c.titleEs;
+          cutsHtml += '<button type="button" class="tower-cut-btn' + (active ? ' active' : '') + '" style="--tw-acc:' + cfg.accent + ';" data-mod="' + c.id + '" data-lbl-es="' + c.labelEs + '" data-lbl-en="' + c.labelEn + '" data-title-es="' + c.titleEs + '" data-title-en="' + c.titleEn + '" title="' + cTitle + '" onclick="if(window.parent&&typeof window.parent.openModule===\'function\'){window.parent.openModule(\'' + c.id + '\');}">' + cLabel + '</button>';
+        });
+      });
+
+      return '<div class="tower-cut-bar" role="navigation" aria-label="' + label + '">'
+        + '<span class="tower-cut-lbl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>' + label + ':</span>'
+        + '<div class="tower-cut-items">' + cutsHtml + '</div>'
+        + '</div>';
     }
 
     function openModule(modId) {
@@ -13717,6 +13823,42 @@ var Vr={},Br={};var Fr=function(){function t(t,e,n){var i=this;this._sleepAfterS
         html = html.slice(0, bi) + interceptScript + html.slice(bi);
       } else {
         html += interceptScript;
+      }
+
+      
+      // Inject Cut Navigation Bar under the banner
+      const cutBarHtml = buildTowerCutBar(modId, currentLang);
+      if (cutBarHtml) {
+        const cutStyle = '<style id="tower-cut-bar-style">'
+          + '.tower-cut-bar{display:flex;align-items:center;gap:8px;padding:8px 24px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-family:inherit;font-size:12px;flex-wrap:wrap;z-index:45;box-sizing:border-box;}'
+          + '.tower-cut-lbl{display:inline-flex;align-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#64748b;margin-right:2px;white-space:nowrap;flex-shrink:0;}'
+          + '.tower-cut-items{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;}'
+          + '.tower-cut-day{font-size:11px;font-weight:700;color:#334155;margin-left:4px;white-space:nowrap;}'
+          + '.tower-cut-sep{display:inline-block;width:1px;height:14px;background:#cbd5e1;margin:0 4px;vertical-align:middle;}'
+          + '.tower-cut-btn{display:inline-flex;align-items:center;justify-content:center;padding:3.5px 11px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;transition:all .15s ease;white-space:nowrap;line-height:1.25;}'
+          + '.tower-cut-btn:hover{background:#f1f5f9;border-color:#94a3b8;color:#0f172a;}'
+          + '.tower-cut-btn.active{background:var(--tw-acc, #3B6FD4)!important;border-color:var(--tw-acc, #3B6FD4)!important;color:#ffffff!important;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,0.18);cursor:default;}'
+          + '@media(max-width:700px){.tower-cut-bar{padding:6px 12px;gap:5px;}.tower-cut-items{gap:4px;}.tower-cut-btn{padding:2.5px 8px;font-size:10.5px;}}'
+          + '@media(prefers-color-scheme:dark){.tower-cut-bar{background:#1e293b;border-bottom-color:#334155;color:#f1f5f9;}.tower-cut-lbl{color:#94a3b8;}.tower-cut-day{color:#cbd5e1;}.tower-cut-sep{background:#475569;}.tower-cut-btn{background:#0f172a;border-color:#334155;color:#cbd5e1;}.tower-cut-btn:hover{background:#334155;color:#fff;}.tower-cut-btn.active{background:var(--tw-acc, #3B6FD4)!important;border-color:var(--tw-acc, #3B6FD4)!important;color:#fff!important;}}'
+          + 'html[data-theme-eff="dark"] .tower-cut-bar{background:#1e293b;border-bottom-color:#334155;color:#f1f5f9;}'
+          + 'html[data-theme-eff="dark"] .tower-cut-lbl{color:#94a3b8;}'
+          + 'html[data-theme-eff="dark"] .tower-cut-day{color:#cbd5e1;}'
+          + 'html[data-theme-eff="dark"] .tower-cut-sep{background:#475569;}'
+          + 'html[data-theme-eff="dark"] .tower-cut-btn{background:#0f172a;border-color:#334155;color:#cbd5e1;}'
+          + 'html[data-theme-eff="dark"] .tower-cut-btn:hover{background:#334155;color:#fff;}'
+          + 'html[data-theme-eff="dark"] .tower-cut-btn.active{background:var(--tw-acc, #3B6FD4)!important;border-color:var(--tw-acc, #3B6FD4)!important;color:#fff!important;}'
+          + '</style>';
+
+        const hi = html.indexOf('</head>');
+        if (hi >= 0) html = html.slice(0, hi) + cutStyle + html.slice(hi);
+
+        if (html.includes('</header>')) {
+          html = html.replace('</header>', '</header>' + cutBarHtml);
+        } else if (html.includes('<div class="filters-bar">')) {
+          html = html.replace('<div class="filters-bar">', cutBarHtml + '<div class="filters-bar">');
+        } else if (html.includes('<div class="main">')) {
+          html = html.replace('<div class="main">', cutBarHtml + '<div class="main">');
+        }
       }
 
       frame.srcdoc = html;
